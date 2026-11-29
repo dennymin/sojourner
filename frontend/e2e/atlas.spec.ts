@@ -59,8 +59,8 @@ test("chapters stay on until clicked again", async ({ page }) => {
 test("the Gospels are available, and their places can be found", async ({ page }) => {
   await open(page);
   for (const book of ["Matthew", "Mark", "Luke", "John"])
-    await expect(page.getByRole("button", { name: book, exact: true })).toBeEnabled();
-  await page.getByRole("button", { name: "John", exact: true }).click();
+    await expect(page.locator(".books nav").getByRole("checkbox", { name: book, exact: true })).toBeEnabled();
+  await page.locator(".books nav").getByRole("checkbox", { name: "John", exact: true }).click();
   await page.getByRole("button", { name: /^John 18,/ }).click();
   await page.locator(".chip", { hasText: "Kidron valley" }).click();
   await expect(page.locator(".card")).toContainText("John 18:1");
@@ -73,7 +73,7 @@ test("choices survive a reload, and a cleared book stays cleared", async ({ page
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12", "14"]);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Genesis", exact: true }).click();
+  await page.locator(".books nav").getByRole("checkbox", { name: "Genesis", exact: true }).click();
   await page.reload();
   await expect(page.getByText("Choose a book to see its chapters.")).toBeVisible();
 });
@@ -94,7 +94,7 @@ test("a saved default can be restored and forgotten", async ({ page }) => {
 
 test("searching and finding a place opens its card, and the map itself is clickable", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: "Genesis", exact: true }).click();
+  await page.locator(".books nav").getByRole("checkbox", { name: "Genesis", exact: true }).click();
   await tab(page, "Legend").click();
   await page.getByPlaceholder(/Search/).fill("hatusa");
   await page.locator(".row input").first().check();
