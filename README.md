@@ -26,6 +26,10 @@ local storage); every visit opens on Genesis 12.
 Merging to `main` runs the checks and publishes to
 https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
 
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md). Each pull request adds its own line at the top.
+
 ## Where the content lives
 
 In `frontend/src/data`: `places.json` (descriptions and references),
