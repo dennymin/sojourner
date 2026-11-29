@@ -6,6 +6,7 @@ What has changed in Sojourner, newest first.
 
 - **Walking travellers:** Abraham, Isaac and Jacob each walk their journey on the map while it is shown, with a pause button. ([#18](https://github.com/dennymin/sojourner/pull/18))
 - **Names:** Rivers and routes show their names when highlighted, a hovered or chosen place always shows its name, and highlighted names can be clicked. ([#15](https://github.com/dennymin/sojourner/pull/15))
+- **Project notes:** `CLAUDE.md` explains the layout, commands, rules and gotchas for anyone working on the code. ([#19](https://github.com/dennymin/sojourner/pull/19))
 - **Loading screen:** A plain white or black screen while the page loads, in place of the loading text. ([#16](https://github.com/dennymin/sojourner/pull/16))
 - **Map boxes:** The Selected box grows in place like the place details, both with animation and a bolder caret. Lines separate the books in the Selected list. ([#13](https://github.com/dennymin/sojourner/pull/13))
 - **Collapsible books:** With several books chosen, each one's chapters can be folded away without losing what's chosen. ([#14](https://github.com/dennymin/sojourner/pull/14))
