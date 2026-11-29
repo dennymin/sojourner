@@ -77,6 +77,29 @@ test("light or dark is remembered, and followed in other tabs", async ({ page, c
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+for (const { device, saved, color } of [
+  { device: "light", saved: null, color: "rgb(255, 255, 255)" },
+  { device: "dark", saved: null, color: "rgb(0, 0, 0)" },
+  { device: "light", saved: "dark", color: "rgb(0, 0, 0)" },
+  { device: "dark", saved: "light", color: "rgb(255, 255, 255)" },
+] as const)
+  test(`loading is a plain screen (${device} device, ${saved ?? "no"} saved theme)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: device });
+    if (saved) await page.addInitScript((t) => localStorage.setItem("sojourner:theme", t), saved);
+    // Hold the page's scripts back so it stays in its loading state.
+    let release = () => {};
+    const held = new Promise<void>((r) => { release = r; });
+    await page.route(/_next\/.*\.js/, async (route) => { await held; await route.continue(); });
+    await page.goto("./", { waitUntil: "commit" });
+    const screen = page.locator(".loading");
+    await expect(screen).toHaveCSS("background-color", color);
+    await expect(page.locator("body")).toHaveText("", { useInnerText: true });
+    expect(await screen.boundingBox()).toEqual({ x: 0, y: 0, width: 1280, height: 800 });
+    release();
+    await expect(page.locator(".panel")).toBeVisible();
+    await expect(screen).toHaveCount(0);
+  });
+
 test("the theme switch works when the browser blocks storage", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript(() => {
