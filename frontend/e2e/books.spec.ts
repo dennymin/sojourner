@@ -26,15 +26,7 @@ test("several books can be viewed at once, each with its own chapters", async ({
   await expect(page.getByText("Places in Genesis 12; Exodus 3 (")).toBeVisible();
   await expect(page.locator(".chip", { hasText: "Midian" })).toBeVisible();
   await expect(page.locator(".chip", { hasText: "Shechem" })).toBeVisible();
-  await page.reload();
-  await expect(page.getByText("Places in Genesis 12; Exodus 3 (")).toBeVisible();
   await book(page, "Genesis").click();
   await expect(page.getByText("Places in Exodus 3 (")).toBeVisible();
   await expect(page.locator(".chip", { hasText: "Shechem" })).toHaveCount(0);
-});
-
-test("a choice saved by the previous version is kept", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("sojourner:v3", '{"book":"John","chapters":[4,18]}'));
-  await open(page);
-  await expect(page.getByText("Places in John 4, 18 (")).toBeVisible();
 });

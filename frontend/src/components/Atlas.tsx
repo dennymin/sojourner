@@ -6,11 +6,11 @@ import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, describeSelection, keysFor, keysForSelection, LEGEND, PLACES, selectedBooks, toggleBook, toggleChapter, zoomFor, type Selection } from "@/lib/atlas";
 import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
-import { load, parseSaved, save, STORAGE_KEY } from "@/lib/storage";
+import { loadTheme, parseTheme, saveTheme, THEME_KEY } from "@/lib/theme";
 import AtlasMap, { type Frame, type Target } from "./AtlasMap";
 import Checklist from "./Checklist";
 import InfoBubble from "./InfoBubble";
-import { useSheet } from "./useSheet";
+import { useSheet, type Sheet } from "./useSheet";
 
 const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
@@ -19,35 +19,42 @@ function frame(keys: string[]): Frame | null {
   return bounds && { bounds, maxZoom: zoomFor(keys) };
 }
 
+interface State {
+  visible: string[];
+  tab: "legend" | "books";
+  selection: Selection;
+  sheet: Sheet;
+  /** Last place looked at, shown in the info bubble. */
+  place: string | null;
+  infoOpen: boolean;
+}
+/** Every visit opens here: God's promise to Abram and the start of his journey. */
+const START: State = { visible: [], tab: "books", selection: { Genesis: [12] }, sheet: "half", place: null, infoOpen: true };
+
 export default function Atlas() {
-  const [initial] = useState(load);
-  const [saved, setSaved] = useState(initial);
+  const [state, setState] = useState(START);
+  /** Null follows the device. */
+  const [chosenTheme, setChosenTheme] = useState(loadTheme);
   const [system, setSystem] = useState<Theme>(systemTheme);
   const [query, setQuery] = useState("");
   const [hover, setHover] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [target, setTarget] = useState<Target | null>(null);
-  const [note, setNote] = useState("");
-  const [storageOk, setStorageOk] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
 
-  const { visible, custom, tab, selection, sheet, place, infoOpen } = saved;
-  const theme = saved.theme ?? system;
-  const update = (patch: Partial<typeof saved>) => {
-    setNote("");
-    setSaved((s) => ({ ...s, ...patch }));
+  const { visible, tab, selection, sheet, place, infoOpen } = state;
+  const theme = chosenTheme ?? system;
+  const update = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch }));
+
+  const switchTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setChosenTheme(next);
+    saveTheme(next);
   };
 
+  // Follow a switch made in another tab.
   useEffect(() => {
-    const ok = save(saved);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reports whether the browser accepted the write
-    setStorageOk(ok);
-  }, [saved]);
-  // Follow changes made in another tab so the two don't overwrite each other.
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue !== null) setSaved(parseSaved(e.newValue));
-    };
+    const onStorage = (e: StorageEvent) => { if (e.key === THEME_KEY) setChosenTheme(parseTheme(e.newValue)); };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
@@ -113,12 +120,11 @@ export default function Atlas() {
     <div className="app" data-sheet={sheet} data-dragging={dragHeight !== null || undefined} style={dragHeight === null ? undefined : { "--drag": `${dragHeight}px` } as React.CSSProperties}>
       <main className="stage">
         <AtlasMap
-          theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
+          theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target}
           sheet={sheet}
-          initialFrame={frame(keysForSelection(initial.selection))}
+          initialFrame={frame(keysForSelection(START.selection))}
           onHover={setHover} onSelect={select}
           onProblem={setProblem}
-          onView={(view) => setSaved((s) => ({ ...s, view }))}
         />
         {problem && <p className="problem" role="alert">{problem}</p>}
         <InfoBubble place={hover ?? place} open={infoOpen} onToggle={() => update({ infoOpen: !infoOpen })} />
@@ -139,7 +145,7 @@ export default function Atlas() {
             <p className="soft">Where the patriarchs settled, and who came after</p>
           </div>
           <button type="button" className="btn collapse" aria-label={toggleLabel} aria-expanded={sheet !== "peek"} onClick={toggle}><span aria-hidden>{sheet === "peek" ? "▲" : "▼"}</span></button>
-          <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={() => update({ theme: theme === "dark" ? "light" : "dark" })}>
+          <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={switchTheme}>
             <span aria-hidden>{theme === "dark" ? "☾" : "☀"}</span>
           </button>
         </header>
@@ -149,19 +155,14 @@ export default function Atlas() {
           <button type="button" aria-pressed={tab === "books"} onClick={() => switchTab("books")}>Books of the Bible</button>
           <button type="button" aria-pressed={tab === "legend"} onClick={() => switchTab("legend")}>Legend</button>
         </div>
-        {!storageOk && <p className="soft">Your browser is blocking storage, so changes won’t be remembered.</p>}
 
         {tab === "legend" ? (
           <>
             <input type="search" className="search" value={query} onChange={(e) => { setHover(null); setQuery(e.target.value); }} placeholder="Search, e.g. Mahanaim or Gen 26" aria-label="Search the legend" />
             <div className="bar">
-              <button type="button" className="btn" onClick={() => { update({ custom: visible }); setNote("Saved as your default in this browser."); }}>Save as default</button>
               <button type="button" className="btn" onClick={() => update({ visible: ALL_KEYS })}>Show all</button>
               <button type="button" className="btn" onClick={() => update({ visible: [] })}>Hide all</button>
-              {custom && <button type="button" className="btn" onClick={() => update({ visible: custom })}>Reset to my default</button>}
-              {custom && <button type="button" className="btn" onClick={() => { update({ custom: null }); setNote("Saved default forgotten."); }}>Forget my default</button>}
             </div>
-            <p className="soft" role="status">{note}</p>
             {matches?.size === 0 && <p className="soft">No matches. Try fewer letters.</p>}
             {LEGEND.map((section) => {
               const items = section.items.filter((i) => !matches || matches.has(i.key));

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
-import type { Sheet } from "@/lib/storage";
+
+/** How far up the phone layout's bottom panel is pulled. */
+export type Sheet = "peek" | "half" | "full";
 
 const ORDER: Sheet[] = ["peek", "half", "full"];
 const PEEK = 84;
