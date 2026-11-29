@@ -21,15 +21,17 @@ p { margin: 0; }
 :root[data-theme="dark"] .maplibregl-ctrl-group { background: #24231C; }
 .problem { position: absolute; inset: auto 0 48px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 14px; background: var(--surface); border: 1px solid var(--hl); border-radius: 8px; }
 .card { position: absolute; left: 50px; top: 10px; width: min(340px, calc(100% - 64px)); display: grid; gap: 6px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); pointer-events: none; }
-.card h2 { font-size: 18px; padding-right: 28px; }
+.card h2 { font-size: 18px; padding-right: 72px; }
 .card .refs { border-top: 1px solid var(--rule); padding-top: 6px; }
-.card .close { position: absolute; top: 8px; right: 8px; pointer-events: auto; }
+.card-btns { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; pointer-events: auto; }
+.card-btns .btn { min-width: 32px; }
 
 .panel { min-height: 0; border-left: 1px solid var(--rule); display: flex; flex-direction: column; }
 .panel-top { flex: none; padding: 16px 16px 10px; }
 .panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
 .panel-body > * { flex: none; }
-.grip { display: none; }
+.grip, .collapse { display: none; }
+.panel header > div { flex: 1; }
 .panel header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .panel section h2 { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; }
 .panel section h2 span, .bar { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -67,18 +69,27 @@ details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
 .chapters .has { background: var(--accent-soft); color: var(--ink); }
 .chapters button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
-@media (max-width: 800px) {
-  /* The map takes whatever the panel leaves, so it's never hidden behind it. */
-  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+@media (max-width: 800px), (max-height: 500px) {
+  /* The panel slides over a map that fills the screen, so moving it never moves the map. */
+  html, body { overflow: hidden; overscroll-behavior: none; }
   /* Heights match the stops in useSheet.ts. */
-  .panel { height: 48dvh; border-left: 0; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; box-shadow: 0 -4px 16px rgb(0 0 0 / .12); overflow: hidden; transition: height .2s ease-out; }
-  .panel[data-sheet="peek"] { height: 84px; }
-  .panel[data-sheet="full"] { height: calc(100dvh - 96px); }
-  .panel[data-dragging] { height: var(--drag); transition: none; }
-  .panel[data-sheet="peek"]:not([data-dragging]) .panel-body { visibility: hidden; }
+  .app { display: block; position: relative; overflow: hidden; --sheet: 48dvh; }
+  .app[data-sheet="peek"] { --sheet: 84px; }
+  .app[data-sheet="full"] { --sheet: calc(100dvh - 96px); }
+  .app[data-dragging] { --sheet: var(--drag); }
+  .stage { position: absolute; inset: 0; }
+  .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: var(--sheet); transition: bottom .2s ease-out; }
+  .app[data-dragging] :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) { transition: none; }
+  .problem { inset: auto 0 calc(var(--sheet) + 48px); }
+  .panel { position: absolute; inset: auto 0 0; background: var(--bg); z-index: 5; height: var(--sheet); border-left: 0; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; box-shadow: 0 -4px 16px rgb(0 0 0 / .12); overflow: hidden; transition: height .2s ease-out; }
+  .app[data-dragging] .panel { transition: none; }
+  .app[data-sheet="peek"]:not([data-dragging]) .panel-body { visibility: hidden; }
   .panel-top { padding: 0 16px 10px; touch-action: none; user-select: none; cursor: grab; }
   .grip { display: grid; place-items: center; width: 100%; height: 26px; padding: 0; border: 0; background: none; cursor: inherit; }
-  .grip span { width: 44px; height: 5px; border-radius: 999px; background: var(--rule); }
-  .card { max-height: calc(100% - 20px); overflow-y: auto; }
+  .grip span { width: 44px; height: 5px; border-radius: 999px; background: var(--soft); }
+  .collapse { display: block; min-height: 30px; }
+  .panel header > div { min-width: 0; }
+  .panel header p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card { max-height: calc(100% - var(--sheet) - 20px); overflow-y: auto; }
   .btn, .chapters button, .book { min-height: 34px; }
 }

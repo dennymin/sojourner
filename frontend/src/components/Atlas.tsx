@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import notes from "@/data/notes.json";
 import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, keysFor, LEGEND, PLACES, zoomFor } from "@/lib/atlas";
@@ -25,6 +25,7 @@ export default function Atlas() {
   const [hover, setHover] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [target, setTarget] = useState<Target | null>(null);
+  const [cardOpen, setCardOpen] = useState(true);
   const [note, setNote] = useState("");
   const [storageOk, setStorageOk] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
@@ -74,7 +75,9 @@ export default function Atlas() {
     const next = frame(keys);
     if (next) setTarget((t) => ({ ...next, id: (t?.id ?? 0) + 1 }));
   };
-  const { dragHeight, zone, grip } = useSheet(sheet, (next) => update({ sheet: next }));
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const { dragHeight, toggle, zone, onGripKey } = useSheet(sheet, (next) => update({ sheet: next }), bodyRef);
+  const toggleLabel = sheet === "peek" ? "Expand panel" : "Collapse panel";
   const show = (key: string) => {
     setSelected(key);
     // On a phone a fully raised panel would hide what was just found.
@@ -105,10 +108,11 @@ export default function Atlas() {
   });
 
   return (
-    <div className="app">
+    <div className="app" data-sheet={sheet} data-dragging={dragHeight !== null || undefined} style={dragHeight === null ? undefined : { "--drag": `${dragHeight}px` } as React.CSSProperties}>
       <main className="stage">
         <AtlasMap
           theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
+          sheet={sheet}
           initialFrame={frame(keysFor(initial.book, initial.chapters))}
           onHover={setHover} onSelect={setSelected}
           onProblem={setProblem}
@@ -118,28 +122,38 @@ export default function Atlas() {
         {focus && (
           <article className="card" aria-live="polite">
             <h2>{PLACES[focus].name}</h2>
-            <p>{PLACES[focus].description}</p>
-            {SHAPES[focus].uncertain && <p className="soft"><em>{SHAPES[focus].uncertain}</em></p>}
-            {PLACES[focus].refs && <p className="soft refs">{PLACES[focus].refs}</p>}
-            {selected === focus && <button type="button" className="btn close" onClick={() => setSelected(null)} aria-label="Close">×</button>}
+            {cardOpen && (
+              <>
+                <p>{PLACES[focus].description}</p>
+                {SHAPES[focus].uncertain && <p className="soft"><em>{SHAPES[focus].uncertain}</em></p>}
+                {PLACES[focus].refs && <p className="soft refs">{PLACES[focus].refs}</p>}
+              </>
+            )}
+            {selected === focus && (
+              <div className="card-btns">
+                <button type="button" className="btn" onClick={() => setCardOpen(!cardOpen)} aria-expanded={cardOpen} aria-label={cardOpen ? "Hide details" : "Show details"}><span aria-hidden>{cardOpen ? "–" : "+"}</span></button>
+                <button type="button" className="btn" onClick={() => setSelected(null)} aria-label="Close">×</button>
+              </div>
+            )}
           </article>
         )}
       </main>
 
-      <aside className="panel" aria-label="Atlas controls" data-sheet={sheet} data-dragging={dragHeight !== null || undefined} style={dragHeight === null ? undefined : { "--drag": `${dragHeight}px` } as React.CSSProperties}>
+      <aside className="panel" aria-label="Atlas controls" data-sheet={sheet}>
         <div className="panel-top" {...zone}>
-        <button type="button" className="grip" aria-label={sheet === "peek" ? "Expand panel" : "Collapse panel"} aria-expanded={sheet !== "peek"} {...grip}><span aria-hidden /></button>
+        <button type="button" className="grip" aria-label={`${toggleLabel}, drag to resize`} onClick={toggle} onKeyDown={onGripKey}><span aria-hidden /></button>
         <header>
           <div>
             <h1>Sojourner</h1>
             <p className="soft">Where the patriarchs settled, and who came after</p>
           </div>
+          <button type="button" className="btn collapse" aria-label={toggleLabel} aria-expanded={sheet !== "peek"} onClick={toggle}><span aria-hidden>{sheet === "peek" ? "▲" : "▼"}</span></button>
           <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={() => update({ theme: theme === "dark" ? "light" : "dark" })}>
             <span aria-hidden>{theme === "dark" ? "☾" : "☀"}</span>
           </button>
         </header>
         </div>
-        <div className="panel-body">
+        <div className="panel-body" ref={bodyRef}>
         <div className="tabs">
           <button type="button" aria-pressed={tab === "books"} onClick={() => switchTab("books")}>Books of the Bible</button>
           <button type="button" aria-pressed={tab === "legend"} onClick={() => switchTab("legend")}>Legend</button>
