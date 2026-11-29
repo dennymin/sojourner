@@ -22,6 +22,17 @@ p { margin: 0; }
 .maplibregl-ctrl-attrib { color: #333; }
 :root[data-theme="dark"] .maplibregl-ctrl-group button { filter: invert(.85); }
 :root[data-theme="dark"] .maplibregl-ctrl-group { background: #24231C; }
+.walk-control[hidden] { display: none; }
+.walk-control button::before { content: ""; position: absolute; inset: 9px; background: #333; }
+.walk-control button { position: relative; }
+.walk-control .play::before { clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+.walk-control .pause::before { clip-path: polygon(8% 0, 38% 0, 38% 100%, 8% 100%, 8% 0, 62% 0, 92% 0, 92% 100%, 62% 100%, 62% 0); }
+/* Travellers hop from stretch to stretch, swapping between two drawings. */
+.walker { width: 28px; height: 42px; pointer-events: none; }
+.walker svg { position: absolute; inset: 0; filter: drop-shadow(0 0 1.5px var(--bg)); }
+.walker.stride svg:first-child, .walker:not(.stride) svg:last-child { visibility: hidden; }
+.walker.west svg { transform: scaleX(-1); }
+.walker.faded svg { opacity: .35; }
 .problem { position: absolute; inset: auto 0 48px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 14px; background: var(--surface); border: 1px solid var(--hl); border-radius: 8px; }
 /* The two boxes on the map: pills that grow in place. */
 .map-box { position: absolute; top: 10px; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 4px 14px rgb(0 0 0 / .18); }

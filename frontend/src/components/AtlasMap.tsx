@@ -5,6 +5,7 @@ import { LngLatBounds, Map as MapLibre, NavigationControl, ScaleControl, setWork
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat } from "@/data/geometry";
 import { buildStyle, dimming, HIT_LAYERS, layerFilters, nameOrder, type Theme } from "@/lib/mapStyle";
+import { Walkers } from "./walkers";
 import { coveredHeight, SHEET_QUERY, type Sheet } from "./useSheet";
 
 /** Shown when nothing is highlighted. */
@@ -29,6 +30,7 @@ interface Props {
 export default function AtlasMap(props: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibre | null>(null);
+  const walkers = useRef<Walkers | null>(null);
   const latest = useRef(props);
   const styledTheme = useRef(props.theme);
   useEffect(() => { latest.current = props; });
@@ -48,6 +50,8 @@ export default function AtlasMap(props: Props) {
     m.touchZoomRotate.disableRotation();
     m.keyboard.disableRotation();
     m.addControl(new NavigationControl({ showCompass: false }), "top-left");
+    walkers.current = new Walkers();
+    m.addControl(walkers.current, "top-left");
     m.addControl(new ScaleControl({ unit: "imperial" }), "bottom-left");
 
     // On narrow screens start with the credits folded so they don't cover the scale.
@@ -93,13 +97,14 @@ export default function AtlasMap(props: Props) {
       // Lets the browser tests see where the camera is.
       m.getContainer().dataset.camera = [c.lng, c.lat, m.getZoom()].join();
     });
-    return () => { m.remove(); map.current = null; };
+    return () => { m.remove(); map.current = null; walkers.current = null; };
   }, []);
 
   const { theme, visible, highlighted, focus, target } = props;
   useEffect(() => {
     const m = map.current;
     if (!m) return;
+    walkers.current?.update({ theme, visible, highlighted, focus });
     if (styledTheme.current !== theme) {
       styledTheme.current = theme;
       m.setStyle(buildStyle(theme, visible, highlighted), { diff: false });

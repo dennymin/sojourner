@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-11-28
 
+- **Walking travellers:** Abraham, Isaac and Jacob each walk their journey on the map while it is shown, with a pause button. ([#18](https://github.com/dennymin/sojourner/pull/18))
 - **Names:** Rivers and routes show their names when highlighted, a hovered or chosen place always shows its name, and highlighted names can be clicked. ([#15](https://github.com/dennymin/sojourner/pull/15))
 - **Loading screen:** A plain white or black screen while the page loads, in place of the loading text. ([#16](https://github.com/dennymin/sojourner/pull/16))
 - **Map boxes:** The Selected box grows in place like the place details, both with animation and a bolder caret. Lines separate the books in the Selected list. ([#13](https://github.com/dennymin/sojourner/pull/13))

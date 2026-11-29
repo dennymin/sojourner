@@ -3,6 +3,7 @@ import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, describeSelection, keysFor, keysForSelection, toggleBook, toggleChapter } from "./atlas";
 import { layerFilters, middleOf } from "./mapStyle";
 import { parseRefs, search } from "./search";
+import { JOURNEYS, stepsOf } from "./walk";
 
 describe("data", () => {
   it("gives every legend entry a description and a place on the map, and nothing extra", () => {
@@ -127,5 +128,24 @@ describe("naming lines", () => {
     for (const id of ["a-label", "a-line-label"]) expect(filter(id)).toContain('["literal",["ur"]]');
     expect(filter("h-label")).toContain('["literal",["nile"]]');
     expect(filter("h-label")).toContain("middle");
+  });
+});
+
+describe("walking a journey", () => {
+  it("takes one hop per short stretch and several over a long one, facing the way it goes", () => {
+    const steps = stepsOf([[[0, 0], [0.5, 0], [2.1, 0]], [[2.1, 0], [2.1, 0.5], [2, 0.5]]]);
+    expect(steps.map((s) => s.at.map((n) => +n.toFixed(2)))).toEqual([[0, 0], [0.5, 0], [1.3, 0], [2.1, 0], [2.1, 0.5], [2, 0.5]]);
+    expect(steps.map((s) => s.west)).toEqual([false, false, false, false, false, true]);
+  });
+  it("starts and ends every journey where its line does", () => {
+    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob"]);
+    for (const key of JOURNEYS) {
+      const lines = SHAPES[key].lines!;
+      const steps = stepsOf(lines);
+      expect(steps[0].at).toEqual(lines[0][0]);
+      expect(steps.at(-1)!.at).toEqual(lines.at(-1)!.at(-1));
+      // Each leg begins where the last one ended, so he never jumps.
+      for (let i = 1; i < lines.length; i++) expect(lines[i][0]).toEqual(lines[i - 1].at(-1));
+    }
   });
 });
