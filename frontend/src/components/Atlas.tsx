@@ -1,0 +1,206 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import notes from "@/data/notes.json";
+import { SHAPES } from "@/data/geometry";
+import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, keysFor, LEGEND, PLACES } from "@/lib/atlas";
+import { COLORS, type Theme } from "@/lib/mapStyle";
+import { search } from "@/lib/search";
+import { load, save } from "@/lib/storage";
+import AtlasMap, { type Target } from "./AtlasMap";
+
+const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+export default function Atlas() {
+  const [initial] = useState(load);
+  const [saved, setSaved] = useState(initial);
+  const [system, setSystem] = useState<Theme>(systemTheme);
+  const [query, setQuery] = useState("");
+  const [hover, setHover] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [target, setTarget] = useState<Target | null>(null);
+  const [note, setNote] = useState("");
+  const [storageOk, setStorageOk] = useState(true);
+
+  const { visible, custom, tab, book, chapters } = saved;
+  const theme = saved.theme ?? system;
+  const update = (patch: Partial<typeof saved>) => {
+    setNote("");
+    setSaved((s) => ({ ...s, ...patch }));
+  };
+
+  useEffect(() => {
+    const ok = save(saved);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reports whether the browser accepted the write
+    setStorageOk(ok);
+  }, [saved]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => setSystem(systemTheme());
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const bookKeys = useMemo(() => (tab === "books" ? keysFor(book, chapters) : []), [tab, book, chapters]);
+  const highlighted = useMemo(
+    () => [...new Set([...bookKeys, ...(hover ? [hover] : []), ...(selected ? [selected] : [])])],
+    [hover, selected, bookKeys],
+  );
+  const focus = hover ?? selected;
+
+  const shown = new Set(visible);
+  const setKeys = (keys: string[], on: boolean) => {
+    const next = new Set(visible);
+    for (const k of keys) if (on) next.add(k); else next.delete(k);
+    update({ visible: [...next] });
+  };
+  const flyTo = (keys: string[]) => {
+    const bounds = boundsOf(keys);
+    if (bounds) setTarget((t) => ({ bounds, id: (t?.id ?? 0) + 1 }));
+  };
+  const show = (key: string) => { setSelected(key); flyTo([key]); };
+  const pickBook = (next: string | null) => {
+    setSelected(null);
+    update({ book: next, chapters: [] });
+    flyTo(keysFor(next, []));
+  };
+  const toggleChapter = (c: number) => {
+    const adding = !chapters.includes(c);
+    const next = adding ? [...chapters, c].sort((a, b) => a - b) : chapters.filter((x) => x !== c);
+    setSelected(null);
+    update({ chapters: next });
+    // Keep the map still when something is taken away.
+    if (adding) flyTo(keysFor(book, next));
+  };
+
+  const matches = useMemo(() => search(query), [query]);
+  const hoverProps = (key: string) => ({
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === "mouse") setHover(key); },
+    onPointerLeave: () => setHover(null),
+  });
+
+  return (
+    <div className="app">
+      <main className="stage">
+        <AtlasMap
+          theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
+          initialBounds={boundsOf(keysFor(initial.book, initial.chapters))}
+          onHover={setHover} onSelect={setSelected}
+          onView={(view) => setSaved((s) => ({ ...s, view }))}
+        />
+        {focus && (
+          <article className="card" aria-live="polite">
+            <h2>{PLACES[focus].name}</h2>
+            <p>{PLACES[focus].description}</p>
+            {SHAPES[focus].uncertain && <p className="soft"><em>{SHAPES[focus].uncertain}</em></p>}
+            {PLACES[focus].refs && <p className="soft refs">{PLACES[focus].refs}</p>}
+            {selected === focus && <button type="button" className="btn close" onClick={() => setSelected(null)} aria-label="Close">×</button>}
+          </article>
+        )}
+      </main>
+
+      <aside className="panel" aria-label="Atlas controls">
+        <header>
+          <div>
+            <h1>Sojourner</h1>
+            <p className="soft">Where the patriarchs settled, and who came after</p>
+          </div>
+          <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={() => update({ theme: theme === "dark" ? "light" : "dark" })}>
+            <span aria-hidden>{theme === "dark" ? "☾" : "☀"}</span>
+          </button>
+        </header>
+        <div className="tabs">
+          <button type="button" aria-pressed={tab === "books"} onClick={() => update({ tab: "books" })}>Books of the Bible</button>
+          <button type="button" aria-pressed={tab === "legend"} onClick={() => update({ tab: "legend" })}>Legend</button>
+        </div>
+        {!storageOk && <p className="soft">Your browser is blocking storage, so changes won’t be remembered.</p>}
+
+        {tab === "legend" ? (
+          <>
+            <input type="search" className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search, e.g. Mahanaim or Gen 26" aria-label="Search the legend" />
+            <div className="bar">
+              <button type="button" className="btn" onClick={() => { update({ custom: visible }); setNote("Saved as your default in this browser."); }}>Save as default</button>
+              <button type="button" className="btn" onClick={() => update({ visible: ALL_KEYS })}>Show all</button>
+              <button type="button" className="btn" onClick={() => update({ visible: [] })}>Hide all</button>
+              {custom && <button type="button" className="btn" onClick={() => update({ visible: custom })}>Reset to my default</button>}
+              {custom && <button type="button" className="btn" onClick={() => { update({ custom: null }); setNote("Saved default forgotten."); }}>Forget my default</button>}
+            </div>
+            <p className="soft" role="status">{note}</p>
+            {matches?.size === 0 && <p className="soft">No matches. Try fewer letters.</p>}
+            {LEGEND.map((section) => {
+              const items = section.items.filter((i) => !matches || matches.has(i.key));
+              if (!items.length) return null;
+              const keys = items.map((i) => i.key);
+              return (
+                <section key={section.title}>
+                  <h2>
+                    {section.title}
+                    <span>
+                      <button type="button" className="btn mini" aria-label={`Show all: ${section.title}`} onClick={() => setKeys(keys, true)}>All</button>
+                      <button type="button" className="btn mini" aria-label={`Hide all: ${section.title}`} onClick={() => setKeys(keys, false)}>None</button>
+                    </span>
+                  </h2>
+                  {items.map((item, i) => (
+                    <div key={item.key}>
+                      {item.group && item.group !== items[i - 1]?.group && <h3>{item.group}</h3>}
+                      <div className={`row${hover === item.key || selected === item.key ? " hl" : ""}`} {...hoverProps(item.key)}>
+                        <label>
+                          <input type="checkbox" checked={shown.has(item.key)} onChange={(e) => setKeys([item.key], e.target.checked)} />
+                          <i className="swatch" style={{ background: COLORS[theme][SHAPES[item.key].color] }} aria-hidden />
+                          <span>{item.label}{item.note && <small>{item.note}</small>}</span>
+                        </label>
+                        <button type="button" className="btn mini" onClick={() => show(item.key)} aria-label={`Find ${item.label} on the map`}>Find</button>
+                      </div>
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
+            <section className="notes">
+              <h2>Notes</h2>
+              {notes.map((n) => <details key={n.title}><summary>{n.title}</summary><p>{n.body}</p></details>)}
+            </section>
+          </>
+        ) : (
+          <>
+            <p className="soft">Pick a book to highlight every place it names, then one or more chapters to narrow it down. Click again to clear.</p>
+            <div className="books">
+              <nav aria-label="Books">
+                {BOOKS.map((g) => (
+                  <div key={g.testament}>
+                    <h3>{g.testament}</h3>
+                    {g.books.map((b) => (
+                      <button type="button" key={b} className="book" disabled={!CHAPTERS[b]} title={CHAPTERS[b] ? undefined : "Coming soon"} aria-pressed={b === book} onClick={() => pickBook(b === book ? null : b)}>{b}</button>
+                    ))}
+                  </div>
+                ))}
+              </nav>
+              <div>
+                {!book ? <p className="soft">Choose a book to see its chapters.</p> : (
+                  <>
+                    <h3 className="chapters-head">{book}{chapters.length > 0 && <button type="button" className="btn mini" onClick={() => { setSelected(null); update({ chapters: [] }); }}>Clear chapters</button>}</h3>
+                    <div className="chapters">
+                      {Object.keys(CHAPTERS[book]).map(Number).map((c) => {
+                        const n = keysFor(book, [c]).length;
+                        return <button type="button" key={c} className={n ? "has" : ""} aria-pressed={chapters.includes(c)} aria-label={`${book} ${c}, ${n} ${n === 1 ? "place" : "places"}`} onClick={() => toggleChapter(c)}>{c}</button>;
+                      })}
+                    </div>
+                    <h3>Places in {book}{chapters.length ? ` ${chapters.join(", ")}` : ""} ({bookKeys.length})</h3>
+                    {!bookKeys.length && <p className="soft">No places on this map are named in {chapters.length > 1 ? "these chapters" : "this chapter"}.</p>}
+                    <div className="bar">
+                      {[...bookKeys].sort((a, b) => PLACES[a].name.localeCompare(PLACES[b].name)).map((k) => (
+                        <button type="button" key={k} className={`btn chip${selected === k ? " hl" : ""}`} {...hoverProps(k)} onClick={() => show(k)}>{PLACES[k].name}</button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+        <footer className="soft">Regions, borders and routes are approximate. The base map shows today’s coastlines, lakes and reservoirs.</footer>
+      </aside>
+    </div>
+  );
+}

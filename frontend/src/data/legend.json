@@ -1,0 +1,510 @@
+[
+ {
+  "title": "Abraham's family",
+  "items": [
+   {
+    "key": "hebron",
+    "label": "Abraham buried at Machpelah",
+    "note": "Hebron, Gen 23; 25:9",
+    "group": null
+   },
+   {
+    "key": "blr",
+    "label": "Isaac at Beer-lahai-roi",
+    "note": "Gen 25:11",
+    "group": null
+   },
+   {
+    "key": "keturah",
+    "label": "Keturah's sons sent east",
+    "note": "Gen 25:6",
+    "group": null
+   },
+   {
+    "key": "midian",
+    "label": "Midian",
+    "note": "A son of Keturah, Gen 25:2",
+    "group": null
+   },
+   {
+    "key": "ishmael",
+    "label": "Ishmael in Paran",
+    "note": "Gen 21:21",
+    "group": null
+   },
+   {
+    "key": "ishmael-range",
+    "label": "Ishmaelite range",
+    "note": "Shur to Havilah, Gen 25:18",
+    "group": null
+   }
+  ]
+ },
+ {
+  "title": "Journeys",
+  "items": [
+   {
+    "key": "j-abraham",
+    "label": "Abraham",
+    "note": "Ur, Haran, Canaan, Egypt",
+    "group": null
+   },
+   {
+    "key": "j-isaac",
+    "label": "Isaac",
+    "note": "Gerar, Beersheba, Hebron",
+    "group": null
+   },
+   {
+    "key": "j-jacob",
+    "label": "Jacob",
+    "note": "To Haran and back via Mahanaim; to Egypt",
+    "group": null
+   }
+  ]
+ },
+ {
+  "title": "Promised land and kingdoms",
+  "items": [
+   {
+    "key": "gen15",
+    "label": "Land promised to Abram",
+    "note": "Gen 15:18; river of Egypt to the Euphrates",
+    "group": null
+   },
+   {
+    "key": "num34",
+    "label": "Canaan's borders",
+    "note": "Num 34; as allotted to the tribes",
+    "group": null
+   },
+   {
+    "key": "united",
+    "label": "United Israel",
+    "note": "c. 1010 to 930 BC",
+    "group": null
+   },
+   {
+    "key": "israel",
+    "label": "Israel",
+    "note": "Northern kingdom after c. 930 BC",
+    "group": null
+   },
+   {
+    "key": "judah",
+    "label": "Judah",
+    "note": "Southern kingdom",
+    "group": null
+   },
+   {
+    "key": "border",
+    "label": "Frontier",
+    "note": "Between Israel and Judah",
+    "group": null
+   }
+  ]
+ },
+ {
+  "title": "Peoples and empires",
+  "items": [
+   {
+    "key": "philistia",
+    "label": "Philistia",
+    "note": "Coastal cities, from c. 1175 BC",
+    "group": null
+   },
+   {
+    "key": "assyria",
+    "label": "Assyria",
+    "note": "Took Israel, 722 BC",
+    "group": null
+   },
+   {
+    "key": "babylonia",
+    "label": "Babylonia",
+    "note": "Took Judah, 586 BC",
+    "group": null
+   },
+   {
+    "key": "hittite",
+    "label": "Hittite Empire",
+    "note": "c. 1650 to 1180 BC",
+    "group": null
+   },
+   {
+    "key": "neohittite",
+    "label": "Neo-Hittite kingdoms",
+    "note": "c. 1180 to 700 BC",
+    "group": null
+   },
+   {
+    "key": "hittites-hebron",
+    "label": "Hittites of Genesis 23",
+    "note": "Sons of Heth, at Hebron",
+    "group": null
+   }
+  ]
+ },
+ {
+  "title": "Cities",
+  "items": [
+   {
+    "key": "jerusalem",
+    "label": "Jerusalem",
+    "note": "Judah's capital",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "hebron",
+    "label": "Hebron",
+    "note": "Machpelah, Gen 23",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "beersheba",
+    "label": "Beersheba",
+    "note": "Gen 21:31; 26:23-33",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "gerar",
+    "label": "Gerar",
+    "note": "Gen 20; 26:1",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "blr",
+    "label": "Beer-lahai-roi",
+    "note": "Gen 16:14; 25:11",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "kadesh",
+    "label": "Kadesh",
+    "note": "Gen 14:7; 16:14",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "gaza",
+    "label": "Gaza",
+    "note": "On the Philistine coast",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "bethel",
+    "label": "Bethel (Luz)",
+    "note": "Formerly Luz, Gen 12:8; 28:19",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "shechem",
+    "label": "Shechem",
+    "note": "Gen 12:6",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "mahanaim",
+    "label": "Mahanaim",
+    "note": "Gen 32:1–2; in Gilead, east of the Jordan",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "peniel",
+    "label": "Peniel (Penuel)",
+    "note": "Gen 32:30–31; by the Jabbok",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "succoth",
+    "label": "Succoth",
+    "note": "Gen 33:17; Jacob's booths, east of the Jordan",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "el-elohe-israel",
+    "label": "El-Elohe-Israel",
+    "note": "Gen 33:20; Jacob's altar at Shechem",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "samaria",
+    "label": "Samaria",
+    "note": "Israel's capital from c. 880 BC",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "dan",
+    "label": "Dan",
+    "note": "Northern limit of Israel",
+    "group": "Canaan, Gilead and the Negev"
+   },
+   {
+    "key": "damascus",
+    "label": "Damascus",
+    "note": "Gen 14:15; 15:2",
+    "group": "Syria and Anatolia"
+   },
+   {
+    "key": "haran",
+    "label": "Haran",
+    "note": "Gen 11:31; 28:10",
+    "group": "Syria and Anatolia"
+   },
+   {
+    "key": "carchemish",
+    "label": "Carchemish",
+    "note": "Neo-Hittite city on the Euphrates",
+    "group": "Syria and Anatolia"
+   },
+   {
+    "key": "hamath",
+    "label": "Hamath",
+    "note": "Neo-Hittite kingdom",
+    "group": "Syria and Anatolia"
+   },
+   {
+    "key": "hattusa",
+    "label": "Hattusa",
+    "note": "Hittite capital",
+    "group": "Syria and Anatolia"
+   },
+   {
+    "key": "nineveh",
+    "label": "Nineveh",
+    "note": "Assyrian capital",
+    "group": "Mesopotamia"
+   },
+   {
+    "key": "ashur",
+    "label": "Ashur",
+    "note": "Assyria's old capital",
+    "group": "Mesopotamia"
+   },
+   {
+    "key": "babylon",
+    "label": "Babylon",
+    "note": "Babylonian capital",
+    "group": "Mesopotamia"
+   },
+   {
+    "key": "ur",
+    "label": "Ur",
+    "note": "Gen 11:31; off the map, southeast",
+    "group": "Mesopotamia"
+   }
+  ]
+ },
+ {
+  "title": "Lands and regions",
+  "items": [
+   {
+    "key": "egypt",
+    "label": "Egypt",
+    "note": "Nile valley and delta",
+    "group": null
+   },
+   {
+    "key": "sinai",
+    "label": "Sinai",
+    "note": "Peninsula between the two gulfs",
+    "group": null
+   },
+   {
+    "key": "negev",
+    "label": "Negev",
+    "note": "Dry south of Canaan, Gen 12:9",
+    "group": null
+   },
+   {
+    "key": "shur",
+    "label": "Shur",
+    "note": "Wilderness on Egypt's frontier",
+    "group": null
+   },
+   {
+    "key": "canaan",
+    "label": "Canaan",
+    "note": "West of the Jordan, Gen 10:19",
+    "group": null
+   },
+   {
+    "key": "gilead",
+    "label": "Gilead",
+    "note": "East of the Jordan",
+    "group": null
+   },
+   {
+    "key": "ammon",
+    "label": "Ammon",
+    "note": "From Lot, Gen 19:38",
+    "group": null
+   },
+   {
+    "key": "moab",
+    "label": "Moab",
+    "note": "From Lot, Gen 19:37",
+    "group": null
+   },
+   {
+    "key": "edom",
+    "label": "Edom",
+    "note": "Esau's land, Gen 36:8",
+    "group": null
+   },
+   {
+    "key": "aram",
+    "label": "Aram",
+    "note": "Syria, around Damascus",
+    "group": null
+   },
+   {
+    "key": "paddan",
+    "label": "Paddan-aram",
+    "note": "Haran's region; Gen 25:20; 28:2",
+    "group": null
+   },
+   {
+    "key": "anatolia",
+    "label": "Anatolia",
+    "note": "Hittite heartland",
+    "group": null
+   },
+   {
+    "key": "cyprus",
+    "label": "Cyprus",
+    "note": "Island in the Mediterranean",
+    "group": null
+   }
+  ]
+ },
+ {
+  "title": "Water",
+  "items": [
+   {
+    "key": "med",
+    "label": "Mediterranean Sea",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "redsea",
+    "label": "Red Sea",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "suez",
+    "label": "Gulf of Suez",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "aqaba",
+    "label": "Gulf of Aqaba",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "deadsea",
+    "label": "Dead Sea",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "galilee",
+    "label": "Sea of Galilee",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "nile",
+    "label": "Nile",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "jordan",
+    "label": "Jordan",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "euphrates",
+    "label": "Euphrates",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "tigris",
+    "label": "Tigris",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "wadi",
+    "label": "Valley of Gerar",
+    "note": "Seasonal stream (wadi)",
+    "group": null
+   }
+  ]
+ },
+ {
+  "title": "Terrain",
+  "items": [
+   {
+    "key": "desert",
+    "label": "Desert and wilderness",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "syrian",
+    "label": "Syrian desert",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "arabian",
+    "label": "Arabian desert",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "taurus",
+    "label": "Taurus",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "zagros",
+    "label": "Zagros",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "hermon",
+    "label": "Hermon and Lebanon",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "hills",
+    "label": "Hill country of Canaan",
+    "note": "",
+    "group": null
+   },
+   {
+    "key": "seir",
+    "label": "Mt Seir",
+    "note": "Edom",
+    "group": null
+   },
+   {
+    "key": "mt-sinai",
+    "label": "Mt Sinai",
+    "note": "",
+    "group": null
+   }
+  ]
+ }
+]
