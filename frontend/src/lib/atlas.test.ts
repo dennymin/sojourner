@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, describeSelection, keysFor, keysForSelection, toggleBook, toggleChapter } from "./atlas";
+import { layerFilters, middleOf } from "./mapStyle";
 import { parseRefs, search } from "./search";
 
 describe("data", () => {
@@ -113,5 +114,18 @@ describe("choosing several books", () => {
     expect(new Set(keys)).toEqual(new Set([...keysFor("Exodus", [2]), ...keysFor("John", [18])]));
     expect(describeSelection({ John: [], Exodus: [2] })).toBe("Exodus 2; John");
     expect(keysForSelection({})).toEqual([]);
+  });
+});
+
+describe("naming lines", () => {
+  it("names a line halfway along its longest part", () => {
+    expect(middleOf([[[0, 0], [1, 0]], [[0, 5], [1, 5], [10, 5]]])).toEqual([5, 5]);
+    expect(middleOf([[[3, 4]]])).toEqual([3, 4]);
+  });
+  it("gives a highlighted name its own label instead of the plain one", () => {
+    const filter = (id: string) => JSON.stringify(layerFilters("light", ["nile", "ur"], ["nile"]).find((f) => f.id === id)!.filter);
+    for (const id of ["a-label", "a-line-label"]) expect(filter(id)).toContain('["literal",["ur"]]');
+    expect(filter("h-label")).toContain('["literal",["nile"]]');
+    expect(filter("h-label")).toContain("middle");
   });
 });
