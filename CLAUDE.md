@@ -1,0 +1,71 @@
+# CLAUDE.md
+
+Guidance for Claude Code, and anyone else, working in this repo.
+
+Sojourner is an interactive Bible atlas: a real pan-and-zoom map with places
+highlighted by book and chapter. Live at https://dennymin.github.io/sojourner/.
+
+## Layout
+
+- `frontend/`: the whole app. Next.js static export, React, TypeScript, MapLibre GL
+- `backend/`: empty for now
+- `CHANGELOG.md`: one line per pull request, newest first
+
+## Commands
+
+Run these in `frontend/`:
+
+```bash
+npm run dev       # http://localhost:4310 (3000 is left free for other projects)
+npm run check     # types, lint, unit tests, build, browser tests; run before every PR
+npm test          # unit tests only
+npm run test:e2e  # browser tests only; needs Google Chrome and a fresh build
+```
+
+## Where things are
+
+In `frontend/src`:
+
+| Path | What it does |
+|---|---|
+| `components/Atlas.tsx` | Main screen and all app state |
+| `components/AtlasMap.tsx` | The MapLibre map |
+| `components/MapBox.tsx` | The pill that grows into a box; used by both boxes on the map |
+| `components/useSheet.ts` | The draggable bottom panel on phones; its heights match `globals.css` |
+| `lib/mapStyle.ts` | Map layers, colors, highlighting and dimming |
+| `lib/atlas.ts` | Selection logic: which books and chapters highlight which places |
+| `lib/search.ts` | Legend search, including verse references |
+| `data/` | All content, described below |
+
+## Content
+
+- Each place has one key used across `data/`: `geometry.ts` (location and style),
+  `places.json` (name, description, references), `legend.json` (where it is listed)
+  and `chapters.json` (which chapters name it).
+- A chapter lists a place only if the text names it. Check against the Bible text
+  rather than memory, and follow the NASB where translations differ.
+- If a place's location is debated, say so in its `uncertain` field.
+- The unit tests check that references and chapter lists agree.
+
+## Rules
+
+- **Never commit secrets.** The app needs no API keys, and the repo is public.
+- **No accounts, no server.** Only the light/dark choice is saved, in local storage.
+  Every visit opens on Genesis 12.
+- **One feature per pull request**, with a line in `CHANGELOG.md`. Never push to
+  `main`: it is protected, and merging publishes the live site.
+- **Phone and desktop both matter.** Check changes at both sizes and in light and dark.
+- **Moving the phone panel must never move the map.**
+- Respect reduced motion in anything animated.
+- Prefer TypeScript, and avoid adding dependencies.
+
+## Gotchas
+
+- This Next.js version is newer than most guides. See `frontend/AGENTS.md`, which
+  `next dev` generates; leave it in place.
+- MapLibre's worker is copied to `public/maplibre` by `scripts/copy-maplibre-worker.mts`
+  before `dev` and `build`. Don't edit or commit the copy.
+- The live site runs under `/sojourner`. Build URLs from `NEXT_PUBLIC_BASE_PATH`.
+- Browser tests replace the outside map services with stand-ins, so map labels aren't
+  drawn. Check label changes in a real browser.
+- Browser tests run with reduced motion unless a test turns motion on.

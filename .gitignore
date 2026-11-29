@@ -12,3 +12,6 @@ secrets/
 node_modules/
 .DS_Store
 *.log
+
+# private notes for one computer
+CLAUDE.local.md
