@@ -378,5 +378,225 @@
   "name": "Mount Sinai (Horeb)",
   "description": "The mountain of God where Moses sees the burning bush and Israel receives the law.",
   "refs": "Ex 3:1; 19:11, 18–20; 24:16; 31:18; 1 Kings 19:8"
+ },
+ "bethlehem": {
+  "name": "Bethlehem (Ephrath)",
+  "description": "Rachel is buried on the way here. David’s home town, and where Jesus is born and the magi come.",
+  "refs": "Gen 35:19; 48:7; Ruth 1:1–2; 1 Sam 16:1–13; Mic 5:2; Matt 2:1–16; Luke 2:4–20; John 7:42"
+ },
+ "nazareth": {
+  "name": "Nazareth",
+  "description": "Gabriel comes to Mary here. Jesus grows up in Nazareth and is later rejected in its synagogue.",
+  "refs": "Matt 2:23; 4:13; Mark 1:9; Luke 1:26; 2:39–51; 4:16–30; John 1:45–46"
+ },
+ "capernaum": {
+  "name": "Capernaum",
+  "description": "The town on the Sea of Galilee where Jesus lives during his ministry: the centurion’s servant, the paralytic let down through the roof, and the bread of life discourse.",
+  "refs": "Matt 4:13; 8:5–13; 11:23; 17:24; Mark 1:21–34; 2:1–12; 9:33; Luke 4:31–41; 7:1–10; John 2:12; 4:46–54; 6:17, 24–59"
+ },
+ "bethsaida": {
+  "name": "Bethsaida",
+  "description": "Home of Philip, Andrew and Peter. A blind man is healed here, and the five thousand are fed nearby.",
+  "refs": "Matt 11:21; Mark 6:45; 8:22–26; Luke 9:10–17; 10:13; John 1:44; 12:21"
+ },
+ "chorazin": {
+  "name": "Chorazin",
+  "description": "A town near Capernaum, rebuked with Bethsaida for not repenting at Jesus’ mighty works.",
+  "refs": "Matt 11:21; Luke 10:13"
+ },
+ "cana": {
+  "name": "Cana",
+  "description": "Jesus turns water to wine at a wedding and heals the royal official’s son from here. Nathanael’s home.",
+  "refs": "John 2:1–11; 4:46–54; 21:2"
+ },
+ "nain": {
+  "name": "Nain",
+  "description": "Jesus raises a widow’s only son at the town gate.",
+  "refs": "Luke 7:11–17"
+ },
+ "magdala": {
+  "name": "Magdala (Magadan, Dalmanutha)",
+  "description": "Jesus crosses to this shore after feeding the four thousand. Probably the home of Mary Magdalene.",
+  "refs": "Matt 15:39; Mark 8:10"
+ },
+ "gennesaret": {
+  "name": "Gennesaret",
+  "description": "The plain on the northwest shore where the sick are healed by touching the fringe of Jesus’ cloak. The sea is also called the lake of Gennesaret.",
+  "refs": "Matt 14:34–36; Mark 6:53–56"
+ },
+ "tiberias": {
+  "name": "Tiberias",
+  "description": "Herod Antipas’s city on the western shore. Boats from here come to the place of the feeding.",
+  "refs": "John 6:23"
+ },
+ "tyre": {
+  "name": "Tyre",
+  "description": "Phoenician port, often paired with Sidon. Jesus heals a Canaanite (Syrophoenician) woman’s daughter in this region.",
+  "refs": "2 Sam 5:11; 1 Kings 5:1; Ezek 26; Matt 11:21–22; 15:21–28; Mark 3:8; 7:24–31; Luke 6:17; 10:13–14; Acts 21:3–7"
+ },
+ "sidon": {
+  "name": "Sidon",
+  "description": "Phoenician port and the northern limit of the Canaanites. Crowds come from here to hear Jesus.",
+  "refs": "Gen 10:19; 49:13; Judg 1:31; 1 Kings 17:9; Matt 11:21–22; 15:21; Mark 3:8; 7:31; Luke 4:26; 6:17; 10:13–14; Acts 27:3"
+ },
+ "zarephath": {
+  "name": "Zarephath",
+  "description": "Where Elijah stays with a widow during the famine, as Jesus recalls at Nazareth.",
+  "refs": "1 Kings 17:8–24; Obad 1:20; Luke 4:26"
+ },
+ "caesarea-philippi": {
+  "name": "Caesarea Philippi",
+  "description": "Near the springs of the Jordan below Hermon, where Peter confesses, “You are the Christ.”",
+  "refs": "Matt 16:13–20; Mark 8:27–30"
+ },
+ "gerasenes": {
+  "name": "Country of the Gerasenes (Gadarenes)",
+  "description": "Across the Sea of Galilee, where Jesus sends a legion of demons into a herd of pigs.",
+  "refs": "Matt 8:28–34; Mark 5:1–20; Luke 8:26–39"
+ },
+ "sychar": {
+  "name": "Sychar (Jacob’s well)",
+  "description": "Jesus meets a Samaritan woman at Jacob’s well, near the ground Jacob gave to Joseph.",
+  "refs": "John 4:5–42"
+ },
+ "aenon": {
+  "name": "Aenon near Salim",
+  "description": "John baptizes here “because there was much water.”",
+  "refs": "John 3:23"
+ },
+ "bethany-beyond": {
+  "name": "Bethany beyond the Jordan",
+  "description": "Where John was baptizing; Jesus later withdraws here and many believe. Not the Bethany of Lazarus.",
+  "refs": "John 1:28; 3:26; 10:40–42"
+ },
+ "jericho": {
+  "name": "Jericho",
+  "description": "The city in the Jordan valley that Israel takes first. Jesus heals Bartimaeus and calls Zacchaeus here; it is the road of the good Samaritan.",
+  "refs": "Num 22:1; Deut 34:1–3; Josh 6; 2 Kings 2:4–22; Matt 20:29–34; Mark 10:46–52; Luke 10:30; 18:35; 19:1–10"
+ },
+ "ephraim": {
+  "name": "Ephraim",
+  "description": "A town near the wilderness where Jesus stays after raising Lazarus.",
+  "refs": "John 11:54"
+ },
+ "arimathea": {
+  "name": "Arimathea",
+  "description": "Home of Joseph, who buries Jesus in his own new tomb.",
+  "refs": "Matt 27:57–60; Mark 15:43; Luke 23:50–53; John 19:38"
+ },
+ "emmaus": {
+  "name": "Emmaus",
+  "description": "The risen Jesus walks here with two disciples and is known to them in the breaking of bread.",
+  "refs": "Luke 24:13–35"
+ },
+ "ramah": {
+  "name": "Ramah",
+  "description": "“A voice was heard in Ramah”: Matthew quotes Jeremiah of Rachel weeping for her children.",
+  "refs": "Josh 18:25; Jer 31:15; Matt 2:18"
+ },
+ "sodom": {
+  "name": "Sodom and Gomorrah",
+  "description": "Lot settles here, and the Lord destroys the cities with fire. Jesus names Sodom as a warning of judgment.",
+  "refs": "Gen 10:19; 13:10–13; 14:2–12; 18:16–33; 19:1–29; Deut 29:23; 32:32; Matt 10:15; 11:23–24; Luke 10:12; 17:29"
+ },
+ "bethany": {
+  "name": "Bethany",
+  "description": "Village of Mary, Martha and Lazarus, where Jesus raises Lazarus, is anointed, and stays in his last week. Near here he ascends.",
+  "refs": "Matt 21:17; 26:6–13; Mark 11:1, 11–12; 14:3–9; Luke 19:29; 24:50–51; John 11:1–44; 12:1–8"
+ },
+ "bethphage": {
+  "name": "Bethphage",
+  "description": "The disciples are sent to find the colt for the entry into Jerusalem.",
+  "refs": "Matt 21:1–7; Mark 11:1–7; Luke 19:29–35"
+ },
+ "olives": {
+  "name": "Mount of Olives",
+  "description": "The ridge east of Jerusalem: the descent of the triumphal entry, the discourse on the end, and the walk to Gethsemane.",
+  "refs": "2 Sam 15:30; Zech 14:4; Matt 21:1; 24:3; 26:30; Mark 11:1; 13:3; 14:26; Luke 19:29, 37; 21:37; 22:39; John 8:1; Acts 1:12"
+ },
+ "gethsemane": {
+  "name": "Gethsemane",
+  "description": "Where Jesus prays, “not as I will, but as you will,” and is arrested.",
+  "refs": "Matt 26:36–56; Mark 14:32–50"
+ },
+ "kidron": {
+  "name": "Kidron valley",
+  "description": "The ravine between Jerusalem and the Mount of Olives, which Jesus crosses on the night of his arrest, as David once did.",
+  "refs": "2 Sam 15:23; John 18:1"
+ },
+ "golgotha": {
+  "name": "Golgotha (the Skull)",
+  "description": "The place outside the city where Jesus is crucified.",
+  "refs": "Matt 27:33–56; Mark 15:22–41; Luke 23:33–49; John 19:17–37"
+ },
+ "siloam": {
+  "name": "Pool of Siloam",
+  "description": "The blind man washes here and comes back seeing. Jesus also speaks of a tower that fell in Siloam.",
+  "refs": "Neh 3:15; Luke 13:4; John 9:7–11"
+ },
+ "bethesda": {
+  "name": "Pool of Bethesda",
+  "description": "Jesus heals a man who had been ill for thirty-eight years.",
+  "refs": "John 5:2–9"
+ },
+ "field-of-blood": {
+  "name": "Field of Blood (Akeldama)",
+  "description": "The potter’s field bought with the thirty pieces of silver.",
+  "refs": "Matt 27:6–10; Acts 1:18–19"
+ },
+ "galilee-region": {
+  "name": "Galilee",
+  "description": "The northern district where Jesus grows up, calls his disciples and does most of his ministry. He meets them here after rising.",
+  "refs": "Isa 9:1; Matt 4:12–25; 28:7–20; Mark 1:14–39; Luke 4:14; John 2:1–11; 7:1"
+ },
+ "samaria-region": {
+  "name": "Samaria (region)",
+  "description": "The district between Galilee and Judea, home of the Samaritans.",
+  "refs": "Luke 17:11; John 4:4–42; Acts 1:8; 8:1–25"
+ },
+ "judea": {
+  "name": "Judea",
+  "description": "The southern district around Jerusalem, under a Roman governor in Jesus’ ministry.",
+  "refs": "Matt 2:1; 3:1–5; 19:1; Mark 1:5; 10:1; Luke 1:65; 2:4; 3:1; John 3:22; 4:3; 11:7; Acts 1:8"
+ },
+ "judean-wilderness": {
+  "name": "Wilderness of Judea",
+  "description": "The dry slopes toward the Dead Sea where John preaches and, by tradition, Jesus is tempted.",
+  "refs": "Matt 3:1; 4:1–11; Mark 1:4, 12–13; Luke 3:2; 4:1–13"
+ },
+ "perea": {
+  "name": "Perea (beyond the Jordan)",
+  "description": "The land across the Jordan where Jesus teaches on his way to Jerusalem. The Gospels call it “beyond the Jordan”; Perea is its Roman-era name.",
+  "refs": "Matt 4:25; 19:1; Mark 3:8; 10:1; John 10:40"
+ },
+ "decapolis": {
+  "name": "Decapolis",
+  "description": "The “ten cities,” mostly Greek, southeast of the Sea of Galilee. The man freed from the legion proclaims Jesus here.",
+  "refs": "Matt 4:25; Mark 5:20; 7:31"
+ },
+ "idumea": {
+  "name": "Idumea",
+  "description": "The Edomite district south of Judea and homeland of Herod’s family. People come from here to hear Jesus.",
+  "refs": "Mark 3:8"
+ },
+ "iturea": {
+  "name": "Iturea and Trachonitis",
+  "description": "Herod Philip’s territory northeast of Galilee when John begins to preach.",
+  "refs": "Luke 3:1"
+ },
+ "abilene": {
+  "name": "Abilene",
+  "description": "Lysanias’s territory northwest of Damascus when John begins to preach.",
+  "refs": "Luke 3:1"
+ },
+ "syria": {
+  "name": "Syria (Roman province)",
+  "description": "The Roman province to the north. Quirinius governs it at the census, and news of Jesus’ healing spreads through it.",
+  "refs": "Matt 4:24; Luke 2:2; Acts 15:23"
+ },
+ "zebulun": {
+  "name": "Zebulun and Naphtali",
+  "description": "Old tribal lands in Galilee. Matthew quotes Isaiah: the people sitting in darkness saw a great light.",
+  "refs": "Josh 19:10–39; Isa 9:1–2; Matt 4:13–16"
  }
 }

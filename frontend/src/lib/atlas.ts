@@ -23,6 +23,9 @@ export function keysFor(book: string | null, selected: number[]): string[] {
   return [...new Set(lists.flat())];
 }
 
+/** How close to zoom for these entries: near enough for the finest label to show. */
+export const zoomFor = (keys: string[]) => Math.min(13, Math.max(9, ...keys.map((k) => (SHAPES[k]?.minZoom ?? 0) + 1)));
+
 /** South-west and north-east corners around the given entries. */
 export function boundsOf(keys: string[]): [LngLat, LngLat] | null {
   const pts = keys.flatMap((k) => {

@@ -56,6 +56,16 @@ test("chapters stay on until clicked again", async ({ page }) => {
   await expect(pressedChapters(page)).toHaveCount(0);
 });
 
+test("the Gospels are available, and their places can be found", async ({ page }) => {
+  await open(page);
+  for (const book of ["Matthew", "Mark", "Luke", "John"])
+    await expect(page.getByRole("button", { name: book, exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "John", exact: true }).click();
+  await page.getByRole("button", { name: /^John 18,/ }).click();
+  await page.locator(".chip", { hasText: "Kidron valley" }).click();
+  await expect(page.locator(".card")).toContainText("John 18:1");
+});
+
 test("choices survive a reload, and a cleared book stays cleared", async ({ page }) => {
   await open(page);
   await chapter(page, 14).click();
@@ -74,7 +84,7 @@ test("a saved default can be restored and forgotten", async ({ page }) => {
   await page.locator(".row input").first().check();
   await page.getByRole("button", { name: "Save as default" }).click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(78);
+  await expect(layers(page)).toHaveCount(122);
   await page.getByRole("button", { name: "Reset to my default" }).click();
   // Hebron is listed under both Abraham's family and Cities.
   await expect(layers(page)).toHaveCount(2);
@@ -116,10 +126,10 @@ test("two tabs don't overwrite each other", async ({ page, context }) => {
   await open(other);
   await tab(other, "Legend").click();
   await other.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(78);
+  await expect(layers(page)).toHaveCount(122);
   await page.getByRole("switch", { name: "Dark mode" }).click();
   await expect(other.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(layers(other)).toHaveCount(78);
+  await expect(layers(other)).toHaveCount(122);
 });
 
 test("works without WebGL", async ({ page }) => {

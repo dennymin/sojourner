@@ -3,14 +3,19 @@
 import { useEffect, useMemo, useState } from "react";
 import notes from "@/data/notes.json";
 import { SHAPES } from "@/data/geometry";
-import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, keysFor, LEGEND, PLACES } from "@/lib/atlas";
+import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, keysFor, LEGEND, PLACES, zoomFor } from "@/lib/atlas";
 import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
 import { load, parseSaved, save, STORAGE_KEY } from "@/lib/storage";
-import AtlasMap, { type Target } from "./AtlasMap";
+import AtlasMap, { type Frame, type Target } from "./AtlasMap";
 import { useSheet } from "./useSheet";
 
 const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+function frame(keys: string[]): Frame | null {
+  const bounds = boundsOf(keys);
+  return bounds && { bounds, maxZoom: zoomFor(keys) };
+}
 
 export default function Atlas() {
   const [initial] = useState(load);
@@ -66,8 +71,8 @@ export default function Atlas() {
     update({ visible: [...next] });
   };
   const flyTo = (keys: string[]) => {
-    const bounds = boundsOf(keys);
-    if (bounds) setTarget((t) => ({ bounds, id: (t?.id ?? 0) + 1 }));
+    const next = frame(keys);
+    if (next) setTarget((t) => ({ ...next, id: (t?.id ?? 0) + 1 }));
   };
   const { dragHeight, zone, grip } = useSheet(sheet, (next) => update({ sheet: next }));
   const show = (key: string) => {
@@ -104,7 +109,7 @@ export default function Atlas() {
       <main className="stage">
         <AtlasMap
           theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
-          initialBounds={boundsOf(keysFor(initial.book, initial.chapters))}
+          initialFrame={frame(keysFor(initial.book, initial.chapters))}
           onHover={setHover} onSelect={setSelected}
           onProblem={setProblem}
           onView={(view) => setSaved((s) => ({ ...s, view }))}

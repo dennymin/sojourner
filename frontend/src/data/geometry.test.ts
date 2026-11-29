@@ -40,6 +40,10 @@ describe("regions", () => {
     gilead: ["mahanaim", "peniel", "succoth"],
     edom: ["seir"], sinai: ["mt-sinai"], aram: ["damascus"], paddan: ["haran"],
     assyria: ["nineveh", "ashur"], babylonia: ["babylon", "ur"],
+    "galilee-region": ["nazareth", "capernaum", "chorazin", "cana", "nain", "magdala", "tiberias", "gennesaret"],
+    "samaria-region": ["sychar", "samaria", "shechem"],
+    judea: ["jerusalem", "bethlehem", "bethany", "jericho", "emmaus", "arimathea", "ephraim", "ramah", "golgotha", "gethsemane"],
+    perea: ["bethany-beyond"],
     hittite: ["hattusa", "carchemish"], neohittite: ["carchemish", "hamath"],
   }))("%s contains its places", (region, places) => {
     for (const p of places) expect(inRegion(p, region), p).toBe(true);
