@@ -42,3 +42,7 @@ next-env.d.ts
 
 # copied from maplibre-gl at build time
 /public/maplibre/
+
+# browser test output
+/test-results/
+/playwright-report/

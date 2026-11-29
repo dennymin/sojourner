@@ -58,6 +58,28 @@ describe("search", () => {
     expect(search("zzzzzz")!.size).toBe(0);
     expect(search("  ")).toBeNull();
   });
+  it("understands chapter spans, verse ranges and long book names", () => {
+    const span = search("Gen 12-15")!;
+    for (const c of [12, 13, 14, 15]) for (const k of keysFor("Genesis", [c])) expect(span).toContain(k);
+    expect(search("Genesis 12:1-3")).toEqual(search("Genesis 12"));
+    expect(search("Gen 11:31-12:20")).toEqual(search("Gen 11-12"));
+    expect(search("GEN12")).toEqual(search("gen. 12"));
+    expect(search("Song of Solomon 1")!.size).toBe(0);
+  });
+  it("treats single-chapter book references as verses", () => {
+    expect(parseRefs("Obad 1–21")).toEqual([{ book: "obad", from: 1, to: 1 }]);
+    expect(parseRefs("John 6:1; Judg 6–8")).toEqual([{ book: "john", from: 6, to: 6 }, { book: "judg", from: 6, to: 8 }]);
+  });
+});
+
+describe("cards and chapters agree", () => {
+  it("highlights a place in every indexed chapter its card cites", () => {
+    for (const [key, place] of Object.entries(PLACES))
+      for (const ref of parseRefs(place.refs))
+        for (const [book, chapters] of Object.entries(CHAPTERS))
+          if (book.toLowerCase().startsWith(ref.book))
+            for (let c = ref.from; c <= ref.to; c++) expect(chapters[c] ?? [], `${key} in ${book} ${c}`).toContain(key);
+  });
 });
 
 describe("storage", () => {

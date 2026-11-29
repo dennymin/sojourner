@@ -19,13 +19,17 @@ p { margin: 0; }
 .maplibregl-ctrl-attrib { color: #333; }
 :root[data-theme="dark"] .maplibregl-ctrl-group button { filter: invert(.85); }
 :root[data-theme="dark"] .maplibregl-ctrl-group { background: #24231C; }
+.problem { position: absolute; inset: auto 0 48px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 14px; background: var(--surface); border: 1px solid var(--hl); border-radius: 8px; }
 .card { position: absolute; left: 50px; top: 10px; width: min(340px, calc(100% - 64px)); display: grid; gap: 6px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); pointer-events: none; }
 .card h2 { font-size: 18px; padding-right: 28px; }
 .card .refs { border-top: 1px solid var(--rule); padding-top: 6px; }
 .card .close { position: absolute; top: 8px; right: 8px; pointer-events: auto; }
 
-.panel { overflow-y: auto; overscroll-behavior: contain; padding: 16px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; }
-.panel > * { flex: none; }
+.panel { min-height: 0; border-left: 1px solid var(--rule); display: flex; flex-direction: column; }
+.panel-top { flex: none; padding: 16px 16px 10px; }
+.panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.panel-body > * { flex: none; }
+.grip { display: none; }
 .panel header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .panel section h2 { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; }
 .panel section h2 span, .bar { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -38,7 +42,7 @@ p { margin: 0; }
 .switch { flex: none; width: 52px; height: 28px; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; background: var(--accent-soft); }
 .switch span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 13px; transition: transform .15s; }
 .switch[aria-checked="true"] span { transform: translateX(24px); }
-@media (prefers-reduced-motion: reduce) { .switch span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .switch span, .panel { transition: none !important; } }
 .chapters-head { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
 .tabs button { border: 0; background: none; padding: 7px; }
@@ -64,7 +68,17 @@ details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
 .chapters button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
 @media (max-width: 800px) {
-  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52dvh minmax(0, 1fr); }
-  .panel { border-left: 0; border-top: 1px solid var(--rule); }
+  /* The map takes whatever the panel leaves, so it's never hidden behind it. */
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  /* Heights match the stops in useSheet.ts. */
+  .panel { height: 48dvh; border-left: 0; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; box-shadow: 0 -4px 16px rgb(0 0 0 / .12); overflow: hidden; transition: height .2s ease-out; }
+  .panel[data-sheet="peek"] { height: 84px; }
+  .panel[data-sheet="full"] { height: calc(100dvh - 96px); }
+  .panel[data-dragging] { height: var(--drag); transition: none; }
+  .panel[data-sheet="peek"]:not([data-dragging]) .panel-body { visibility: hidden; }
+  .panel-top { padding: 0 16px 10px; touch-action: none; user-select: none; cursor: grab; }
+  .grip { display: grid; place-items: center; width: 100%; height: 26px; padding: 0; border: 0; background: none; cursor: inherit; }
+  .grip span { width: 44px; height: 5px; border-radius: 999px; background: var(--rule); }
+  .card { max-height: calc(100% - 20px); overflow-y: auto; }
   .btn, .chapters button, .book { min-height: 34px; }
 }

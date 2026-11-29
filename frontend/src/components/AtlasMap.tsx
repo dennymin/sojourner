@@ -23,6 +23,7 @@ interface Props {
   onHover: (key: string | null) => void;
   onSelect: (key: string | null) => void;
   onView: (view: View) => void;
+  onProblem: (message: string | null) => void;
 }
 
 export default function AtlasMap(props: Props) {
@@ -35,21 +36,23 @@ export default function AtlasMap(props: Props) {
   useEffect(() => {
     setWorkerUrl(new URL(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/maplibre/maplibre-gl-worker.mjs`, window.location.origin).href);
     const p = latest.current;
-    const m = new MapLibre({
-      container: container.current!,
-      style: buildStyle(p.theme, p.visible, p.highlighted),
-      ...(p.initialView ?? { bounds: p.initialBounds ?? HOME, fitBoundsOptions: { padding: 70, maxZoom: 9 } }),
-      minZoom: 3, maxZoom: 13,
-      maxBounds: [[10, 10], [62, 50]],
-      dragRotate: false, pitchWithRotate: false, touchPitch: false,
-      attributionControl: { compact: true },
-    });
+    let m: MapLibre;
+    try {
+      m = createMap(container.current!, p);
+    } catch {
+      latest.current.onProblem("This browser can’t draw the map because WebGL2 is off or unsupported. Everything else still works.");
+      return;
+    }
     styledTheme.current = p.theme;
     map.current = m;
     m.touchZoomRotate.disableRotation();
     m.keyboard.disableRotation();
     m.addControl(new NavigationControl({ showCompass: false }), "top-left");
     m.addControl(new ScaleControl({ unit: "imperial" }), "bottom-left");
+
+    // On narrow screens start with the credits folded so they don't cover the scale.
+    if (window.matchMedia("(max-width: 800px)").matches)
+      m.once("load", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
 
     const apply = () => applyState(m, latest.current);
     m.on("style.load", apply);
@@ -76,7 +79,15 @@ export default function AtlasMap(props: Props) {
       m.on("mousemove", (e) => hover(keyAt(e)));
       m.on("mouseout", () => hover(null));
     }
+    // Whatever was under the pointer moves away when the map does.
+    m.on("movestart", () => hover(null));
     m.on("click", (e) => latest.current.onSelect(keyAt(e)));
+    m.on("error", (e) => {
+      if ("sourceId" in e && e.sourceId === "osm") latest.current.onProblem("The base map couldn’t load. Check your connection and refresh.");
+    });
+    m.on("sourcedata", (e) => {
+      if (e.sourceId === "osm" && e.sourceDataType === "metadata") latest.current.onProblem(null);
+    });
     m.on("moveend", () => {
       const c = m.getCenter();
       latest.current.onView({ center: [c.lng, c.lat], zoom: m.getZoom() });
@@ -100,6 +111,18 @@ export default function AtlasMap(props: Props) {
   }, [target]);
 
   return <div ref={container} className="map" role="region" aria-label="Map" />;
+}
+
+function createMap(container: HTMLElement, p: Props): MapLibre {
+  return new MapLibre({
+    container,
+    style: buildStyle(p.theme, p.visible, p.highlighted),
+    ...(p.initialView ?? { bounds: p.initialBounds ?? HOME, fitBoundsOptions: { padding: 70, maxZoom: 9 } }),
+    minZoom: 3, maxZoom: 13,
+    maxBounds: [[10, 10], [62, 50]],
+    dragRotate: false, pitchWithRotate: false, touchPitch: false,
+    attributionControl: { compact: true },
+  });
 }
 
 function applyState(m: MapLibre, s: Pick<Props, "theme" | "visible" | "highlighted" | "focus">) {
