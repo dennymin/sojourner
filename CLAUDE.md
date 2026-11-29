@@ -5,6 +5,39 @@ Guidance for Claude Code, and anyone else, working in this repo.
 Sojourner is an interactive Bible atlas: a real pan-and-zoom map with places
 highlighted by book and chapter. Live at https://dennymin.github.io/sojourner/.
 
+## Picking up where we left off
+
+1. Read this file, then the top of `CHANGELOG.md` for what was done last.
+2. Run `gh pr list` for work waiting to be merged, and `git status` for work in progress.
+3. Start the local server with `npm run dev` in `frontend/`.
+
+Add to this file when a decision is made that the code doesn't show.
+
+## How we work
+
+- Denny asks for a feature; Claude builds it on a branch from `main`, checks it, and
+  opens a pull request. Denny merges.
+- Before each push: run `npm run check`, look at the change in a real browser, and
+  search the diff for secrets or personal details.
+- Commit with the GitHub no-reply address already used in `git log`.
+- Keep open pull requests independent so they can be merged in any order. If one has
+  to go first, say so. If open ones conflict, Claude resolves it.
+- Explain results in plain language, and leave the local server running to try them.
+
+## Skills
+
+Steps worth reusing can be saved as skills in `.claude/skills/<name>/SKILL.md`.
+There are none yet.
+
+## Ideas not started
+
+- Saving views and preferences, as a properly designed feature
+- The other books of the Bible, shown as "Coming soon"
+- People's names, highlighted by chapter
+- Splitting Abraham's route so each chapter shows only its part
+- Undecided: whether to keep highlighting places a chapter doesn't name, such as the
+  Syrian desert (Genesis 12 and 31) and the Arabian desert (Genesis 25)
+
 ## Layout
 
 - `frontend/`: the whole app. Next.js static export, React, TypeScript, MapLibre GL

@@ -81,19 +81,24 @@ test.describe("with motion allowed", () => {
       await open(page);
       if (opened === ".card") await page.locator(".card .card-toggle").click();
       await page.locator(`${closed}:not([data-animating])`).waitFor();
-      const sizes = (selector: string) => page.evaluate(async (s) => {
+      // Looks at the animation itself, since how many frames get drawn depends on the machine.
+      const grow = (selector: string) => page.evaluate(async (s) => {
         const el = document.querySelector<HTMLElement>(s)!;
-        el.querySelector("button[aria-expanded]")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-        const widths: number[] = [];
-        for (const end = performance.now() + 600; performance.now() < end; ) {
-          await new Promise(requestAnimationFrame);
-          widths.push(Math.round(el.getBoundingClientRect().width));
-        }
-        return { widths, left: el.dataset.animating };
+        el.querySelector<HTMLElement>("button[aria-expanded]")!.click();
+        await new Promise((r) => setTimeout(r));
+        const size = el.getAnimations().find((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => "width" in k))!;
+        const [from, to] = (size.effect as KeyframeEffect).getKeyframes().map((k) => parseFloat(String(k.width)));
+        await size.finished;
+        await new Promise((r) => setTimeout(r, 50));
+        return { from, to, width: el.getBoundingClientRect().width, animating: el.dataset.animating };
       }, selector);
-      for (const { widths, left } of [await sizes(closed), await sizes(opened)]) {
-        expect(new Set(widths).size).toBeGreaterThan(2);
-        expect(left).toBeUndefined();
+      const opening = await grow(closed);
+      const closing = await grow(opened);
+      expect(opening.to).toBeGreaterThan(opening.from);
+      expect(closing.to).toBeLessThan(closing.from);
+      for (const { to, width, animating } of [opening, closing]) {
+        expect(width).toBeCloseTo(to, 0);
+        expect(animating).toBeUndefined();
       }
     });
 });
