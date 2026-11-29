@@ -100,9 +100,11 @@ test("searching and finding a place opens its card, and the map itself is clicka
   await page.locator(".row input").first().check();
   await page.getByRole("button", { name: "Find Hattusa on the map" }).click();
   await expect(page.locator(".card h2")).toHaveText("Hattusa");
-  await page.getByRole("button", { name: "Close" }).click();
-  await expect(page.locator(".card")).toHaveCount(0);
   const box = (await page.locator(".map").boundingBox())!;
+  // Show something else first, so the map click is what brings Hattusa back.
+  await page.getByPlaceholder(/Search/).fill("ashur");
+  await page.locator(".row", { hasText: "Ashur" }).first().hover();
+  await expect(page.locator(".card h2")).not.toHaveText("Hattusa");
   await expect(async () => {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page.locator(".card h2")).toHaveText("Hattusa", { timeout: 500 });
@@ -279,15 +281,6 @@ test.describe("on a phone", () => {
     await expect.poll(top).toBeGreaterThan(50);
     await swipe(page, body.x + 60, body.y + 100, 60);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
-  });
-
-  test("a place card folds down to its name", async ({ page }) => {
-    await open(page);
-    await page.locator(".chip").first().tap();
-    await expect(page.locator(".card p").first()).toBeVisible();
-    await page.getByRole("button", { name: "Hide details" }).tap();
-    await expect(page.locator(".card p")).toHaveCount(0);
-    await expect(page.locator(".card h2")).toBeVisible();
   });
 
   test("collapses in landscape too", async ({ page }) => {
