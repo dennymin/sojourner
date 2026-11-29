@@ -1,0 +1,382 @@
+{
+ "hebron": {
+  "name": "Hebron (Machpelah)",
+  "description": "Abraham buys the cave of Machpelah from the sons of Heth; Sarah, Abraham, Isaac, Rebekah, Leah and Jacob are buried there. Later David’s first capital.",
+  "refs": "Gen 13:18; 23:2–20; 25:9–10; 35:27; 49:29–32; 50:13; Num 13:22; Josh 14:13–15; 2 Sam 2:1–4"
+ },
+ "blr": {
+  "name": "Beer-lahai-roi",
+  "description": "The well where the angel found Hagar; Isaac later lived nearby in the Negev.",
+  "refs": "Gen 16:7–14; 24:62; 25:11"
+ },
+ "keturah": {
+  "name": "Keturah’s sons, the east country",
+  "description": "Abraham gives gifts to the sons of his concubines and sends them east, away from Isaac.",
+  "refs": "Gen 25:1–6; 1 Chr 1:32–33"
+ },
+ "midian": {
+  "name": "Midian",
+  "description": "Descendants of Keturah’s son Midian; Midianite traders carry Joseph to Egypt, and Moses later lives among them.",
+  "refs": "Gen 25:2, 4; 37:28, 36; Ex 2:15–21; 3:1; Num 31:1–12; Judg 6–8"
+ },
+ "ishmael": {
+  "name": "Ishmael in Paran",
+  "description": "Hagar and Ishmael settle in the wilderness of Paran; Israel later camps there on the way from Sinai.",
+  "refs": "Gen 21:14–21; 25:12–18; Num 10:12; 12:16; 13:3, 26"
+ },
+ "ishmael-range": {
+  "name": "Ishmaelite range",
+  "description": "Ishmael’s descendants settle from Havilah to Shur, east of Egypt.",
+  "refs": "Gen 25:18; 1 Sam 15:7"
+ },
+ "j-abraham": {
+  "name": "Abraham’s journey",
+  "description": "From Ur to Haran, into Canaan by Shechem and Bethel, down to Egypt in the famine, and back to the Negev and Hebron.",
+  "refs": "Gen 11:31–12:20; 13:1–4, 18; 20:1"
+ },
+ "j-isaac": {
+  "name": "Isaac’s movements",
+  "description": "Isaac lives near Beer-lahai-roi, stays at Gerar in a famine, re-digs his father’s wells and settles at Beersheba.",
+  "refs": "Gen 24:62; 25:11; 26:1–6, 17–33; 35:27"
+ },
+ "j-jacob": {
+  "name": "Jacob’s journeys",
+  "description": "Jacob flees from Beersheba to Haran by Bethel, returns by Gilead, Mahanaim and Shechem, and finally goes down to Egypt.",
+  "refs": "Gen 28:10–22; 29:1–4; 31:17–55; 32:1–33:20; 35:1–27; 46:1–7"
+ },
+ "gen15": {
+  "name": "Land promised to Abram",
+  "description": "The land promised to Abram’s descendants, from the river of Egypt to the Euphrates.",
+  "refs": "Gen 15:18–21; Ex 23:31; Deut 1:7; 11:24; Josh 1:4; 1 Kings 4:21"
+ },
+ "num34": {
+  "name": "Canaan’s borders",
+  "description": "The land of Canaan with its borders, as allotted to the tribes.",
+  "refs": "Num 34:1–12; Ezek 47:15–20"
+ },
+ "united": {
+  "name": "United Israel",
+  "description": "Israel under Saul, David and Solomon, “from Dan even to Beersheba.”",
+  "refs": "1 Sam 3:20; 2 Sam 5:1–5; 1 Kings 4:21, 25"
+ },
+ "israel": {
+  "name": "Israel, the northern kingdom",
+  "description": "Ten tribes follow Jeroboam after Solomon’s death; Samaria becomes the capital; Assyria takes it in 722 BC.",
+  "refs": "1 Kings 12:16–33; 16:24; 2 Kings 17:5–23"
+ },
+ "judah": {
+  "name": "Judah, the southern kingdom",
+  "description": "Judah and Benjamin stay with Rehoboam in Jerusalem until Babylon takes the city in 586 BC.",
+  "refs": "1 Kings 12:21–24; 2 Kings 25:1–21"
+ },
+ "border": {
+  "name": "Frontier between Israel and Judah",
+  "description": "The border just north of Jerusalem, fought over by Baasha and Asa.",
+  "refs": "1 Kings 15:16–22"
+ },
+ "philistia": {
+  "name": "Philistia",
+  "description": "The southern coastal plain; Abraham and Isaac deal with “the land of the Philistines” around Gerar, and the five Philistine cities later trouble Israel.",
+  "refs": "Gen 21:32–34; 26:1, 14–18; Ex 13:17; Judg 13:1; 1 Sam 4–6"
+ },
+ "assyria": {
+  "name": "Assyria",
+  "description": "Empire on the upper Tigris; it carries Israel into exile in 722 BC.",
+  "refs": "Gen 2:14; 10:11–12; 2 Kings 15:29; 17:6; 18:13–19:37"
+ },
+ "babylonia": {
+  "name": "Babylonia (Shinar)",
+  "description": "The land of Babel and Shinar on the lower Euphrates; it takes Judah into exile in 586 BC.",
+  "refs": "Gen 10:10; 11:1–9; 14:1; 2 Kings 24:10–16; 25:1–21"
+ },
+ "hittite": {
+  "name": "Hittite Empire",
+  "description": "The great Anatolian empire; Joshua 1:4 calls the land toward the Euphrates “all the land of the Hittites.”",
+  "refs": "Josh 1:4; 1 Kings 10:29; 2 Kings 7:6"
+ },
+ "neohittite": {
+  "name": "Neo-Hittite kingdoms",
+  "description": "Successor states in north Syria such as Carchemish and Hamath; their “kings of the Hittites” buy chariots from Solomon.",
+  "refs": "1 Kings 10:29; 2 Kings 7:6; 2 Chr 1:17"
+ },
+ "hittites-hebron": {
+  "name": "Hittites of Genesis 23 (sons of Heth)",
+  "description": "A local people at Hebron who sell Abraham the field and cave of Machpelah; Esau later marries Hittite women.",
+  "refs": "Gen 10:15; 15:20; 23:3–20; 25:9–10; 26:34; 27:46; 49:29–32"
+ },
+ "jerusalem": {
+  "name": "Jerusalem (Salem)",
+  "description": "Melchizedek is king of Salem; Abraham offers Isaac in the land of Moriah, later the temple mount. David’s capital and Judah’s.",
+  "refs": "Gen 14:18; 22:2; 2 Chr 3:1; Josh 10:1; 2 Sam 5:6–9; 1 Kings 8:1; 2 Kings 25:8–10"
+ },
+ "beersheba": {
+  "name": "Beersheba",
+  "description": "Abraham and Isaac make covenants over its wells; Jacob sets out from here to Haran and later to Egypt.",
+  "refs": "Gen 21:14, 31–33; 22:19; 26:23–33; 28:10; 46:1–5; Judg 20:1; 1 Kings 19:3"
+ },
+ "gerar": {
+  "name": "Gerar",
+  "description": "City of Abimelech, where both Abraham and Isaac pass off their wives as sisters.",
+  "refs": "Gen 10:19; 20:1–18; 26:1–11, 17–22"
+ },
+ "kadesh": {
+  "name": "Kadesh (En-mishpat)",
+  "description": "An oasis on the edge of the wilderness; later Israel’s base for the spies and the wandering years.",
+  "refs": "Gen 14:7; 16:14; 20:1; Num 13:26; 20:1, 14–16"
+ },
+ "gaza": {
+  "name": "Gaza",
+  "description": "Southern limit of the Canaanite border and later one of the five Philistine cities.",
+  "refs": "Gen 10:19; Deut 2:23; Judg 1:18; 16:1–3, 21–30; Acts 8:26"
+ },
+ "bethel": {
+  "name": "Bethel (Luz)",
+  "description": "Abraham builds an altar near it; Jacob sees the ladder here and renames Luz “Bethel.” Later Jeroboam sets up a golden calf here.",
+  "refs": "Gen 12:8; 13:3–4; 28:10–22; 31:13; 35:1–15; 1 Kings 12:28–33"
+ },
+ "shechem": {
+  "name": "Shechem",
+  "description": "Abram’s first altar in Canaan; Jacob buys land here and Dinah is defiled here. Joseph is later buried here.",
+  "refs": "Gen 12:6–7; 33:18–20; 34; 35:4; 37:12–14; Josh 24:1, 32; 1 Kings 12:1, 25"
+ },
+ "samaria": {
+  "name": "Samaria",
+  "description": "Omri buys the hill and builds Israel’s capital; Assyria takes it after a three-year siege.",
+  "refs": "1 Kings 16:24; 2 Kings 17:5–6; 18:9–10"
+ },
+ "dan": {
+  "name": "Dan (Laish)",
+  "description": "Abram pursues the four kings as far as Dan; the tribe of Dan later takes Laish, and it marks Israel’s northern limit.",
+  "refs": "Gen 14:14; Judg 18:27–29; 20:1; 1 Kings 12:28–30"
+ },
+ "succoth": {
+  "name": "Succoth (east of the Jordan)",
+  "description": "After meeting Esau, Jacob builds himself a house here and makes booths for his livestock, which gives the place its name (“booths”). Gideon later punishes its leaders. Not the Succoth in Egypt of Exodus 12:37.",
+  "refs": "Gen 33:17; Josh 13:27; Judg 8:5–16; 1 Kings 7:46; Ps 60:6"
+ },
+ "el-elohe-israel": {
+  "name": "El-Elohe-Israel",
+  "description": "The altar Jacob erects on the land he bought at Shechem from the sons of Hamor. The name means “God, the God of Israel.”",
+  "refs": "Gen 33:18–20"
+ },
+ "peniel": {
+  "name": "Peniel (Penuel)",
+  "description": "By the ford of the Jabbok, where Jacob wrestles with God until daybreak and is renamed Israel: “I have seen God face to face, yet my life has been preserved.” Gideon later tears down its tower, and Jeroboam rebuilds it.",
+  "refs": "Gen 32:22–32; Judg 8:8–9, 17; 1 Kings 12:25"
+ },
+ "mahanaim": {
+  "name": "Mahanaim",
+  "description": "“Two camps”: the angels of God meet Jacob here on his return. Later Ish-bosheth’s capital and David’s refuge from Absalom.",
+  "refs": "Gen 32:1–2, 7–10; Josh 13:26, 30; 21:38; 2 Sam 2:8–12; 17:24, 27; 19:32"
+ },
+ "damascus": {
+  "name": "Damascus",
+  "description": "Abram pursues the kings to the north of Damascus; his servant Eliezer is “of Damascus.” Later capital of Aram.",
+  "refs": "Gen 14:15; 15:2; 2 Sam 8:5–6; 1 Kings 11:24; 2 Kings 16:9; Acts 9:1–25"
+ },
+ "haran": {
+  "name": "Haran",
+  "description": "Terah settles here and dies; Abram leaves from here. Rebekah’s family lives nearby and Jacob serves Laban here for twenty years.",
+  "refs": "Gen 11:31–32; 12:4–5; 24:10; 27:43; 28:10; 29:4; 2 Kings 19:12"
+ },
+ "carchemish": {
+  "name": "Carchemish",
+  "description": "Neo-Hittite city on the Euphrates where Nebuchadnezzar defeats Pharaoh Neco in 605 BC.",
+  "refs": "2 Chr 35:20; Isa 10:9; Jer 46:2"
+ },
+ "hamath": {
+  "name": "Hamath",
+  "description": "North Syrian kingdom on the Orontes; “Lebo-hamath” marks the northern edge of the land.",
+  "refs": "Num 13:21; 34:8; 2 Sam 8:9–10; 2 Kings 17:24; 18:34"
+ },
+ "hattusa": {
+  "name": "Hattusa",
+  "description": "Capital of the Hittite Empire. Not named in the Bible; shown for the Hittites of Josh 1:4 and 2 Kings 7:6.",
+  "refs": "Josh 1:4; 2 Kings 7:6"
+ },
+ "nineveh": {
+  "name": "Nineveh",
+  "description": "Built by Nimrod’s line; later Assyria’s capital, where Jonah preaches and Sennacherib dies.",
+  "refs": "Gen 10:11–12; 2 Kings 19:36–37; Jonah 1:2; 3:3–10; Nah 1:1"
+ },
+ "ashur": {
+  "name": "Ashur (Asshur)",
+  "description": "Assyria’s old capital, from which the land and empire took its name.",
+  "refs": "Gen 10:11, 22; Ezek 27:23"
+ },
+ "babylon": {
+  "name": "Babylon (Babel)",
+  "description": "Nimrod’s kingdom begins at Babel, where the tower is built; later Nebuchadnezzar’s capital and the place of exile.",
+  "refs": "Gen 10:10; 11:1–9; 2 Kings 24–25; Ps 137:1; Dan 1:1–2"
+ },
+ "ur": {
+  "name": "Ur of the Chaldeans",
+  "description": "Abram’s birthplace, where Haran dies, and where God called Abram out.",
+  "refs": "Gen 11:28, 31; 15:7; Neh 9:7; Acts 7:2–4"
+ },
+ "egypt": {
+  "name": "Egypt",
+  "description": "The Nile valley and delta: Abram’s refuge in famine, where Joseph rises to power and Jacob’s family settles in Goshen.",
+  "refs": "Gen 12:10–20; 37:28, 36; 39–47; 50:22–26; Ex 1–14"
+ },
+ "sinai": {
+  "name": "Sinai",
+  "description": "The peninsula and wilderness between Egypt and Canaan, where Israel camps at the mountain of God.",
+  "refs": "Ex 16:1; 19:1–2; Num 10:12; 33:15–16; Deut 33:2"
+ },
+ "negev": {
+  "name": "Negev (the South)",
+  "description": "The dry south of Canaan where Abraham and Isaac pasture their flocks, around Beersheba, Gerar and Kadesh.",
+  "refs": "Gen 12:9; 13:1, 3; 20:1; 24:62; Num 13:17, 22"
+ },
+ "shur": {
+  "name": "Wilderness of Shur",
+  "description": "The desert on Egypt’s eastern frontier; Hagar flees on the way to Shur, and Israel enters it after crossing the sea.",
+  "refs": "Gen 16:7; 20:1; 25:18; Ex 15:22; 1 Sam 15:7; 27:8"
+ },
+ "canaan": {
+  "name": "Canaan",
+  "description": "The land west of the Jordan named for Canaan son of Ham, from Sidon to Gaza and the cities of the plain; promised to Abram’s descendants.",
+  "refs": "Gen 10:15–19; 12:5–7; 13:12; 17:8; Num 34:1–12"
+ },
+ "gilead": {
+  "name": "Gilead",
+  "description": "The hill country east of the Jordan where Laban overtakes Jacob and they set up the heap of witness; a source of balm.",
+  "refs": "Gen 31:21–25, 45–49; 37:25; Num 32:1; Deut 3:12–16; Jer 8:22"
+ },
+ "ammon": {
+  "name": "Ammon",
+  "description": "Descendants of Ben-ammi, Lot’s younger daughter’s son; Israel is told not to take their land.",
+  "refs": "Gen 19:38; Num 21:24; Deut 2:19–21; Judg 11:4–33"
+ },
+ "moab": {
+  "name": "Moab",
+  "description": "Descendants of Moab, Lot’s elder daughter’s son, east of the Dead Sea. Ruth’s homeland and where Moses dies.",
+  "refs": "Gen 19:37; Num 21:13–15; 22:1; Deut 2:9; 34:5–6; Ruth 1:1–4"
+ },
+ "edom": {
+  "name": "Edom (Seir)",
+  "description": "Esau’s land, named for the red stew he sold his birthright for; he settles in the hill country of Seir.",
+  "refs": "Gen 25:30; 32:3; 36:1–43; Num 20:14–21; Obad 1–21"
+ },
+ "aram": {
+  "name": "Aram",
+  "description": "The land of the Arameans, named for Shem’s son Aram. Bethuel and Laban are called Arameans; later the kingdom of Damascus.",
+  "refs": "Gen 10:22–23; 25:20; 31:20, 24; Deut 26:5; 2 Sam 8:5–6; 1 Kings 20:1"
+ },
+ "paddan": {
+  "name": "Paddan-aram",
+  "description": "The plain of Aram around Haran, home of Bethuel and Laban; Isaac’s and Jacob’s wives come from here.",
+  "refs": "Gen 25:20; 28:2–7; 31:18; 33:18; 35:9, 26; 46:15"
+ },
+ "anatolia": {
+  "name": "Anatolia",
+  "description": "The Hittite heartland (modern Turkey). Not named as such in the Old Testament; Acts names its Roman provinces.",
+  "refs": "Acts 2:9–10; 16:6–7; Gal 1:2"
+ },
+ "cyprus": {
+  "name": "Cyprus (Kittim)",
+  "description": "Kittim, named among the sons of Javan; later Barnabas’s home and Paul’s first mission stop.",
+  "refs": "Gen 10:4; Num 24:24; Isa 23:1, 12; Acts 4:36; 13:4"
+ },
+ "med": {
+  "name": "Mediterranean (the Great Sea)",
+  "description": "The “Great Sea” or “western sea” forming the western border of the land.",
+  "refs": "Num 34:6; Deut 11:24; Josh 1:4; 15:12"
+ },
+ "redsea": {
+  "name": "Red Sea",
+  "description": "The sea Israel crosses out of Egypt; its arms frame the Sinai.",
+  "refs": "Ex 10:19; 13:18; 15:4, 22; Num 33:10–11; 1 Kings 9:26"
+ },
+ "suez": {
+  "name": "Gulf of Suez",
+  "description": "The western arm of the Red Sea, usually identified with Israel’s camp by the Red Sea after Elim.",
+  "refs": "Num 33:10–11"
+ },
+ "aqaba": {
+  "name": "Gulf of Aqaba",
+  "description": "The eastern arm of the Red Sea; Ezion-geber and Elath sit at its head, in Edom.",
+  "refs": "Deut 2:8; 1 Kings 9:26"
+ },
+ "deadsea": {
+  "name": "Dead Sea (Salt Sea)",
+  "description": "The “Salt Sea” or “sea of the Arabah”; the cities of the plain lay near it, and it marks the land’s eastern border.",
+  "refs": "Gen 14:3; 19:24–28; Num 34:3, 12; Deut 3:17; Josh 3:16"
+ },
+ "galilee": {
+  "name": "Sea of Galilee (Chinnereth)",
+  "description": "The “Sea of Chinnereth” on the eastern border of the land; later the center of Jesus’ ministry.",
+  "refs": "Num 34:11; Josh 12:3; 13:27; Matt 4:18; John 6:1"
+ },
+ "nile": {
+  "name": "Nile",
+  "description": "Egypt’s river: Pharaoh’s dream of the cows from the Nile, Moses in the basket, and the first plague.",
+  "refs": "Gen 41:1–3, 17–18; Ex 1:22; 2:3–5; 7:17–21"
+ },
+ "jordan": {
+  "name": "Jordan River",
+  "description": "Lot chooses the well-watered valley of the Jordan; Jacob crosses it with only his staff; Israel crosses on dry ground.",
+  "refs": "Gen 13:10–11; 32:10; 50:10–11; Josh 3:14–17; 2 Kings 5:14; Matt 3:13"
+ },
+ "euphrates": {
+  "name": "Euphrates (the River)",
+  "description": "One of the rivers of Eden and the far boundary of the promise; often simply “the River.”",
+  "refs": "Gen 2:14; 15:18; 31:21; Josh 1:4; 24:2–3; Jer 46:2"
+ },
+ "tigris": {
+  "name": "Tigris",
+  "description": "One of the four rivers of Eden, flowing east of Assyria.",
+  "refs": "Gen 2:14; Dan 10:4"
+ },
+ "wadi": {
+  "name": "Valley of Gerar",
+  "description": "The wadi where Isaac camps and re-opens wells: Esek, Sitnah and Rehoboth.",
+  "refs": "Gen 26:17–22"
+ },
+ "desert": {
+  "name": "Desert and wilderness",
+  "description": "The dry lands around Canaan and Egypt where Hagar wanders and Israel later journeys.",
+  "refs": "Gen 21:14, 20–21; Ex 15:22; Num 10:12"
+ },
+ "syrian": {
+  "name": "Syrian desert",
+  "description": "The steppe between Canaan and Mesopotamia that Abraham’s and Jacob’s caravans skirt on the way to and from Haran.",
+  "refs": "Gen 12:4–5; 31:17–21"
+ },
+ "arabian": {
+  "name": "Arabian desert",
+  "description": "The desert of Arabia south and east of Canaan, home of Ishmael’s and Keturah’s descendants.",
+  "refs": "Gen 25:1–6, 12–18; Isa 21:13; Gal 1:17; 4:25"
+ },
+ "taurus": {
+  "name": "Taurus Mountains",
+  "description": "The range along Anatolia’s south coast. Not named in the Bible.",
+  "refs": ""
+ },
+ "zagros": {
+  "name": "Zagros Mountains",
+  "description": "The range east of the Tigris, toward Media and Elam. Not named in the Bible.",
+  "refs": ""
+ },
+ "hermon": {
+  "name": "Mount Hermon and Lebanon",
+  "description": "Hermon (Sirion, Senir) and the Lebanon ranges mark the northern edge of the land.",
+  "refs": "Deut 1:7; 3:8–9; 11:24; Josh 1:4; 11:17; Ps 133:3"
+ },
+ "hills": {
+  "name": "Hill country of Canaan",
+  "description": "The central ridge where Abraham pitches his tent between Bethel and Ai.",
+  "refs": "Gen 12:8; Num 13:17, 29; Josh 11:21"
+ },
+ "seir": {
+  "name": "Mount Seir",
+  "description": "The hill country of Edom, where Esau settles and Jacob promises to come to him.",
+  "refs": "Gen 14:6; 32:3; 33:14–16; 36:8–9; Deut 2:1–5"
+ },
+ "mt-sinai": {
+  "name": "Mount Sinai (Horeb)",
+  "description": "The mountain of God where Moses sees the burning bush and Israel receives the law.",
+  "refs": "Ex 3:1; 19:11, 18–20; 24:16; 31:18; 1 Kings 19:8"
+ }
+}

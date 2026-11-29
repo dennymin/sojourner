@@ -1,0 +1,110 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { LngLatBounds, Map as MapLibre, NavigationControl, ScaleControl, setWorkerUrl, type MapMouseEvent } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import type { LngLat } from "@/data/geometry";
+import { buildStyle, dimming, HIT_LAYERS, layerFilters, type Theme } from "@/lib/mapStyle";
+import type { View } from "@/lib/storage";
+
+/** Shown when nothing is highlighted. */
+const HOME: [LngLat, LngLat] = [[29.5, 27.5], [47, 38.5]];
+
+export interface Target { bounds: [LngLat, LngLat]; id: number }
+interface Props {
+  theme: Theme;
+  visible: string[];
+  highlighted: string[];
+  focus: string | null;
+  target: Target | null;
+  initialView: View | null;
+  /** Framed on load when there is no saved view. */
+  initialBounds: [LngLat, LngLat] | null;
+  onHover: (key: string | null) => void;
+  onSelect: (key: string | null) => void;
+  onView: (view: View) => void;
+}
+
+export default function AtlasMap(props: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const map = useRef<MapLibre | null>(null);
+  const latest = useRef(props);
+  const styledTheme = useRef(props.theme);
+  useEffect(() => { latest.current = props; });
+
+  useEffect(() => {
+    setWorkerUrl(new URL(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/maplibre/maplibre-gl-worker.mjs`, window.location.origin).href);
+    const p = latest.current;
+    const m = new MapLibre({
+      container: container.current!,
+      style: buildStyle(p.theme, p.visible, p.highlighted),
+      ...(p.initialView ?? { bounds: p.initialBounds ?? HOME, fitBoundsOptions: { padding: 70, maxZoom: 9 } }),
+      minZoom: 3, maxZoom: 13,
+      maxBounds: [[10, 10], [62, 50]],
+      dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      attributionControl: { compact: true },
+    });
+    styledTheme.current = p.theme;
+    map.current = m;
+    m.touchZoomRotate.disableRotation();
+    m.keyboard.disableRotation();
+    m.addControl(new NavigationControl({ showCompass: false }), "top-left");
+    m.addControl(new ScaleControl({ unit: "imperial" }), "bottom-left");
+
+    const apply = () => applyState(m, latest.current);
+    m.on("style.load", apply);
+
+    const keyAt = (e: MapMouseEvent): string | null => {
+      const pad = 5;
+      const hits = m.queryRenderedFeatures(
+        [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]],
+        { layers: HIT_LAYERS.filter((id) => m.getLayer(id)) },
+      );
+      if (!hits.length) return null;
+      const rank = (id: string) => HIT_LAYERS.indexOf(id);
+      return hits.sort((a, b) => rank(a.layer.id) - rank(b.layer.id))[0].properties.key as string;
+    };
+    let hovered: string | null = null;
+    const hover = (key: string | null) => {
+      if (key === hovered) return;
+      hovered = key;
+      m.getCanvas().style.cursor = key ? "pointer" : "";
+      latest.current.onHover(key);
+    };
+    // Touch devices emit emulated mouse moves; only real pointers hover.
+    if (window.matchMedia("(hover: hover)").matches) {
+      m.on("mousemove", (e) => hover(keyAt(e)));
+      m.on("mouseout", () => hover(null));
+    }
+    m.on("click", (e) => latest.current.onSelect(keyAt(e)));
+    m.on("moveend", () => {
+      const c = m.getCenter();
+      latest.current.onView({ center: [c.lng, c.lat], zoom: m.getZoom() });
+    });
+    return () => { m.remove(); map.current = null; };
+  }, []);
+
+  const { theme, visible, highlighted, focus, target } = props;
+  useEffect(() => {
+    const m = map.current;
+    if (!m) return;
+    if (styledTheme.current !== theme) {
+      styledTheme.current = theme;
+      m.setStyle(buildStyle(theme, visible, highlighted), { diff: false });
+    } else applyState(m, { theme, visible, highlighted, focus });
+  }, [theme, visible, highlighted, focus]);
+
+  useEffect(() => {
+    if (!target || !map.current) return;
+    map.current.fitBounds(new LngLatBounds(...target.bounds), { padding: 70, maxZoom: 9 });
+  }, [target]);
+
+  return <div ref={container} className="map" role="region" aria-label="Map" />;
+}
+
+function applyState(m: MapLibre, s: Pick<Props, "theme" | "visible" | "highlighted" | "focus">) {
+  // Before the style has loaded there is nothing to update; style.load re-applies.
+  if (!m.getLayer("a-fill")) return;
+  for (const { id, filter } of layerFilters(s.theme, s.visible, s.highlighted)) m.setFilter(id, filter);
+  for (const { id, property, value } of dimming(s.highlighted, s.focus)) m.setPaintProperty(id, property as "fill-opacity", value);
+}
