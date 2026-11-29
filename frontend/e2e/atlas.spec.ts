@@ -52,7 +52,7 @@ test("chapters stay on until clicked again", async ({ page }) => {
   await expect(pressedChapters(page)).toHaveText(["2", "10", "12"]);
   await chapter(page, 10).click();
   await expect(pressedChapters(page)).toHaveText(["2", "12"]);
-  await page.getByRole("button", { name: "Clear chapters" }).click();
+  await page.getByRole("button", { name: "Clear Genesis chapters" }).click();
   await expect(pressedChapters(page)).toHaveCount(0);
 });
 

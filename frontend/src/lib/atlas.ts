@@ -23,6 +23,33 @@ export function keysFor(book: string | null, selected: number[]): string[] {
   return [...new Set(lists.flat())];
 }
 
+/** Chosen books and their chapters; a book with no chapters means the whole book. */
+export type Selection = Record<string, number[]>;
+
+/** Chosen books in Bible order. */
+export const selectedBooks = (selection: Selection) =>
+  BOOKS.flatMap((g) => g.books).filter((b) => Object.hasOwn(selection, b));
+
+export const keysForSelection = (selection: Selection): string[] =>
+  [...new Set(selectedBooks(selection).flatMap((b) => keysFor(b, selection[b])))];
+
+export function toggleBook(selection: Selection, book: string): Selection {
+  if (!Object.hasOwn(selection, book)) return { ...selection, [book]: [] };
+  return Object.fromEntries(Object.entries(selection).filter(([b]) => b !== book));
+}
+
+export function toggleChapter(selection: Selection, book: string, chapter: number): Selection {
+  const chapters = selection[book] ?? [];
+  return {
+    ...selection,
+    [book]: chapters.includes(chapter) ? chapters.filter((c) => c !== chapter) : [...chapters, chapter].sort((a, b) => a - b),
+  };
+}
+
+/** "Genesis 2, 10; Exodus" */
+export const describeSelection = (selection: Selection) =>
+  selectedBooks(selection).map((b) => (selection[b].length ? `${b} ${selection[b].join(", ")}` : b)).join("; ");
+
 /** How close to zoom for these entries: near enough for the finest label to show. */
 export const zoomFor = (keys: string[]) => Math.min(13, Math.max(9, ...keys.map((k) => (SHAPES[k]?.minZoom ?? 0) + 1)));
 
