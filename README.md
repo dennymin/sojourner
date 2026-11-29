@@ -18,8 +18,8 @@ npm run check    # everything: types, lint, tests, build, browser tests
 npm run build    # static site in frontend/out
 ```
 
-No API keys are required. Nothing is saved between visits; every visit opens on
-Genesis 12.
+No API keys are required. Only the light/dark choice is kept between visits (in
+local storage); every visit opens on Genesis 12.
 
 ## Deploying
 

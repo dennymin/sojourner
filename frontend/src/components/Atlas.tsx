@@ -6,6 +6,7 @@ import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, describeSelection, keysFor, keysForSelection, LEGEND, PLACES, selectedBooks, toggleBook, toggleChapter, zoomFor, type Selection } from "@/lib/atlas";
 import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
+import { loadTheme, parseTheme, saveTheme, THEME_KEY } from "@/lib/theme";
 import AtlasMap, { type Frame, type Target } from "./AtlasMap";
 import Checklist from "./Checklist";
 import InfoBubble from "./InfoBubble";
@@ -22,18 +23,18 @@ interface State {
   visible: string[];
   tab: "legend" | "books";
   selection: Selection;
-  /** Null follows the device. */
-  theme: Theme | null;
   sheet: Sheet;
   /** Last place looked at, shown in the info bubble. */
   place: string | null;
   infoOpen: boolean;
 }
 /** Every visit opens here: God's promise to Abram and the start of his journey. */
-const START: State = { visible: [], tab: "books", selection: { Genesis: [12] }, theme: null, sheet: "half", place: null, infoOpen: true };
+const START: State = { visible: [], tab: "books", selection: { Genesis: [12] }, sheet: "half", place: null, infoOpen: true };
 
 export default function Atlas() {
   const [state, setState] = useState(START);
+  /** Null follows the device. */
+  const [chosenTheme, setChosenTheme] = useState(loadTheme);
   const [system, setSystem] = useState<Theme>(systemTheme);
   const [query, setQuery] = useState("");
   const [hover, setHover] = useState<string | null>(null);
@@ -42,9 +43,21 @@ export default function Atlas() {
   const [problem, setProblem] = useState<string | null>(null);
 
   const { visible, tab, selection, sheet, place, infoOpen } = state;
-  const theme = state.theme ?? system;
+  const theme = chosenTheme ?? system;
   const update = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch }));
 
+  const switchTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setChosenTheme(next);
+    saveTheme(next);
+  };
+
+  // Follow a switch made in another tab.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => { if (e.key === THEME_KEY) setChosenTheme(parseTheme(e.newValue)); };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -132,7 +145,7 @@ export default function Atlas() {
             <p className="soft">Where the patriarchs settled, and who came after</p>
           </div>
           <button type="button" className="btn collapse" aria-label={toggleLabel} aria-expanded={sheet !== "peek"} onClick={toggle}><span aria-hidden>{sheet === "peek" ? "▲" : "▼"}</span></button>
-          <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={() => update({ theme: theme === "dark" ? "light" : "dark" })}>
+          <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={switchTheme}>
             <span aria-hidden>{theme === "dark" ? "☾" : "☀"}</span>
           </button>
         </header>

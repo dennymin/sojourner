@@ -51,24 +51,50 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await chapter(page, 14).click();
   await page.locator(".chip").first().click();
-  await page.getByRole("switch", { name: "Dark mode" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
   await expect(layers(page)).toHaveCount(122);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator(".card")).toContainText("Choose a place");
   await tab(page, "Legend").click();
   await expect(layers(page)).toHaveCount(0);
 });
 
-test("nothing is written to the browser's storage", async ({ page }) => {
+test("light or dark is remembered, and followed in other tabs", async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await open(page);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const other = await context.newPage();
+  await other.emulateMedia({ colorScheme: "light" });
+  await open(other);
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(other.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("the theme switch works when the browser blocks storage", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => {
+    const fail = () => { throw new DOMException("blocked", "SecurityError"); };
+    Storage.prototype.getItem = fail;
+    Storage.prototype.setItem = fail;
+  });
+  await open(page);
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("only light or dark is written to the browser's storage", async ({ page }) => {
   await open(page);
   await chapter(page, 14).click();
   await page.locator(".chip").first().click();
-  expect(await page.evaluate(() => Object.keys(localStorage).length + Object.keys(sessionStorage).length)).toBe(0);
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])).toEqual(["sojourner:theme"]);
 });
 
 test("chapters stay on until clicked again", async ({ page }) => {
