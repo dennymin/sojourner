@@ -1,0 +1,22 @@
+# Changelog
+
+What has changed in Sojourner, newest first.
+
+## 2026-11-28
+
+- **Names:** Rivers and routes show their names when highlighted, a hovered or chosen place always shows its name, and highlighted names can be clicked. ([#15](https://github.com/dennymin/sojourner/pull/15))
+- **Loading screen:** A plain white or black screen while the page loads, in place of the loading text. ([#16](https://github.com/dennymin/sojourner/pull/16))
+- **Map boxes:** The Selected box grows in place like the place details, both with animation and a bolder caret. Lines separate the books in the Selected list. ([#13](https://github.com/dennymin/sojourner/pull/13))
+- **Collapsible books:** With several books chosen, each one's chapters can be folded away without losing what's chosen. ([#14](https://github.com/dennymin/sojourner/pull/14))
+- **Saving:** Every visit opens on Genesis 12. Only the light or dark choice is remembered; saved views and saved default layers are gone for now. ([#12](https://github.com/dennymin/sojourner/pull/12))
+- **Book list:** Chosen books are highlighted instead of having checkboxes. ([#11](https://github.com/dennymin/sojourner/pull/11))
+- **Selected bubble:** Moved to the top right of the map on every screen size. ([#10](https://github.com/dennymin/sojourner/pull/10))
+- **Publishing:** Merges publish in order, so an older version can't replace a newer one. ([#9](https://github.com/dennymin/sojourner/pull/9))
+- **Selected bubble:** A bubble on the map lists the chosen books and chapters and can unselect them. ([#8](https://github.com/dennymin/sojourner/pull/8))
+- **Several books:** More than one book can be viewed at once, each with its own chapters. ([#7](https://github.com/dennymin/sojourner/pull/7))
+- **Place details:** Stay on the map, keep the last place looked at, and fold into a small bubble. ([#6](https://github.com/dennymin/sojourner/pull/6))
+- **Phones:** Moving the bottom panel no longer moves the map. Pull down anywhere on the panel, or use its button, to collapse it. ([#5](https://github.com/dennymin/sojourner/pull/5))
+- **Gospels:** Matthew, Mark, Luke and John, with 44 new places (120 in total). ([#4](https://github.com/dennymin/sojourner/pull/4))
+- **Fixes and tests:** A draggable bottom panel on phones, bug fixes, 11 more chapter references, map corrections, and automated tests on every change. ([#3](https://github.com/dennymin/sojourner/pull/3))
+- **Hosting:** The app is published to https://dennymin.github.io/sojourner/ after each merge. ([#2](https://github.com/dennymin/sojourner/pull/2))
+- **First version:** A pan-and-zoom Bible atlas with 76 places, Genesis to Deuteronomy by chapter, a searchable legend, light and dark themes, and a phone layout. ([#1](https://github.com/dennymin/sojourner/pull/1))
