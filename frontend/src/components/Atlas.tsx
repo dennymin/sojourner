@@ -6,8 +6,9 @@ import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, keysFor, LEGEND, PLACES } from "@/lib/atlas";
 import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
-import { load, save } from "@/lib/storage";
+import { load, parseSaved, save, STORAGE_KEY } from "@/lib/storage";
 import AtlasMap, { type Target } from "./AtlasMap";
+import { useSheet } from "./useSheet";
 
 const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
@@ -21,8 +22,9 @@ export default function Atlas() {
   const [target, setTarget] = useState<Target | null>(null);
   const [note, setNote] = useState("");
   const [storageOk, setStorageOk] = useState(true);
+  const [problem, setProblem] = useState<string | null>(null);
 
-  const { visible, custom, tab, book, chapters } = saved;
+  const { visible, custom, tab, book, chapters, sheet } = saved;
   const theme = saved.theme ?? system;
   const update = (patch: Partial<typeof saved>) => {
     setNote("");
@@ -34,6 +36,14 @@ export default function Atlas() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reports whether the browser accepted the write
     setStorageOk(ok);
   }, [saved]);
+  // Follow changes made in another tab so the two don't overwrite each other.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && e.newValue !== null) setSaved(parseSaved(e.newValue));
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -59,16 +69,25 @@ export default function Atlas() {
     const bounds = boundsOf(keys);
     if (bounds) setTarget((t) => ({ bounds, id: (t?.id ?? 0) + 1 }));
   };
-  const show = (key: string) => { setSelected(key); flyTo([key]); };
+  const { dragHeight, zone, grip } = useSheet(sheet, (next) => update({ sheet: next }));
+  const show = (key: string) => {
+    setSelected(key);
+    // On a phone a fully raised panel would hide what was just found.
+    if (sheet === "full") update({ sheet: "half" });
+    flyTo([key]);
+  };
+  // Removed list entries never send a pointer-leave, so drop the hover with them.
+  const clearFocus = () => { setHover(null); setSelected(null); };
+  const switchTab = (next: typeof tab) => { setHover(null); update({ tab: next }); };
   const pickBook = (next: string | null) => {
-    setSelected(null);
+    clearFocus();
     update({ book: next, chapters: [] });
     flyTo(keysFor(next, []));
   };
   const toggleChapter = (c: number) => {
     const adding = !chapters.includes(c);
     const next = adding ? [...chapters, c].sort((a, b) => a - b) : chapters.filter((x) => x !== c);
-    setSelected(null);
+    clearFocus();
     update({ chapters: next });
     // Keep the map still when something is taken away.
     if (adding) flyTo(keysFor(book, next));
@@ -87,8 +106,10 @@ export default function Atlas() {
           theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
           initialBounds={boundsOf(keysFor(initial.book, initial.chapters))}
           onHover={setHover} onSelect={setSelected}
+          onProblem={setProblem}
           onView={(view) => setSaved((s) => ({ ...s, view }))}
         />
+        {problem && <p className="problem" role="alert">{problem}</p>}
         {focus && (
           <article className="card" aria-live="polite">
             <h2>{PLACES[focus].name}</h2>
@@ -100,7 +121,9 @@ export default function Atlas() {
         )}
       </main>
 
-      <aside className="panel" aria-label="Atlas controls">
+      <aside className="panel" aria-label="Atlas controls" data-sheet={sheet} data-dragging={dragHeight !== null || undefined} style={dragHeight === null ? undefined : { "--drag": `${dragHeight}px` } as React.CSSProperties}>
+        <div className="panel-top" {...zone}>
+        <button type="button" className="grip" aria-label={sheet === "peek" ? "Expand panel" : "Collapse panel"} aria-expanded={sheet !== "peek"} {...grip}><span aria-hidden /></button>
         <header>
           <div>
             <h1>Sojourner</h1>
@@ -110,15 +133,17 @@ export default function Atlas() {
             <span aria-hidden>{theme === "dark" ? "☾" : "☀"}</span>
           </button>
         </header>
+        </div>
+        <div className="panel-body">
         <div className="tabs">
-          <button type="button" aria-pressed={tab === "books"} onClick={() => update({ tab: "books" })}>Books of the Bible</button>
-          <button type="button" aria-pressed={tab === "legend"} onClick={() => update({ tab: "legend" })}>Legend</button>
+          <button type="button" aria-pressed={tab === "books"} onClick={() => switchTab("books")}>Books of the Bible</button>
+          <button type="button" aria-pressed={tab === "legend"} onClick={() => switchTab("legend")}>Legend</button>
         </div>
         {!storageOk && <p className="soft">Your browser is blocking storage, so changes won’t be remembered.</p>}
 
         {tab === "legend" ? (
           <>
-            <input type="search" className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search, e.g. Mahanaim or Gen 26" aria-label="Search the legend" />
+            <input type="search" className="search" value={query} onChange={(e) => { setHover(null); setQuery(e.target.value); }} placeholder="Search, e.g. Mahanaim or Gen 26" aria-label="Search the legend" />
             <div className="bar">
               <button type="button" className="btn" onClick={() => { update({ custom: visible }); setNote("Saved as your default in this browser."); }}>Save as default</button>
               <button type="button" className="btn" onClick={() => update({ visible: ALL_KEYS })}>Show all</button>
@@ -179,7 +204,7 @@ export default function Atlas() {
               <div>
                 {!book ? <p className="soft">Choose a book to see its chapters.</p> : (
                   <>
-                    <h3 className="chapters-head">{book}{chapters.length > 0 && <button type="button" className="btn mini" onClick={() => { setSelected(null); update({ chapters: [] }); }}>Clear chapters</button>}</h3>
+                    <h3 className="chapters-head">{book}{chapters.length > 0 && <button type="button" className="btn mini" onClick={() => { clearFocus(); update({ chapters: [] }); }}>Clear chapters</button>}</h3>
                     <div className="chapters">
                       {Object.keys(CHAPTERS[book]).map(Number).map((c) => {
                         const n = keysFor(book, [c]).length;
@@ -200,6 +225,7 @@ export default function Atlas() {
           </>
         )}
         <footer className="soft">Regions, borders and routes are approximate. The base map shows today’s coastlines, lakes and reservoirs.</footer>
+        </div>
       </aside>
     </div>
   );

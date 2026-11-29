@@ -13,7 +13,8 @@ cd frontend
 npm install
 npm run dev      # http://localhost:4310
 npm test         # data and search tests
-npm run check    # types, lint, tests and build
+npm run test:e2e # browser tests (needs Google Chrome; run after a build)
+npm run check    # everything: types, lint, tests, build, browser tests
 npm run build    # static site in frontend/out
 ```
 

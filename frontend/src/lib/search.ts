@@ -7,6 +7,8 @@ const norm = (s: string) =>
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const sameBook = (a: string, b: string) => a.length >= 2 && b.length >= 2 && (a.startsWith(b) || b.startsWith(a));
 
+const SINGLE_CHAPTER = ["obadiah", "philemon", "2john", "3john", "jude"];
+
 /** Parses "Gen 23; 25:9–10; Num 13:22" into chapter ranges. */
 export function parseRefs(text: string): Ref[] {
   const out: Ref[] = [];
@@ -16,6 +18,11 @@ export function parseRefs(text: string): Ref[] {
     if (!m) continue;
     if (m[1]) book = squash(m[1]);
     if (!book) continue;
+    // "Obad 1–21" names verses, since the book has only one chapter.
+    if (SINGLE_CHAPTER.some((b) => b.startsWith(book))) {
+      out.push({ book, from: 1, to: 1 });
+      continue;
+    }
     const from = Number(m[2]);
     // "39–47" and "11:31–12:20" span chapters; "25:9–10" is a verse range.
     const to = m[4] && (!m[3] || m[5]) ? Number(m[4]) : from;
@@ -31,8 +38,8 @@ for (const [book, chapters] of Object.entries(CHAPTERS))
     for (const k of keys) refsByKey[k].push({ book: squash(book), from: Number(c), to: Number(c) });
 
 const fullBooks = new Set(BOOKS.flatMap((g) => g.books.map(squash)));
-const hasRef = (key: string, book: string, chapter?: number) =>
-  refsByKey[key].some((r) => sameBook(r.book, book) && (chapter === undefined || (chapter >= r.from && chapter <= r.to)));
+const hasRef = (key: string, book: string, from = 0, to = Infinity) =>
+  refsByKey[key].some((r) => sameBook(r.book, book) && r.from <= to && r.to >= from);
 
 function distance(a: string, b: string): number {
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -58,18 +65,21 @@ const index = LEGEND.flatMap((s) => s.items).map((i) => ({
   text: norm(`${i.label} ${i.note} ${PLACES[i.key].name} ${PLACES[i.key].refs}`),
 }));
 
-/** Keys matching a name ("Mahanaim", typos allowed) or a reference ("gen 26", "Genesis 32:2"). Null when the query is empty. */
+/** Keys matching a name ("Mahanaim", typos allowed) or a reference ("gen 26", "Genesis 32:2", "Gen 12-15"). Null when the query is empty. */
 export function search(query: string): Set<string> | null {
   const tokens = norm(query).split(" ").filter(Boolean);
   if (!tokens.length) return null;
-  const ref = query.trim().match(/^((?:[1-3]\s*)?[A-Za-z]+)\.?\s*(\d+)(?:\s*:\s*\d+(?:\s*[–-]\s*\d+)?)?$/);
+  // Book, chapter, then either verses (12:1-3), a chapter span (12-15) or both (11:31-12:20).
+  const ref = query.trim().match(/^((?:[1-3]\s*)?[A-Za-z]+(?:\s+[A-Za-z]+)*)\.?\s*(\d+)(\s*:\s*\d+)?(?:\s*[–-]\s*(\d+)(\s*:\s*\d+)?)?$/);
+  const from = Number(ref?.[2]);
+  const to = ref?.[4] && (!ref[3] || ref[5]) ? Number(ref[4]) : from;
   const book = squash(query);
   const bookOnly = book.length >= 3 && fullBooks.has(book);
   return new Set(
     index
       .filter(({ key, text }) =>
         ref
-          ? hasRef(key, squash(ref[1]), Number(ref[2]))
+          ? hasRef(key, squash(ref[1]), from, to)
           : tokens.every((t) => matches(t, text)) || (bookOnly && hasRef(key, book)))
       .map((i) => i.key),
   );

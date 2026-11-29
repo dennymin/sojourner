@@ -1,6 +1,8 @@
 import { ALL_KEYS, CHAPTERS } from "./atlas";
 
 export interface View { center: [number, number]; zoom: number }
+/** How far up the phone layout's bottom panel is pulled. */
+export type Sheet = "peek" | "half" | "full";
 export interface Saved {
   visible: string[];
   /** The user's own default layers, if they saved one. */
@@ -10,9 +12,10 @@ export interface Saved {
   chapters: number[];
   theme: "light" | "dark" | null;
   view: View | null;
+  sheet: Sheet;
 }
 
-const STORAGE_KEY = "sojourner:v3";
+export const STORAGE_KEY = "sojourner:v3";
 /** Where a first visit opens: God's promise to Abram and the start of his journey. */
 const START = { book: "Genesis", chapters: [12] };
 const known = new Set(ALL_KEYS);
@@ -46,6 +49,7 @@ export function parseSaved(raw: string | null): Saved {
     book, chapters,
     theme: v.theme === "light" || v.theme === "dark" ? v.theme : null,
     view,
+    sheet: v.sheet === "peek" || v.sheet === "full" ? v.sheet : "half",
   };
 }
 
