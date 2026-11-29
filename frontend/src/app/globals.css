@@ -21,10 +21,13 @@ p { margin: 0; }
 :root[data-theme="dark"] .maplibregl-ctrl-group { background: #24231C; }
 .problem { position: absolute; inset: auto 0 48px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 14px; background: var(--surface); border: 1px solid var(--hl); border-radius: 8px; }
 .card { position: absolute; left: 50px; top: 10px; width: min(340px, calc(100% - 64px)); display: grid; gap: 6px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); pointer-events: none; }
-.card h2 { font-size: 18px; padding-right: 72px; }
+.card h2 { font-size: 18px; padding-right: 40px; }
 .card .refs { border-top: 1px solid var(--rule); padding-top: 6px; }
-.card-btns { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; pointer-events: auto; }
-.card-btns .btn { min-width: 32px; }
+.card-toggle { position: absolute; top: 8px; right: 8px; min-width: 32px; pointer-events: auto; }
+.info-bubble { position: absolute; left: 50px; top: 10px; display: flex; align-items: center; gap: 8px; max-width: min(340px, calc(100% - 64px)); min-height: 38px; padding: 4px 12px 4px 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; box-shadow: 0 4px 14px rgb(0 0 0 / .18); font-size: 14px; }
+.info-bubble:hover { border-color: var(--hl); }
+.info-i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--bg); font: italic 600 16px Georgia, serif; }
+.info-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .panel { min-height: 0; border-left: 1px solid var(--rule); display: flex; flex-direction: column; }
 .panel-top { flex: none; padding: 16px 16px 10px; }

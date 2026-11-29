@@ -12,6 +12,9 @@ export interface Saved {
   theme: "light" | "dark" | null;
   view: View | null;
   sheet: Sheet;
+  /** Last place looked at, shown in the info bubble. */
+  place: string | null;
+  infoOpen: boolean;
 }
 
 export const STORAGE_KEY = "sojourner:v3";
@@ -59,6 +62,8 @@ export function parseSaved(raw: string | null): Saved {
     theme: v.theme === "light" || v.theme === "dark" ? v.theme : null,
     view,
     sheet: v.sheet === "peek" || v.sheet === "full" ? v.sheet : "half",
+    place: typeof v.place === "string" && known.has(v.place) ? v.place : null,
+    infoOpen: v.infoOpen !== false,
   };
 }
 

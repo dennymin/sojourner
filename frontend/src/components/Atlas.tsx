@@ -9,6 +9,7 @@ import { search } from "@/lib/search";
 import { load, parseSaved, save, STORAGE_KEY } from "@/lib/storage";
 import AtlasMap, { type Frame, type Target } from "./AtlasMap";
 import Checklist from "./Checklist";
+import InfoBubble from "./InfoBubble";
 import { useSheet } from "./useSheet";
 
 const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -26,12 +27,11 @@ export default function Atlas() {
   const [hover, setHover] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [target, setTarget] = useState<Target | null>(null);
-  const [cardOpen, setCardOpen] = useState(true);
   const [note, setNote] = useState("");
   const [storageOk, setStorageOk] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
 
-  const { visible, custom, tab, selection, sheet } = saved;
+  const { visible, custom, tab, selection, sheet, place, infoOpen } = saved;
   const theme = saved.theme ?? system;
   const update = (patch: Partial<typeof saved>) => {
     setNote("");
@@ -80,8 +80,13 @@ export default function Atlas() {
   const bodyRef = useRef<HTMLDivElement>(null);
   const { dragHeight, toggle, zone, onGripKey } = useSheet(sheet, (next) => update({ sheet: next }), bodyRef);
   const toggleLabel = sheet === "peek" ? "Expand panel" : "Collapse panel";
-  const show = (key: string) => {
+  // Clearing the selection drops the highlight but keeps the place's details up.
+  const select = (key: string | null) => {
     setSelected(key);
+    if (key) update({ place: key });
+  };
+  const show = (key: string) => {
+    select(key);
     // On a phone a fully raised panel would hide what was just found.
     if (sheet === "full") update({ sheet: "half" });
     flyTo([key]);
@@ -111,29 +116,12 @@ export default function Atlas() {
           theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
           sheet={sheet}
           initialFrame={frame(keysForSelection(initial.selection))}
-          onHover={setHover} onSelect={setSelected}
+          onHover={setHover} onSelect={select}
           onProblem={setProblem}
           onView={(view) => setSaved((s) => ({ ...s, view }))}
         />
         {problem && <p className="problem" role="alert">{problem}</p>}
-        {focus && (
-          <article className="card" aria-live="polite">
-            <h2>{PLACES[focus].name}</h2>
-            {cardOpen && (
-              <>
-                <p>{PLACES[focus].description}</p>
-                {SHAPES[focus].uncertain && <p className="soft"><em>{SHAPES[focus].uncertain}</em></p>}
-                {PLACES[focus].refs && <p className="soft refs">{PLACES[focus].refs}</p>}
-              </>
-            )}
-            {selected === focus && (
-              <div className="card-btns">
-                <button type="button" className="btn" onClick={() => setCardOpen(!cardOpen)} aria-expanded={cardOpen} aria-label={cardOpen ? "Hide details" : "Show details"}><span aria-hidden>{cardOpen ? "–" : "+"}</span></button>
-                <button type="button" className="btn" onClick={() => setSelected(null)} aria-label="Close">×</button>
-              </div>
-            )}
-          </article>
-        )}
+        <InfoBubble place={hover ?? place} open={infoOpen} onToggle={() => update({ infoOpen: !infoOpen })} />
         {tab === "books" && (
           <Checklist
             selection={selection} onBook={pickBook} onChapter={pickChapter} onClear={() => choose({}, false)}
