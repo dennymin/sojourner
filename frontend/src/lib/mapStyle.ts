@@ -1,5 +1,5 @@
 import type { ExpressionSpecification, FilterSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
-import { SHAPES, type ColorName } from "@/data/geometry";
+import { SHAPES, type ColorName, type LngLat } from "@/data/geometry";
 
 export type Theme = "light" | "dark";
 
@@ -12,6 +12,23 @@ export const COLORS: Record<Theme, Record<ColorName, string>> = {
   dark: { ink: "#EDE8D8", earth: "#C9A227", amber: "#E3A93F", blue: "#6FB3F0", green: "#6FA83B", greenDeep: "#8FC55A", teal: "#4FBF9B", purple: "#9C8FE0", purpleDeep: "#8478D9", red: "#E2726B", rust: "#E08355", magenta: "#D6689F", pink: "#ED93B1", lime: "#97C459", sky: "#85B7EB", coral: "#F09595", water: "#BFE0FF" },
 };
 
+/** The point halfway along the longest of the lines. */
+export function middleOf(lines: LngLat[][]): LngLat {
+  const length = (a: LngLat, b: LngLat) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const total = (line: LngLat[]) => line.slice(1).reduce((sum, p, i) => sum + length(line[i], p), 0);
+  const line = lines.reduce((best, l) => (total(l) > total(best) ? l : best));
+  let left = total(line) / 2;
+  for (let i = 1; i < line.length; i++) {
+    const step = length(line[i - 1], line[i]);
+    if (step > 0 && step >= left) {
+      const t = left / step;
+      return [line[i - 1][0] + (line[i][0] - line[i - 1][0]) * t, line[i - 1][1] + (line[i][1] - line[i - 1][1]) * t];
+    }
+    left -= step;
+  }
+  return line[0];
+}
+
 function features(theme: Theme): GeoJSON.FeatureCollection {
   const out: GeoJSON.Feature[] = [];
   for (const [key, s] of Object.entries(SHAPES)) {
@@ -21,6 +38,8 @@ function features(theme: Theme): GeoJSON.FeatureCollection {
     if (s.lines) add("line", { type: "MultiLineString", coordinates: s.lines });
     const at = s.point ?? s.labelAt;
     if (at) add("spot", { type: "Point", coordinates: at });
+    // Names along a winding line often don't fit, so highlighted rivers and routes are named at one spot.
+    else if (s.lines && s.label) add("middle", { type: "Point", coordinates: middleOf(s.lines) });
   }
   return { type: "FeatureCollection", features: out };
 }
@@ -37,11 +56,11 @@ function atlasLayers(theme: Theme): AtlasLayer[] {
   const list: AtlasLayer[] = [
     { when: [isRole("area")], layer: { id: "a-fill", type: "fill", ...src, paint: { "fill-color": get("color"), "fill-opacity": get("fill") } } },
     { highlight: true, when: [isRole("area")], layer: { id: "h-fill", type: "fill", ...src, paint: { "fill-color": c.hl, "fill-opacity": 0.14 } } },
-    { highlight: true, when: [["!", isRole("spot")]], layer: { id: "h-line", type: "line", ...src, layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": c.hl, "line-width": 5, "line-opacity": 0.75, "line-blur": 1 } } },
+    { highlight: true, when: [["in", get("role"), ["literal", ["area", "line"]]]], layer: { id: "h-line", type: "line", ...src, layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": c.hl, "line-width": 5, "line-opacity": 0.75, "line-blur": 1 } } },
   ];
   const dashes: [string, number[] | undefined][] = [["solid", undefined], ["dashed", [4, 2.5]], ["dotted", [1, 2]]];
   for (const [dash, pattern] of dashes)
-    list.push({ when: [["!", isRole("spot")], ["==", get("dash"), dash]], layer: { id: `a-line-${dash}`, type: "line", ...src, layout: { "line-join": "round" }, paint: { "line-color": get("color"), "line-width": 2, ...(pattern ? { "line-dasharray": pattern } : {}) } } });
+    list.push({ when: [["in", get("role"), ["literal", ["area", "line"]]], ["==", get("dash"), dash]], layer: { id: `a-line-${dash}`, type: "line", ...src, layout: { "line-join": "round" }, paint: { "line-color": get("color"), "line-width": 2, ...(pattern ? { "line-dasharray": pattern } : {}) } } });
   const text = { "text-field": get("label"), "text-font": ["Noto Sans Regular"], "text-max-width": 9 } as const;
   const textPaint = { "text-color": get("color"), "text-halo-color": c.halo, "text-halo-width": 1.6 } as const;
   list.push(
@@ -52,7 +71,7 @@ function atlasLayers(theme: Theme): AtlasLayer[] {
     { highlight: true, when: [isRole("spot"), ["!=", get("marker"), "none"]], layer: { id: "h-ring", type: "circle", ...src, paint: { "circle-radius": 11, "circle-color": "transparent", "circle-stroke-color": c.hl, "circle-stroke-width": 2.5 } } },
     { when: [isRole("spot"), [">=", ["zoom"], get("minZoom")]], layer: { id: "a-label", type: "symbol", ...src, layout: { ...text, "text-size": ["case", ["==", get("marker"), "none"], 15, 13], "text-font": ["case", get("water"), ["literal", ["Noto Sans Italic"]], ["literal", ["Noto Sans Regular"]]], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": ["case", ["==", get("marker"), "none"], 0, 0.75], "text-justify": "auto", "symbol-sort-key": ["case", ["==", get("marker"), "major"], 0, 1] }, paint: textPaint } },
     // Highlighted names always show, whatever the zoom.
-    { highlight: true, when: [isRole("spot")], layer: { id: "h-label", type: "symbol", ...src, layout: { ...text, "text-size": 15, "text-font": ["Noto Sans Bold"], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1, "text-justify": "auto" }, paint: { ...textPaint, "text-color": c.hl } } },
+    { highlight: true, when: [["any", isRole("spot"), isRole("middle")]], layer: { id: "h-label", type: "symbol", ...src, layout: { ...text, "text-size": 15, "text-font": ["Noto Sans Bold"], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1, "text-justify": "auto" }, paint: { ...textPaint, "text-color": c.hl } } },
   );
   return list;
 }
@@ -61,13 +80,13 @@ function atlasLayers(theme: Theme): AtlasLayer[] {
 export function layerFilters(theme: Theme, visible: string[], highlighted: string[]): { id: string; filter: FilterSpecification }[] {
   const shown = [...new Set([...visible, ...highlighted])];
   return atlasLayers(theme).map(({ layer, when, highlight }) => {
-    const keys = highlight ? highlighted : layer.id === "a-label" ? shown.filter((k) => !highlighted.includes(k)) : shown;
+    const keys = highlight ? highlighted : layer.id === "a-label" || layer.id === "a-line-label" ? shown.filter((k) => !highlighted.includes(k)) : shown;
     return { id: layer.id, filter: ["all", ...when, within(keys)] as FilterSpecification };
   });
 }
 
 /** Layers that respond to the pointer, most specific first. */
-export const HIT_LAYERS = ["a-dot", "a-icon", "a-label", "a-line-label", "a-line-solid", "a-line-dashed", "a-line-dotted", "a-fill"];
+export const HIT_LAYERS = ["h-label", "a-dot", "a-icon", "a-label", "a-line-label", "a-line-solid", "a-line-dashed", "a-line-dotted", "a-fill"];
 
 export function buildStyle(theme: Theme, visible: string[], highlighted: string[]): StyleSpecification {
   const c = base[theme];
@@ -93,6 +112,10 @@ export function buildStyle(theme: Theme, visible: string[], highlighted: string[
     ],
   };
 }
+
+/** Puts the focused name first, so it shows even where names are crowded. */
+export const nameOrder = (focus: string | null): ExpressionSpecification =>
+  ["case", within(focus ? [focus] : []), 0, 1];
 
 /**
  * Fades everything that isn't highlighted while something is, and softens the

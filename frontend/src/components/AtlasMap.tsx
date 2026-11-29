@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { LngLatBounds, Map as MapLibre, NavigationControl, ScaleControl, setWorkerUrl, type MapMouseEvent } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat } from "@/data/geometry";
-import { buildStyle, dimming, HIT_LAYERS, layerFilters, type Theme } from "@/lib/mapStyle";
+import { buildStyle, dimming, HIT_LAYERS, layerFilters, nameOrder, type Theme } from "@/lib/mapStyle";
 import { coveredHeight, SHEET_QUERY, type Sheet } from "./useSheet";
 
 /** Shown when nothing is highlighted. */
@@ -140,5 +140,6 @@ function applyState(m: MapLibre, s: Pick<Props, "theme" | "visible" | "highlight
   // Before the style has loaded there is nothing to update; style.load re-applies.
   if (!m.getLayer("a-fill")) return;
   for (const { id, filter } of layerFilters(s.theme, s.visible, s.highlighted)) m.setFilter(id, filter);
+  m.setLayoutProperty("h-label", "symbol-sort-key", nameOrder(s.focus));
   for (const { id, property, value } of dimming(s.highlighted, s.focus)) m.setPaintProperty(id, property as "fill-opacity", value);
 }
