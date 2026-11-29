@@ -14,7 +14,7 @@ async function open(page: Page) {
   await expect(page.locator(".panel")).toBeVisible();
 }
 
-const book = (page: Page, name: string) => page.locator(".books nav").getByRole("button", { name, exact: true });
+const book = (page: Page, name: string) => page.locator(".books nav").getByRole("checkbox", { name, exact: true });
 const chapter = (page: Page, b: string, n: number) => page.getByRole("button", { name: new RegExp(`^${b} ${n},`) });
 
 test.beforeEach(({ context }) => stubMap(context));

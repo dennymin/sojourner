@@ -8,6 +8,7 @@ import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
 import { load, parseSaved, save, STORAGE_KEY } from "@/lib/storage";
 import AtlasMap, { type Frame, type Target } from "./AtlasMap";
+import Checklist from "./Checklist";
 import { useSheet } from "./useSheet";
 
 const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -133,6 +134,12 @@ export default function Atlas() {
             )}
           </article>
         )}
+        {tab === "books" && (
+          <Checklist
+            selection={selection} onBook={pickBook} onChapter={pickChapter} onClear={() => choose({}, false)}
+            onOpen={() => { if (sheet === "full") update({ sheet: "half" }); }}
+          />
+        )}
       </main>
 
       <aside className="panel" aria-label="Atlas controls" data-sheet={sheet}>
@@ -204,14 +211,16 @@ export default function Atlas() {
           </>
         ) : (
           <>
-            <p className="soft">Pick one or more books to highlight every place they name, then chapters to narrow them down. Click again to clear.</p>
+            <p className="soft">Check one or more books to highlight every place they name, then pick chapters to narrow them down. Unchecking a book clears its chapters.</p>
             <div className="books">
               <nav aria-label="Books">
                 {BOOKS.map((g) => (
                   <div key={g.testament}>
                     <h3>{g.testament}</h3>
                     {g.books.map((b) => (
-                      <button type="button" key={b} className="book" disabled={!CHAPTERS[b]} title={CHAPTERS[b] ? undefined : "Coming soon"} aria-pressed={Object.hasOwn(selection, b)} onClick={() => pickBook(b)}>{b}</button>
+                      <label key={b} className={`book${CHAPTERS[b] ? "" : " soon"}`} title={CHAPTERS[b] ? undefined : "Coming soon"}>
+                        <input type="checkbox" disabled={!CHAPTERS[b]} checked={Object.hasOwn(selection, b)} onChange={() => pickBook(b)} />{b}
+                      </label>
                     ))}
                   </div>
                 ))}
