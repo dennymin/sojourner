@@ -20,6 +20,11 @@ npm run build    # static site in frontend/out
 No API keys are required. Saved views and preferences live in the browser's
 local storage.
 
+## Deploying
+
+Merging to `main` runs the checks and publishes to
+https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
+
 ## Where the content lives
 
 In `frontend/src/data`: `places.json` (descriptions and references),
