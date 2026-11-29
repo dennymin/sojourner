@@ -31,7 +31,7 @@ test("the map bubble lists what's selected and can unselect it", async ({ page }
   await expect(chapter(page, "Genesis", 2)).toHaveAttribute("aria-pressed", "false");
   await box(page).getByRole("checkbox", { name: /^Exodus/ }).click();
   await expect(book(page, "Exodus")).toHaveAttribute("aria-pressed", "false");
-  await expect(bubble(page)).toContainText("1");
+  await expect(box(page).locator("h2")).toHaveText("Selected 1");
   await box(page).getByRole("button", { name: "Clear all" }).click();
   await expect(box(page)).toContainText("Nothing is selected.");
   await expect(book(page, "Genesis")).toHaveAttribute("aria-pressed", "false");
@@ -48,19 +48,54 @@ test("removing a book clears the chapters chosen in it", async ({ page }) => {
   await expect(page.locator(".chapters [aria-pressed=true]")).toHaveCount(0);
 });
 
-test("on a phone it sits at the top right and stays clear of the panel when open", async ({ page }) => {
+test("on a phone it opens in place at the top right and stays clear of the panel", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await open(page);
   for (const n of [2, 10, 13, 14]) await chapter(page, "Genesis", n).click();
-  await bubble(page).click();
-  const open_ = (await box(page).boundingBox())!;
   const pill = (await bubble(page).boundingBox())!;
+  await bubble(page).click();
+  await expect(bubble(page)).toHaveCount(0);
+  const opened = (await box(page).boundingBox())!;
   const panel = (await page.locator(".panel").boundingBox())!;
-  expect(open_.y).toBeGreaterThanOrEqual(0);
-  expect(open_.x).toBeGreaterThanOrEqual(0);
-  expect(pill.y).toBeLessThan(20);
-  expect(390 - (pill.x + pill.width)).toBeLessThan(20);
-  expect(open_.y + open_.height).toBeLessThanOrEqual(panel.y);
+  expect(opened.y).toBe(pill.y);
+  expect(Math.round(opened.x + opened.width)).toBe(Math.round(pill.x + pill.width));
+  expect(opened.x).toBeGreaterThanOrEqual(0);
+  expect(opened.y + opened.height).toBeLessThanOrEqual(panel.y);
+  await page.getByRole("button", { name: "Collapse selected" }).click();
+  expect(await bubble(page).boundingBox()).toEqual(pill);
+});
+
+test("keyboard focus follows the caret when a box opens and closes", async ({ page }) => {
+  await open(page);
+  await bubble(page).getByRole("button").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Collapse selected" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(bubble(page).getByRole("button")).toBeFocused();
+});
+
+test.describe("with motion allowed", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+  for (const [name, closed, opened] of [["Selected", ".checklist-bubble", ".checklist-box"], ["place details", ".info-bubble", ".card"]])
+    test(`the ${name} box grows and shrinks smoothly`, async ({ page }) => {
+      await open(page);
+      if (opened === ".card") await page.locator(".card .card-toggle").click();
+      await page.locator(`${closed}:not([data-animating])`).waitFor();
+      const sizes = (selector: string) => page.evaluate(async (s) => {
+        const el = document.querySelector<HTMLElement>(s)!;
+        el.querySelector("button[aria-expanded]")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        const widths: number[] = [];
+        for (const end = performance.now() + 600; performance.now() < end; ) {
+          await new Promise(requestAnimationFrame);
+          widths.push(Math.round(el.getBoundingClientRect().width));
+        }
+        return { widths, left: el.dataset.animating };
+      }, selector);
+      for (const { widths, left } of [await sizes(closed), await sizes(opened)]) {
+        expect(new Set(widths).size).toBeGreaterThan(2);
+        expect(left).toBeUndefined();
+      }
+    });
 });
 
 for (const width of [360, 390, 820, 1000, 1280])
