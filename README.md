@@ -18,8 +18,8 @@ npm run check    # everything: types, lint, tests, build, browser tests
 npm run build    # static site in frontend/out
 ```
 
-No API keys are required. Saved views and preferences live in the browser's
-local storage.
+No API keys are required. Nothing is saved between visits; every visit opens on
+Genesis 12.
 
 ## Deploying
 

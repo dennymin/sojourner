@@ -5,8 +5,7 @@ import { LngLatBounds, Map as MapLibre, NavigationControl, ScaleControl, setWork
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat } from "@/data/geometry";
 import { buildStyle, dimming, HIT_LAYERS, layerFilters, type Theme } from "@/lib/mapStyle";
-import type { Sheet, View } from "@/lib/storage";
-import { coveredHeight, SHEET_QUERY } from "./useSheet";
+import { coveredHeight, SHEET_QUERY, type Sheet } from "./useSheet";
 
 /** Shown when nothing is highlighted. */
 const HOME: [LngLat, LngLat] = [[29.5, 27.5], [47, 38.5]];
@@ -19,13 +18,11 @@ interface Props {
   highlighted: string[];
   focus: string | null;
   target: Target | null;
-  initialView: View | null;
-  /** Framed on load when there is no saved view. */
+  /** Framed on load. */
   initialFrame: Frame | null;
   sheet: Sheet;
   onHover: (key: string | null) => void;
   onSelect: (key: string | null) => void;
-  onView: (view: View) => void;
   onProblem: (message: string | null) => void;
 }
 
@@ -93,7 +90,8 @@ export default function AtlasMap(props: Props) {
     });
     m.on("moveend", () => {
       const c = m.getCenter();
-      latest.current.onView({ center: [c.lng, c.lat], zoom: m.getZoom() });
+      // Lets the browser tests see where the camera is.
+      m.getContainer().dataset.camera = [c.lng, c.lat, m.getZoom()].join();
     });
     return () => { m.remove(); map.current = null; };
   }, []);
@@ -129,7 +127,8 @@ function createMap(container: HTMLElement, p: Props): MapLibre {
   return new MapLibre({
     container,
     style: buildStyle(p.theme, p.visible, p.highlighted),
-    ...(p.initialView ?? { bounds: p.initialFrame?.bounds ?? HOME, fitBoundsOptions: { padding: framePadding(p.sheet), maxZoom: p.initialFrame?.maxZoom ?? 9 } }),
+    bounds: p.initialFrame?.bounds ?? HOME,
+    fitBoundsOptions: { padding: framePadding(p.sheet), maxZoom: p.initialFrame?.maxZoom ?? 9 },
     minZoom: 3, maxZoom: 13,
     maxBounds: [[10, 10], [62, 50]],
     dragRotate: false, pitchWithRotate: false, touchPitch: false,

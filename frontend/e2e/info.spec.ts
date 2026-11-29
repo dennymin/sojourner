@@ -26,8 +26,6 @@ test("the info bubble is always there, starts with a hint, and keeps the last pl
   await page.mouse.move(1270, 790);
   await expect(page.locator(".card h2")).toHaveText("Haran");
   await expect(page.getByRole("button", { name: "Close" })).toHaveCount(0);
-  await page.reload();
-  await expect(page.locator(".card h2")).toHaveText("Haran");
 });
 
 test("the caret folds it into a bubble that reopens, and stays folded when a new place is picked", async ({ page }) => {
@@ -36,7 +34,6 @@ test("the caret folds it into a bubble that reopens, and stays folded when a new
   await page.getByRole("button", { name: "Collapse details" }).click();
   await expect(page.locator(".card")).toHaveCount(0);
   await expect(page.locator(".info-bubble")).toContainText("Haran");
-  await page.reload();
   await page.locator(".chip", { hasText: "Egypt" }).click();
   await expect(page.locator(".info-bubble")).toContainText("Egypt");
   await page.locator(".info-bubble").click();

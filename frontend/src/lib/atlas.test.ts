@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { SHAPES } from "@/data/geometry";
 import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, describeSelection, keysFor, keysForSelection, toggleBook, toggleChapter } from "./atlas";
 import { parseRefs, search } from "./search";
-import { parseSaved } from "./storage";
 
 describe("data", () => {
   it("gives every legend entry a description and a place on the map, and nothing extra", () => {
@@ -96,22 +95,6 @@ describe("cards and chapters agree", () => {
           if (book.toLowerCase().startsWith(ref.book))
             for (let c = ref.from; c <= ref.to; c++) expect(chapters[c] ?? [], `${key} in ${book} ${c}`).toContain(key);
   });
-});
-
-describe("storage", () => {
-  it("falls back cleanly on missing or corrupt data", () => {
-    for (const raw of [null, "{", "null", "[]", "3"]) expect(parseSaved(raw)).toMatchObject({ visible: [], tab: "books", selection: { Genesis: [12] } });
-  });
-  it("stays cleared once the reader clears the book", () =>
-    expect(parseSaved('{"book":null,"chapters":[]}')).toMatchObject({ selection: {} }));
-  it("drops unknown values and keeps good ones", () => {
-    const s = parseSaved(JSON.stringify({ visible: ["ur", "nope"], selection: { constructor: [3], Exodus: [99, 2] }, view: { center: [1], zoom: 2 } }));
-    expect(s).toMatchObject({ visible: ["ur"], view: null });
-    expect(s.selection).toEqual({ Exodus: [2] });
-  });
-  it("carries over a choice saved before several books were possible", () =>
-    expect(parseSaved('{"book":"Genesis","chapters":[10,2,2,99,"x"]}').selection).toEqual({ Genesis: [2, 10] }));
-  it("respects hiding everything", () => expect(parseSaved('{"visible":[]}').visible).toEqual([]));
 });
 
 describe("choosing several books", () => {
