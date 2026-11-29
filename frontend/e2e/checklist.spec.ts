@@ -48,7 +48,7 @@ test("unchecking a book clears the chapters chosen in it", async ({ page }) => {
   await expect(page.locator(".chapters [aria-pressed=true]")).toHaveCount(0);
 });
 
-test("on a phone it sits above the panel and stays on screen when open", async ({ page }) => {
+test("on a phone it sits at the top right and stays clear of the panel when open", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await open(page);
   for (const n of [2, 10, 13, 14]) await chapter(page, "Genesis", n).click();
@@ -58,5 +58,26 @@ test("on a phone it sits above the panel and stays on screen when open", async (
   const panel = (await page.locator(".panel").boundingBox())!;
   expect(open_.y).toBeGreaterThanOrEqual(0);
   expect(open_.x).toBeGreaterThanOrEqual(0);
-  expect(pill.y + pill.height).toBeLessThanOrEqual(panel.y);
+  expect(pill.y).toBeLessThan(20);
+  expect(390 - (pill.x + pill.width)).toBeLessThan(20);
+  expect(open_.y + open_.height).toBeLessThanOrEqual(panel.y);
 });
+
+for (const width of [360, 390, 820, 1000, 1280])
+  test(`stays in the top right corner, clear of the info bubble, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 760 });
+    await open(page);
+    await page.locator(".chip", { hasText: "journey" }).click();
+    const map = (await page.locator(".map").boundingBox())!;
+    const overlaps = async (other: string) => {
+      const a = (await bubble(page).boundingBox())!;
+      const b = (await page.locator(other).boundingBox())!;
+      return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    };
+    const pill = (await bubble(page).boundingBox())!;
+    expect(Math.round(map.x + map.width - pill.x - pill.width)).toBe(10);
+    expect(Math.round(pill.y - map.y)).toBe(10);
+    expect(await overlaps(".card")).toBe(false);
+    await page.getByRole("button", { name: "Collapse details" }).click();
+    expect(await overlaps(".info-bubble")).toBe(false);
+  });

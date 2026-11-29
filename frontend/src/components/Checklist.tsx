@@ -35,6 +35,9 @@ export default function Checklist({ selection, onBook, onChapter, onClear, onOpe
 
   return (
     <div className="checklist">
+      <button type="button" ref={button} className="checklist-bubble" aria-expanded={open} aria-controls="checklist" onClick={() => { if (!open) onOpen(); setOpen(!open); }}>
+        <span aria-hidden>☑</span> Selected <b>{count}</b>
+      </button>
       {open && (
         <section className="checklist-box" id="checklist" ref={list} tabIndex={-1} aria-label="Selected books and chapters">
           <h2>Selected{books.length > 0 && <button type="button" className="btn mini" onClick={() => remove(onClear)}>Clear all</button>}</h2>
@@ -55,9 +58,6 @@ export default function Checklist({ selection, onBook, onChapter, onClear, onOpe
           </ul>
         </section>
       )}
-      <button type="button" ref={button} className="checklist-bubble" aria-expanded={open} aria-controls="checklist" onClick={() => { if (!open) onOpen(); setOpen(!open); }}>
-        <span aria-hidden>☑</span> Selected <b>{count}</b>
-      </button>
     </div>
   );
 }
