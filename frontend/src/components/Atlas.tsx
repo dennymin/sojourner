@@ -199,16 +199,14 @@ export default function Atlas() {
           </>
         ) : (
           <>
-            <p className="soft">Check one or more books to highlight every place they name, then pick chapters to narrow them down. Unchecking a book clears its chapters.</p>
+            <p className="soft">Choose one or more books to highlight every place they name, then pick chapters to narrow them down. Choosing a book again removes it and its chapters.</p>
             <div className="books">
               <nav aria-label="Books">
                 {BOOKS.map((g) => (
                   <div key={g.testament}>
                     <h3>{g.testament}</h3>
                     {g.books.map((b) => (
-                      <label key={b} className={`book${CHAPTERS[b] ? "" : " soon"}`} title={CHAPTERS[b] ? undefined : "Coming soon"}>
-                        <input type="checkbox" disabled={!CHAPTERS[b]} checked={Object.hasOwn(selection, b)} onChange={() => pickBook(b)} />{b}
-                      </label>
+                      <button type="button" key={b} className="book" disabled={!CHAPTERS[b]} aria-pressed={Object.hasOwn(selection, b)} title={CHAPTERS[b] ? undefined : "Coming soon"} onClick={() => pickBook(b)}>{b}</button>
                     ))}
                   </div>
                 ))}
