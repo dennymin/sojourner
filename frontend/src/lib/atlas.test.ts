@@ -81,6 +81,14 @@ describe("search", () => {
 });
 
 describe("cards and chapters agree", () => {
+  it("keeps places the text names that were once missed", () => {
+    for (const [book, chapter, key] of [["Deuteronomy", 1, "ishmael"], ["Exodus", 17, "nile"], ["Numbers", 28, "mt-sinai"], ["Numbers", 34, "edom"], ["Deuteronomy", 9, "jordan"], ["Genesis", 44, "canaan"]] as const)
+      expect(keysFor(book, [chapter]), `${book} ${chapter}`).toContain(key);
+  });
+  it("never lists a place twice in one chapter", () => {
+    for (const chapters of Object.values(CHAPTERS))
+      for (const keys of Object.values(chapters)) expect(new Set(keys).size).toBe(keys.length);
+  });
   it("highlights a place in every indexed chapter its card cites", () => {
     for (const [key, place] of Object.entries(PLACES))
       for (const ref of parseRefs(place.refs))
