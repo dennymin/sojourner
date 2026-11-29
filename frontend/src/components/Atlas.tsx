@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import notes from "@/data/notes.json";
 import { SHAPES } from "@/data/geometry";
-import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, keysFor, LEGEND, PLACES, zoomFor } from "@/lib/atlas";
+import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, describeSelection, keysFor, keysForSelection, LEGEND, PLACES, selectedBooks, toggleBook, toggleChapter, zoomFor, type Selection } from "@/lib/atlas";
 import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
 import { load, parseSaved, save, STORAGE_KEY } from "@/lib/storage";
@@ -30,7 +30,7 @@ export default function Atlas() {
   const [storageOk, setStorageOk] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
 
-  const { visible, custom, tab, book, chapters, sheet } = saved;
+  const { visible, custom, tab, selection, sheet } = saved;
   const theme = saved.theme ?? system;
   const update = (patch: Partial<typeof saved>) => {
     setNote("");
@@ -58,13 +58,14 @@ export default function Atlas() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const bookKeys = useMemo(() => (tab === "books" ? keysFor(book, chapters) : []), [tab, book, chapters]);
+  const bookKeys = useMemo(() => (tab === "books" ? keysForSelection(selection) : []), [tab, selection]);
   const highlighted = useMemo(
     () => [...new Set([...bookKeys, ...(hover ? [hover] : []), ...(selected ? [selected] : [])])],
     [hover, selected, bookKeys],
   );
   const focus = hover ?? selected;
 
+  const books = selectedBooks(selection);
   const shown = new Set(visible);
   const setKeys = (keys: string[], on: boolean) => {
     const next = new Set(visible);
@@ -87,19 +88,14 @@ export default function Atlas() {
   // Removed list entries never send a pointer-leave, so drop the hover with them.
   const clearFocus = () => { setHover(null); setSelected(null); };
   const switchTab = (next: typeof tab) => { setHover(null); update({ tab: next }); };
-  const pickBook = (next: string | null) => {
+  const choose = (next: Selection, adding: boolean) => {
     clearFocus();
-    update({ book: next, chapters: [] });
-    flyTo(keysFor(next, []));
-  };
-  const toggleChapter = (c: number) => {
-    const adding = !chapters.includes(c);
-    const next = adding ? [...chapters, c].sort((a, b) => a - b) : chapters.filter((x) => x !== c);
-    clearFocus();
-    update({ chapters: next });
+    update({ selection: next });
     // Keep the map still when something is taken away.
-    if (adding) flyTo(keysFor(book, next));
+    if (adding) flyTo(keysForSelection(next));
   };
+  const pickBook = (book: string) => choose(toggleBook(selection, book), !Object.hasOwn(selection, book));
+  const pickChapter = (book: string, c: number) => choose(toggleChapter(selection, book, c), !selection[book].includes(c));
 
   const matches = useMemo(() => search(query), [query]);
   const hoverProps = (key: string) => ({
@@ -113,7 +109,7 @@ export default function Atlas() {
         <AtlasMap
           theme={theme} visible={visible} highlighted={highlighted} focus={focus} target={target} initialView={initial.view}
           sheet={sheet}
-          initialFrame={frame(keysFor(initial.book, initial.chapters))}
+          initialFrame={frame(keysForSelection(initial.selection))}
           onHover={setHover} onSelect={setSelected}
           onProblem={setProblem}
           onView={(view) => setSaved((s) => ({ ...s, view }))}
@@ -208,30 +204,34 @@ export default function Atlas() {
           </>
         ) : (
           <>
-            <p className="soft">Pick a book to highlight every place it names, then one or more chapters to narrow it down. Click again to clear.</p>
+            <p className="soft">Pick one or more books to highlight every place they name, then chapters to narrow them down. Click again to clear.</p>
             <div className="books">
               <nav aria-label="Books">
                 {BOOKS.map((g) => (
                   <div key={g.testament}>
                     <h3>{g.testament}</h3>
                     {g.books.map((b) => (
-                      <button type="button" key={b} className="book" disabled={!CHAPTERS[b]} title={CHAPTERS[b] ? undefined : "Coming soon"} aria-pressed={b === book} onClick={() => pickBook(b === book ? null : b)}>{b}</button>
+                      <button type="button" key={b} className="book" disabled={!CHAPTERS[b]} title={CHAPTERS[b] ? undefined : "Coming soon"} aria-pressed={Object.hasOwn(selection, b)} onClick={() => pickBook(b)}>{b}</button>
                     ))}
                   </div>
                 ))}
               </nav>
               <div>
-                {!book ? <p className="soft">Choose a book to see its chapters.</p> : (
+                {!books.length ? <p className="soft">Choose a book to see its chapters.</p> : (
                   <>
-                    <h3 className="chapters-head">{book}{chapters.length > 0 && <button type="button" className="btn mini" onClick={() => { clearFocus(); update({ chapters: [] }); }}>Clear chapters</button>}</h3>
-                    <div className="chapters">
-                      {Object.keys(CHAPTERS[book]).map(Number).map((c) => {
-                        const n = keysFor(book, [c]).length;
-                        return <button type="button" key={c} className={n ? "has" : ""} aria-pressed={chapters.includes(c)} aria-label={`${book} ${c}, ${n} ${n === 1 ? "place" : "places"}`} onClick={() => toggleChapter(c)}>{c}</button>;
-                      })}
-                    </div>
-                    <h3>Places in {book}{chapters.length ? ` ${chapters.join(", ")}` : ""} ({bookKeys.length})</h3>
-                    {!bookKeys.length && <p className="soft">No places on this map are named in {chapters.length > 1 ? "these chapters" : "this chapter"}.</p>}
+                    {books.map((book) => (
+                      <section key={book} aria-label={`${book} chapters`}>
+                        <h3 className="chapters-head">{book}{selection[book].length > 0 && <button type="button" className="btn mini" aria-label={`Clear ${book} chapters`} onClick={() => choose({ ...selection, [book]: [] }, false)}>Clear chapters</button>}</h3>
+                        <div className="chapters">
+                          {Object.keys(CHAPTERS[book]).map(Number).map((c) => {
+                            const n = keysFor(book, [c]).length;
+                            return <button type="button" key={c} className={n ? "has" : ""} aria-pressed={selection[book].includes(c)} aria-label={`${book} ${c}, ${n} ${n === 1 ? "place" : "places"}`} onClick={() => pickChapter(book, c)}>{c}</button>;
+                          })}
+                        </div>
+                      </section>
+                    ))}
+                    <h3>Places in {describeSelection(selection)} ({bookKeys.length})</h3>
+                    {!bookKeys.length && <p className="soft">No places on this map are named there.</p>}
                     <div className="bar">
                       {[...bookKeys].sort((a, b) => PLACES[a].name.localeCompare(PLACES[b].name)).map((k) => (
                         <button type="button" key={k} className={`btn chip${selected === k ? " hl" : ""}`} {...hoverProps(k)} onClick={() => show(k)}>{PLACES[k].name}</button>

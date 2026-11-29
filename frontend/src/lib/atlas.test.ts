@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SHAPES } from "@/data/geometry";
-import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, keysFor } from "./atlas";
+import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, describeSelection, keysFor, keysForSelection, toggleBook, toggleChapter } from "./atlas";
 import { parseRefs, search } from "./search";
 import { parseSaved } from "./storage";
 
@@ -100,15 +100,35 @@ describe("cards and chapters agree", () => {
 
 describe("storage", () => {
   it("falls back cleanly on missing or corrupt data", () => {
-    for (const raw of [null, "{", "null", "[]", "3"]) expect(parseSaved(raw)).toMatchObject({ visible: [], tab: "books", book: "Genesis", chapters: [12] });
+    for (const raw of [null, "{", "null", "[]", "3"]) expect(parseSaved(raw)).toMatchObject({ visible: [], tab: "books", selection: { Genesis: [12] } });
   });
   it("stays cleared once the reader clears the book", () =>
-    expect(parseSaved('{"book":null,"chapters":[]}')).toMatchObject({ book: null, chapters: [] }));
+    expect(parseSaved('{"book":null,"chapters":[]}')).toMatchObject({ selection: {} }));
   it("drops unknown values and keeps good ones", () => {
-    const s = parseSaved(JSON.stringify({ visible: ["ur", "nope"], book: "constructor", chapters: [3], view: { center: [1], zoom: 2 } }));
-    expect(s).toMatchObject({ visible: ["ur"], book: null, chapters: [], view: null });
+    const s = parseSaved(JSON.stringify({ visible: ["ur", "nope"], selection: { constructor: [3], Exodus: [99, 2] }, view: { center: [1], zoom: 2 } }));
+    expect(s).toMatchObject({ visible: ["ur"], view: null });
+    expect(s.selection).toEqual({ Exodus: [2] });
   });
-  it("keeps valid chapters only", () =>
-    expect(parseSaved('{"book":"Genesis","chapters":[10,2,2,99,"x"]}').chapters).toEqual([2, 10]));
+  it("carries over a choice saved before several books were possible", () =>
+    expect(parseSaved('{"book":"Genesis","chapters":[10,2,2,99,"x"]}').selection).toEqual({ Genesis: [2, 10] }));
   it("respects hiding everything", () => expect(parseSaved('{"visible":[]}').visible).toEqual([]));
+});
+
+describe("choosing several books", () => {
+  it("adds and removes books and chapters without touching the others", () => {
+    let s = toggleChapter({ Genesis: [] }, "Genesis", 10);
+    s = toggleBook(s, "Exodus");
+    s = toggleChapter(s, "Exodus", 3);
+    s = toggleChapter(s, "Genesis", 2);
+    expect(s).toEqual({ Genesis: [2, 10], Exodus: [3] });
+    expect(describeSelection(s)).toBe("Genesis 2, 10; Exodus 3");
+    expect(toggleChapter(s, "Genesis", 10)).toEqual({ Genesis: [2], Exodus: [3] });
+    expect(toggleBook(s, "Genesis")).toEqual({ Exodus: [3] });
+  });
+  it("combines places and lists books in Bible order", () => {
+    const keys = keysForSelection({ John: [18], Exodus: [2] });
+    expect(new Set(keys)).toEqual(new Set([...keysFor("Exodus", [2]), ...keysFor("John", [18])]));
+    expect(describeSelection({ John: [], Exodus: [2] })).toBe("Exodus 2; John");
+    expect(keysForSelection({})).toEqual([]);
+  });
 });
