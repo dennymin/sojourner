@@ -295,6 +295,275 @@
   ]
  },
  {
+  "title": "Gospels",
+  "items": [
+   {
+    "key": "nazareth",
+    "label": "Nazareth",
+    "note": "Jesus’ home town",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "capernaum",
+    "label": "Capernaum",
+    "note": "Base of his ministry",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "bethsaida",
+    "label": "Bethsaida",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "chorazin",
+    "label": "Chorazin",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "cana",
+    "label": "Cana",
+    "note": "Water to wine, John 2",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "nain",
+    "label": "Nain",
+    "note": "Luke 7",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "magdala",
+    "label": "Magdala",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "gennesaret",
+    "label": "Gennesaret",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "tiberias",
+    "label": "Tiberias",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "gerasenes",
+    "label": "Country of the Gerasenes",
+    "note": "Mark 5",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "caesarea-philippi",
+    "label": "Caesarea Philippi",
+    "note": "Matt 16",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "tyre",
+    "label": "Tyre",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "sidon",
+    "label": "Sidon",
+    "note": "",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "zarephath",
+    "label": "Zarephath",
+    "note": "Luke 4:26",
+    "group": "Galilee and the north"
+   },
+   {
+    "key": "sychar",
+    "label": "Sychar",
+    "note": "Jacob’s well, John 4",
+    "group": "Samaria and the Jordan"
+   },
+   {
+    "key": "aenon",
+    "label": "Aenon",
+    "note": "John 3:23",
+    "group": "Samaria and the Jordan"
+   },
+   {
+    "key": "bethany-beyond",
+    "label": "Bethany beyond the Jordan",
+    "note": "John 1:28",
+    "group": "Samaria and the Jordan"
+   },
+   {
+    "key": "jericho",
+    "label": "Jericho",
+    "note": "",
+    "group": "Samaria and the Jordan"
+   },
+   {
+    "key": "bethlehem",
+    "label": "Bethlehem",
+    "note": "Birth of Jesus",
+    "group": "Judea"
+   },
+   {
+    "key": "ephraim",
+    "label": "Ephraim",
+    "note": "John 11:54",
+    "group": "Judea"
+   },
+   {
+    "key": "arimathea",
+    "label": "Arimathea",
+    "note": "",
+    "group": "Judea"
+   },
+   {
+    "key": "emmaus",
+    "label": "Emmaus",
+    "note": "Luke 24",
+    "group": "Judea"
+   },
+   {
+    "key": "ramah",
+    "label": "Ramah",
+    "note": "Matt 2:18",
+    "group": "Judea"
+   },
+   {
+    "key": "sodom",
+    "label": "Sodom and Gomorrah",
+    "note": "Gen 19; Matt 10:15",
+    "group": "Judea"
+   },
+   {
+    "key": "bethany",
+    "label": "Bethany",
+    "note": "Home of Lazarus",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "bethphage",
+    "label": "Bethphage",
+    "note": "",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "olives",
+    "label": "Mount of Olives",
+    "note": "",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "gethsemane",
+    "label": "Gethsemane",
+    "note": "",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "kidron",
+    "label": "Kidron valley",
+    "note": "John 18:1",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "golgotha",
+    "label": "Golgotha",
+    "note": "The crucifixion",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "siloam",
+    "label": "Pool of Siloam",
+    "note": "John 9",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "bethesda",
+    "label": "Pool of Bethesda",
+    "note": "John 5",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "field-of-blood",
+    "label": "Field of Blood",
+    "note": "Matt 27:8",
+    "group": "Jerusalem and nearby"
+   },
+   {
+    "key": "galilee-region",
+    "label": "Galilee",
+    "note": "",
+    "group": "Districts"
+   },
+   {
+    "key": "samaria-region",
+    "label": "Samaria",
+    "note": "",
+    "group": "Districts"
+   },
+   {
+    "key": "judea",
+    "label": "Judea",
+    "note": "",
+    "group": "Districts"
+   },
+   {
+    "key": "judean-wilderness",
+    "label": "Wilderness of Judea",
+    "note": "",
+    "group": "Districts"
+   },
+   {
+    "key": "perea",
+    "label": "Perea",
+    "note": "Beyond the Jordan",
+    "group": "Districts"
+   },
+   {
+    "key": "decapolis",
+    "label": "Decapolis",
+    "note": "",
+    "group": "Districts"
+   },
+   {
+    "key": "idumea",
+    "label": "Idumea",
+    "note": "",
+    "group": "Districts"
+   },
+   {
+    "key": "iturea",
+    "label": "Iturea and Trachonitis",
+    "note": "Luke 3:1",
+    "group": "Districts"
+   },
+   {
+    "key": "abilene",
+    "label": "Abilene",
+    "note": "Luke 3:1",
+    "group": "Districts"
+   },
+   {
+    "key": "syria",
+    "label": "Syria",
+    "note": "Roman province",
+    "group": "Districts"
+   },
+   {
+    "key": "zebulun",
+    "label": "Zebulun and Naphtali",
+    "note": "Matt 4:13",
+    "group": "Districts"
+   }
+  ]
+ },
+ {
   "title": "Lands and regions",
   "items": [
    {

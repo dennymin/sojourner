@@ -10,7 +10,8 @@ import type { View } from "@/lib/storage";
 /** Shown when nothing is highlighted. */
 const HOME: [LngLat, LngLat] = [[29.5, 27.5], [47, 38.5]];
 
-export interface Target { bounds: [LngLat, LngLat]; id: number }
+export interface Frame { bounds: [LngLat, LngLat]; maxZoom: number }
+export interface Target extends Frame { id: number }
 interface Props {
   theme: Theme;
   visible: string[];
@@ -19,7 +20,7 @@ interface Props {
   target: Target | null;
   initialView: View | null;
   /** Framed on load when there is no saved view. */
-  initialBounds: [LngLat, LngLat] | null;
+  initialFrame: Frame | null;
   onHover: (key: string | null) => void;
   onSelect: (key: string | null) => void;
   onView: (view: View) => void;
@@ -107,7 +108,7 @@ export default function AtlasMap(props: Props) {
 
   useEffect(() => {
     if (!target || !map.current) return;
-    map.current.fitBounds(new LngLatBounds(...target.bounds), { padding: 70, maxZoom: 9 });
+    map.current.fitBounds(new LngLatBounds(...target.bounds), { padding: 70, maxZoom: target.maxZoom });
   }, [target]);
 
   return <div ref={container} className="map" role="region" aria-label="Map" />;
@@ -117,7 +118,7 @@ function createMap(container: HTMLElement, p: Props): MapLibre {
   return new MapLibre({
     container,
     style: buildStyle(p.theme, p.visible, p.highlighted),
-    ...(p.initialView ?? { bounds: p.initialBounds ?? HOME, fitBoundsOptions: { padding: 70, maxZoom: 9 } }),
+    ...(p.initialView ?? { bounds: p.initialFrame?.bounds ?? HOME, fitBoundsOptions: { padding: 70, maxZoom: p.initialFrame?.maxZoom ?? 9 } }),
     minZoom: 3, maxZoom: 13,
     maxBounds: [[10, 10], [62, 50]],
     dragRotate: false, pitchWithRotate: false, touchPitch: false,

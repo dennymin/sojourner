@@ -30,6 +30,10 @@ describe("data", () => {
       if (s.polygons && !s.point) expect(s.labelAt, key).toBeTruthy();
     }
   });
+  it("has every chapter of each indexed book", () => {
+    const counts = Object.fromEntries(Object.entries(CHAPTERS).map(([b, c]) => [b, Object.keys(c).length]));
+    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Matthew: 28, Mark: 16, Luke: 24, John: 21 });
+  });
   it("combines chapters without duplicates", () => {
     const both = keysFor("Genesis", [2, 10]);
     expect(new Set(both)).toEqual(new Set([...keysFor("Genesis", [2]), ...keysFor("Genesis", [10])]));
@@ -38,6 +42,10 @@ describe("data", () => {
   it("lists places by chapter", () => {
     expect(keysFor("Exodus", [2])).toEqual(["egypt", "nile", "midian"]);
     expect(keysFor("Genesis", [1])).toEqual([]);
+    expect(keysFor("John", [18])).toContain("kidron");
+    expect(keysFor("John", [1])).toContain("bethany-beyond");
+    expect(keysFor("John", [1])).not.toContain("bethany");
+    expect(keysFor("Luke", [24])).toContain("emmaus");
     expect(keysFor(null, [])).toEqual([]);
   });
 });
