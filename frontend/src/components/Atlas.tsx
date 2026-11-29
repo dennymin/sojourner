@@ -36,6 +36,8 @@ export default function Atlas() {
   /** Null follows the device. */
   const [chosenTheme, setChosenTheme] = useState(loadTheme);
   const [system, setSystem] = useState<Theme>(systemTheme);
+  /** Chosen books whose chapter grids are folded away. */
+  const [collapsed, setCollapsed] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [hover, setHover] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -104,6 +106,8 @@ export default function Atlas() {
   const choose = (next: Selection, adding: boolean) => {
     clearFocus();
     update({ selection: next });
+    // A book that is removed opens unfolded if it is chosen again.
+    setCollapsed((c) => c.filter((b) => Object.hasOwn(next, b)));
     // Keep the map still when something is taken away.
     if (adding) flyTo(keysForSelection(next));
   };
@@ -215,17 +219,33 @@ export default function Atlas() {
               <div>
                 {!books.length ? <p className="soft">Choose a book to see its chapters.</p> : (
                   <>
-                    {books.map((book) => (
-                      <section key={book} aria-label={`${book} chapters`}>
-                        <h3 className="chapters-head">{book}{selection[book].length > 0 && <button type="button" className="btn mini" aria-label={`Clear ${book} chapters`} onClick={() => choose({ ...selection, [book]: [] }, false)}>Clear chapters</button>}</h3>
-                        <div className="chapters">
-                          {Object.keys(CHAPTERS[book]).map(Number).map((c) => {
-                            const n = keysFor(book, [c]).length;
-                            return <button type="button" key={c} className={n ? "has" : ""} aria-pressed={selection[book].includes(c)} aria-label={`${book} ${c}, ${n} ${n === 1 ? "place" : "places"}`} onClick={() => pickChapter(book, c)}>{c}</button>;
-                          })}
-                        </div>
-                      </section>
-                    ))}
+                    {books.map((book) => {
+                      const chapters = selection[book];
+                      // With one book there's nothing to make room for.
+                      const canFold = books.length > 1;
+                      const folded = canFold && collapsed.includes(book);
+                      const id = `chapters-${book.replace(/\W/g, "-")}`;
+                      return (
+                        <section key={book} aria-label={`${book} chapters`}>
+                          <div className="chapters-head">
+                            <h3>
+                              {canFold
+                                ? <button type="button" className="fold" aria-expanded={!folded} aria-controls={id} onClick={() => setCollapsed(folded ? collapsed.filter((b) => b !== book) : [...collapsed, book])}><span aria-hidden>{folded ? "▸" : "▾"}</span>{book}</button>
+                                : book}
+                            </h3>
+                            {folded
+                              ? <span className="soft">{chapters.length ? `Ch. ${chapters.join(", ")}` : "Whole book"}</span>
+                              : chapters.length > 0 && <button type="button" className="btn mini" aria-label={`Clear ${book} chapters`} onClick={() => choose({ ...selection, [book]: [] }, false)}>Clear chapters</button>}
+                          </div>
+                          <div className="chapters" id={id} hidden={folded}>
+                            {Object.keys(CHAPTERS[book]).map(Number).map((c) => {
+                              const n = keysFor(book, [c]).length;
+                              return <button type="button" key={c} className={n ? "has" : ""} aria-pressed={chapters.includes(c)} aria-label={`${book} ${c}, ${n} ${n === 1 ? "place" : "places"}`} onClick={() => pickChapter(book, c)}>{c}</button>;
+                            })}
+                          </div>
+                        </section>
+                      );
+                    })}
                     <h3>Places in {describeSelection(selection)} ({bookKeys.length})</h3>
                     {!bookKeys.length && <p className="soft">No places on this map are named there.</p>}
                     <div className="bar">
