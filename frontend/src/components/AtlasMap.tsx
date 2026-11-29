@@ -5,7 +5,8 @@ import { LngLatBounds, Map as MapLibre, NavigationControl, ScaleControl, setWork
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat } from "@/data/geometry";
 import { buildStyle, dimming, HIT_LAYERS, layerFilters, type Theme } from "@/lib/mapStyle";
-import type { View } from "@/lib/storage";
+import type { Sheet, View } from "@/lib/storage";
+import { coveredHeight, SHEET_QUERY } from "./useSheet";
 
 /** Shown when nothing is highlighted. */
 const HOME: [LngLat, LngLat] = [[29.5, 27.5], [47, 38.5]];
@@ -21,6 +22,7 @@ interface Props {
   initialView: View | null;
   /** Framed on load when there is no saved view. */
   initialFrame: Frame | null;
+  sheet: Sheet;
   onHover: (key: string | null) => void;
   onSelect: (key: string | null) => void;
   onView: (view: View) => void;
@@ -52,7 +54,7 @@ export default function AtlasMap(props: Props) {
     m.addControl(new ScaleControl({ unit: "imperial" }), "bottom-left");
 
     // On narrow screens start with the credits folded so they don't cover the scale.
-    if (window.matchMedia("(max-width: 800px)").matches)
+    if (window.matchMedia(SHEET_QUERY).matches)
       m.once("load", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
 
     const apply = () => applyState(m, latest.current);
@@ -108,17 +110,26 @@ export default function AtlasMap(props: Props) {
 
   useEffect(() => {
     if (!target || !map.current) return;
-    map.current.fitBounds(new LngLatBounds(...target.bounds), { padding: 70, maxZoom: target.maxZoom });
+    map.current.fitBounds(new LngLatBounds(...target.bounds), { padding: framePadding(latest.current.sheet), maxZoom: target.maxZoom });
   }, [target]);
 
   return <div ref={container} className="map" role="region" aria-label="Map" />;
+}
+
+/** Room around framed places, keeping them clear of the panel on a phone. */
+function framePadding(sheet: Sheet) {
+  const covered = coveredHeight(sheet);
+  if (!covered) return 70;
+  const space = window.innerHeight - covered;
+  const edge = Math.min(50, space / 4);
+  return { top: edge, left: 40, right: 40, bottom: covered + edge };
 }
 
 function createMap(container: HTMLElement, p: Props): MapLibre {
   return new MapLibre({
     container,
     style: buildStyle(p.theme, p.visible, p.highlighted),
-    ...(p.initialView ?? { bounds: p.initialFrame?.bounds ?? HOME, fitBoundsOptions: { padding: 70, maxZoom: p.initialFrame?.maxZoom ?? 9 } }),
+    ...(p.initialView ?? { bounds: p.initialFrame?.bounds ?? HOME, fitBoundsOptions: { padding: framePadding(p.sheet), maxZoom: p.initialFrame?.maxZoom ?? 9 } }),
     minZoom: 3, maxZoom: 13,
     maxBounds: [[10, 10], [62, 50]],
     dragRotate: false, pitchWithRotate: false, touchPitch: false,

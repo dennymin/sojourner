@@ -187,18 +187,42 @@ test.describe("on a phone", () => {
     await page.mouse.up();
   }
 
-  test("the panel drags down to a strip, up to nearly full, and the map fills the rest", async ({ page }) => {
+  test("the panel drags down to a strip, and up to nearly full", async ({ page }) => {
     await open(page);
     expect(await height(page, ".panel")).toBe(405);
     await drag(page, 340);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "peek");
     await expect.poll(() => height(page, ".panel")).toBe(84);
-    await expect.poll(() => height(page, ".map canvas")).toBe(760);
     await expect(page.locator(".panel-body")).toBeHidden();
     await drag(page, -700);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "full");
     await drag(page, 330);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
+  });
+
+  test("moving the panel never moves or resizes the map", async ({ page }) => {
+    await open(page);
+    const canvas = page.locator(".map canvas");
+    const before = await canvas.boundingBox();
+    expect(before!.height).toBe(844);
+    // Watch for any camera movement, however brief.
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("sojourner:v3"))).not.toBeNull();
+    const view = () => page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("sojourner:v3")!).view));
+    const start = await view();
+    for (const dy of [340, -700, 330, 300]) {
+      await drag(page, dy);
+      await page.waitForTimeout(300);
+      expect(await canvas.boundingBox()).toEqual(before);
+      expect(await view()).toBe(start);
+    }
+  });
+
+  test("places are framed above the panel", async ({ page }) => {
+    await open(page);
+    await page.locator(".chip", { hasText: "Bethel" }).tap();
+    const view = () => page.evaluate(() => JSON.parse(localStorage.getItem("sojourner:v3")!).view?.center[1] as number);
+    // The camera centre sits south of Bethel (31.928), putting Bethel in the visible upper part.
+    await expect.poll(view).toBeLessThan(31.9);
   });
 
   test("the grip works by tap and keyboard, and its position is remembered", async ({ page }) => {
@@ -220,6 +244,57 @@ test.describe("on a phone", () => {
     await page.locator(".chip").first().tap();
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
     await expect(page.locator(".card")).toBeVisible();
+  });
+
+  /** A real touch swipe, which the browser may also treat as scrolling. */
+  async function swipe(page: Page, x: number, y: number, dy: number) {
+    const cdp = await page.context().newCDPSession(page);
+    const send = (type: "touchStart" | "touchMove" | "touchEnd", py = 0) =>
+      cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y: py }] });
+    await send("touchStart", y);
+    for (let i = 1; i <= 10; i++) {
+      await send("touchMove", y + (dy * i) / 10);
+      await page.waitForTimeout(16);
+    }
+    await page.waitForTimeout(150);
+    await send("touchEnd");
+  }
+
+  test("pulling down anywhere on the panel collapses it, and the button toggles it", async ({ page }) => {
+    await open(page);
+    const body = (await page.locator(".panel-body").boundingBox())!;
+    await swipe(page, body.x + 60, body.y + 20, 330);
+    await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "peek");
+    await page.getByRole("button", { name: "Expand panel", exact: true }).tap();
+    await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
+    await page.getByRole("button", { name: "Collapse panel", exact: true }).tap();
+    await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "peek");
+  });
+
+  test("scrolling the list doesn't move the panel", async ({ page }) => {
+    await open(page);
+    const body = (await page.locator(".panel-body").boundingBox())!;
+    const top = () => page.locator(".panel-body").evaluate((e) => e.scrollTop);
+    await swipe(page, body.x + 60, body.y + 250, -200);
+    await expect.poll(top).toBeGreaterThan(50);
+    await swipe(page, body.x + 60, body.y + 100, 60);
+    await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
+  });
+
+  test("a place card folds down to its name", async ({ page }) => {
+    await open(page);
+    await page.locator(".chip").first().tap();
+    await expect(page.locator(".card p").first()).toBeVisible();
+    await page.getByRole("button", { name: "Hide details" }).tap();
+    await expect(page.locator(".card p")).toHaveCount(0);
+    await expect(page.locator(".card h2")).toBeVisible();
+  });
+
+  test("collapses in landscape too", async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await open(page);
+    await page.getByRole("button", { name: "Collapse panel", exact: true }).tap();
+    await expect.poll(() => height(page, ".panel")).toBe(84);
   });
 
   test("the theme switch still works inside the drag area", async ({ page }) => {
