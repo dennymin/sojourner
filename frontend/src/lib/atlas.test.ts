@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SHAPES } from "@/data/geometry";
-import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, describeSelection, keysFor, keysForSelection, toggleBook, toggleChapter } from "./atlas";
+import { ALL_KEYS, BOOKS, CHAPTERS, PLACES, boundsOf, describeSelection, keepHidden, keysFor, keysForSelection, setLayers, toggleBook, toggleChapter } from "./atlas";
 import { layerFilters, middleOf } from "./mapStyle";
 import { parseRefs, search } from "./search";
 import { JOURNEYS, stepsOf } from "./walk";
@@ -147,5 +147,24 @@ describe("walking a journey", () => {
       // Each leg begins where the last one ended, so he never jumps.
       for (let i = 1; i < lines.length; i++) expect(lines[i][0]).toEqual(lines[i - 1].at(-1));
     }
+  });
+});
+
+describe("legend on top of chosen chapters", () => {
+  const chapter = ["edom", "seir"];
+  it("adds extra places without touching the chapter's", () => {
+    expect(setLayers({ visible: [], hidden: [] }, chapter, ["egypt"], true)).toEqual({ visible: ["egypt"], hidden: [] });
+  });
+  it("hides an unticked chapter place and brings it back when ticked", () => {
+    const off = setLayers({ visible: [], hidden: [] }, chapter, ["edom"], false);
+    expect(off).toEqual({ visible: [], hidden: ["edom"] });
+    expect(setLayers(off, chapter, ["edom"], true)).toEqual({ visible: [], hidden: [] });
+  });
+  it("hides everything with Hide all, chapter places included", () => {
+    expect(setLayers({ visible: ["egypt"], hidden: [] }, chapter, ["edom", "seir", "egypt"], false)).toEqual({ visible: [], hidden: ["edom", "seir"] });
+  });
+  it("shows a hidden place again when its chapter is chosen again, and forgets places no longer chosen", () => {
+    expect(keepHidden(["edom", "seir"], ["edom", "seir"], ["edom"])).toEqual(["seir"]);
+    expect(keepHidden(["edom", "seir"], ["seir"], [])).toEqual(["seir"]);
   });
 });

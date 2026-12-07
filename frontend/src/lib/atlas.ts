@@ -65,3 +65,32 @@ export function boundsOf(keys: string[]): [LngLat, LngLat] | null {
   const ys = pts.map((p) => p[1]);
   return [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]];
 }
+
+/**
+ * What the legend adds to the chosen chapters: extra places ticked on top of
+ * them, and chapter places unticked to hide them while the chapter stays chosen.
+ */
+export interface Layers { visible: string[]; hidden: string[] }
+
+/** Ticks or unticks legend entries on top of the places the chosen chapters name. */
+export function setLayers({ visible, hidden }: Layers, chapterKeys: string[], keys: string[], on: boolean): Layers {
+  const fromChapters = new Set(chapterKeys);
+  const shown = new Set(visible);
+  const off = new Set(hidden);
+  for (const k of keys) {
+    if (on) {
+      off.delete(k);
+      if (!fromChapters.has(k)) shown.add(k);
+    } else {
+      shown.delete(k);
+      if (fromChapters.has(k)) off.add(k);
+    }
+  }
+  return { visible: [...shown], hidden: [...off] };
+}
+
+/** Hidden chapter places after a new selection: newly chosen places come back, and places no longer chosen are forgotten. */
+export function keepHidden(hidden: string[], chapterKeys: string[], added: string[]): string[] {
+  const still = new Set(chapterKeys);
+  return hidden.filter((k) => still.has(k) && !added.includes(k));
+}
