@@ -1216,6 +1216,77 @@
   ]
  },
  {
+  "title": "Isaiah",
+  "items": [
+   {
+    "key": "nebo",
+    "label": "Mount Nebo",
+    "note": "Moses sees the land",
+    "group": "Moab"
+   },
+   {
+    "key": "dibon",
+    "label": "Dibon",
+    "note": "Moab mourns",
+    "group": "Moab"
+   },
+   {
+    "key": "medeba",
+    "label": "Medeba",
+    "note": "On Moab’s plateau",
+    "group": "Moab"
+   },
+   {
+    "key": "kir-hareseth",
+    "label": "Kir-hareseth",
+    "note": "Moab’s stronghold",
+    "group": "Moab"
+   },
+   {
+    "key": "bozrah",
+    "label": "Bozrah",
+    "note": "Edom’s capital",
+    "group": "Edom and Arabia"
+   },
+   {
+    "key": "dedan",
+    "label": "Dedan",
+    "note": "Arabian caravans",
+    "group": "Edom and Arabia"
+   },
+   {
+    "key": "tema",
+    "label": "Tema",
+    "note": "Arabian oasis",
+    "group": "Edom and Arabia"
+   },
+   {
+    "key": "kedar",
+    "label": "Kedar",
+    "note": "Its glory will end",
+    "group": "Edom and Arabia"
+   },
+   {
+    "key": "memphis",
+    "label": "Memphis (Noph)",
+    "note": "Egypt’s old capital",
+    "group": "Egypt"
+   },
+   {
+    "key": "zoan",
+    "label": "Zoan (Tanis)",
+    "note": "Princes of Zoan",
+    "group": "Egypt"
+   },
+   {
+    "key": "javan",
+    "label": "Javan (Greece)",
+    "note": "Distant coasts",
+    "group": "The nations"
+   }
+  ]
+ },
+ {
   "title": "Gospels",
   "items": [
    {
@@ -2148,6 +2219,12 @@
     "key": "ararat",
     "label": "Mountains of Ararat",
     "note": "Where the ark rests, Gen 8:4",
+    "group": null
+   },
+   {
+    "key": "nebo",
+    "label": "Mount Nebo",
+    "note": "Moses sees the land, Deut 34",
     "group": null
    }
   ]
