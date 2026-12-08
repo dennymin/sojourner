@@ -116,6 +116,24 @@
     "group": null
    },
    {
+    "key": "j-jehu",
+    "label": "Jehu’s ride",
+    "note": "Ramoth-gilead to Jezreel and Samaria",
+    "group": null
+   },
+   {
+    "key": "j-exile-israel",
+    "label": "Israel’s exile",
+    "note": "Samaria to Gozan and Media",
+    "group": null
+   },
+   {
+    "key": "j-exile-judah",
+    "label": "Judah’s exile",
+    "note": "Jerusalem to Babylon by Riblah",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -997,7 +1015,7 @@
    },
    {
     "key": "ezion-geber",
-    "label": "Ezion-geber",
+    "label": "Ezion-geber and Elath",
     "note": "Solomon’s fleet",
     "group": "Solomon"
    },
@@ -1060,6 +1078,77 @@
     "label": "Ramoth-gilead",
     "note": "Ahab dies in battle",
     "group": "Ahab and Aram"
+   }
+  ]
+ },
+ {
+  "title": "2 Kings",
+  "items": [
+   {
+    "key": "shunem",
+    "label": "Shunem",
+    "note": "The Shunammite’s son",
+    "group": "Elisha"
+   },
+   {
+    "key": "dothan",
+    "label": "Dothan",
+    "note": "Joseph sold; Elisha surrounded",
+    "group": "Elisha"
+   },
+   {
+    "key": "kir-hareseth",
+    "label": "Kir-hareseth",
+    "note": "Moab’s king at bay",
+    "group": "Kings of Israel and Judah"
+   },
+   {
+    "key": "jezreel",
+    "label": "Jezreel",
+    "note": "Jehu kills Jezebel",
+    "group": "Kings of Israel and Judah"
+   },
+   {
+    "key": "gath-hepher",
+    "label": "Gath-hepher",
+    "note": "Jonah’s home",
+    "group": "Kings of Israel and Judah"
+   },
+   {
+    "key": "gozan",
+    "label": "Gozan",
+    "note": "Israel’s exiles",
+    "group": "Assyria"
+   },
+   {
+    "key": "cuthah",
+    "label": "Cuthah",
+    "note": "Settlers sent to Samaria",
+    "group": "Assyria"
+   },
+   {
+    "key": "arpad",
+    "label": "Arpad",
+    "note": "Its gods could not save it",
+    "group": "Assyria"
+   },
+   {
+    "key": "lachish",
+    "label": "Lachish",
+    "note": "Besieged by Sennacherib",
+    "group": "Assyria"
+   },
+   {
+    "key": "ararat",
+    "label": "Mountains of Ararat",
+    "note": "Sennacherib’s sons flee",
+    "group": "Assyria"
+   },
+   {
+    "key": "riblah",
+    "label": "Riblah",
+    "note": "Zedekiah blinded",
+    "group": "Babylon"
    }
   ]
  },
@@ -1990,6 +2079,12 @@
     "key": "mt-sinai",
     "label": "Mt Sinai",
     "note": "",
+    "group": null
+   },
+   {
+    "key": "ararat",
+    "label": "Mountains of Ararat",
+    "note": "Where the ark rests, Gen 8:4",
     "group": null
    }
   ]

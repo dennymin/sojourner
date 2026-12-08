@@ -191,8 +191,8 @@
  },
  "hattusa": {
   "name": "Hattusa",
-  "description": "Capital of the Hittite Empire. Not named in the Bible; shown for the Hittites of Josh 1:4 and 2 Kings 7:6.",
-  "refs": "Josh 1:4; 2 Kings 7:6"
+  "description": "Capital of the Hittite Empire. Not named in the Bible; shown for “all the land of the Hittites” in Josh 1:4.",
+  "refs": "Josh 1:4"
  },
  "nineveh": {
   "name": "Nineveh",
@@ -1510,9 +1510,9 @@
   "refs": "Josh 13:5; 1 Kgs 5:18; Ezek 27:9"
  },
  "ezion-geber": {
-  "name": "Ezion-geber",
-  "description": "Port at the head of the Gulf of Aqaba, near Elath. Israel camps here in the wilderness; Solomon builds a fleet here for Ophir, and Jehoshaphat’s ships are wrecked.",
-  "refs": "Num 33:35–36; Deut 2:8; 1 Kgs 9:26–28; 22:48"
+  "name": "Ezion-geber and Elath",
+  "description": "Neighbouring ports at the head of the Gulf of Aqaba. Israel camps here in the wilderness; Solomon builds a fleet here for Ophir, and Jehoshaphat’s ships are wrecked. Judah rebuilds Elath and later loses it to Edom.",
+  "refs": "Num 33:35–36; Deut 2:8; 1 Kgs 9:26–28; 22:48; 2 Kgs 14:22; 16:6"
  },
  "tirzah": {
   "name": "Tirzah",
@@ -1543,5 +1543,60 @@
   "name": "Elijah",
   "description": "From the brook Cherith to the widow at Zarephath, the contest on Mount Carmel and the run to Jezreel, then south past Beersheba to Horeb, and back to call Elisha at Abel-meholah.",
   "refs": "1 Kgs 17–19"
+ },
+ "dothan": {
+  "name": "Dothan",
+  "description": "Joseph’s brothers sell him to traders here. Later Aram’s army surrounds Elisha here and is struck blind.",
+  "refs": "Gen 37:17–28; 2 Kgs 6:13–23"
+ },
+ "kir-hareseth": {
+  "name": "Kir-hareseth",
+  "description": "Moab’s stronghold. Besieged by Israel, Judah and Edom, its king sacrifices his son on the wall.",
+  "refs": "2 Kgs 3:25–27; Isa 16:7, 11; Jer 48:31, 36"
+ },
+ "gath-hepher": {
+  "name": "Gath-hepher",
+  "description": "Home of the prophet Jonah, in Zebulun. Not Gath.",
+  "refs": "Josh 19:13; 2 Kgs 14:25"
+ },
+ "gozan": {
+  "name": "Gozan",
+  "description": "On the Habor river. Assyria resettles exiles from Samaria here, in Halah and in the cities of the Medes.",
+  "refs": "2 Kgs 17:6; 18:11; 19:12; 1 Chr 5:26; Isa 37:12"
+ },
+ "cuthah": {
+  "name": "Cuthah",
+  "description": "Babylonian city whose people Assyria settles in Samaria, with others from Babylon, Avva, Hamath and Sepharvaim.",
+  "refs": "2 Kgs 17:24, 30"
+ },
+ "arpad": {
+  "name": "Arpad",
+  "description": "North Syrian city taken by Assyria; the Rabshakeh names its fallen gods to frighten Jerusalem.",
+  "refs": "2 Kgs 18:34; 19:13; Isa 10:9; 36:19; 37:13; Jer 49:23"
+ },
+ "ararat": {
+  "name": "Mountains of Ararat",
+  "description": "The ark comes to rest on the mountains of Ararat. Sennacherib’s murderers flee to the land of Ararat (Urartu).",
+  "refs": "Gen 8:4; 2 Kgs 19:37; Isa 37:38; Jer 51:27"
+ },
+ "riblah": {
+  "name": "Riblah",
+  "description": "Headquarters on the Orontes. Pharaoh Neco imprisons Jehoahaz here; Nebuchadnezzar blinds Zedekiah and kills his sons.",
+  "refs": "2 Kgs 23:33; 25:6–7, 20–21; Jer 39:5–7; 52:9–27"
+ },
+ "j-jehu": {
+  "name": "Jehu’s ride",
+  "description": "Anointed at Ramoth-gilead, Jehu drives furiously to Jezreel, kills Joram and Jezebel, then goes to Samaria and destroys Ahab’s house.",
+  "refs": "2 Kgs 9–10"
+ },
+ "j-exile-israel": {
+  "name": "Israel’s exile",
+  "description": "Assyria takes Samaria and carries Israel away to Halah, to Gozan on the Habor, and to the cities of the Medes.",
+  "refs": "2 Kgs 17:5–6; 18:9–11"
+ },
+ "j-exile-judah": {
+  "name": "Judah’s exile",
+  "description": "Nebuchadnezzar takes Jehoiachin and then Zedekiah, who is brought to Riblah, blinded and taken to Babylon with the people.",
+  "refs": "2 Kgs 24:10–16; 25:1–21"
  }
 }

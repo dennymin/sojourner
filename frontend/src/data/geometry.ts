@@ -166,6 +166,13 @@ const JEZREEL: LngLat = [35.33, 32.557];
 const ABEL_MEHOLAH: LngLat = [35.52, 32.35];
 const HOREB: LngLat = [33.975, 28.539];
 
+// 2 Kings
+const RAMOTH_GILEAD: LngLat = [35.98, 32.45];
+const SAMARIA: LngLat = [35.19, 32.276];
+const RIBLAH: LngLat = [36.55, 34.45];
+const GOZAN: LngLat = [40.04, 36.83];
+const NINEVEH: LngLat = [43.153, 36.359];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -253,6 +260,24 @@ export const SHAPES: Record<string, Shape> = {
       [HOREB, [34.1, 29.2], [34.4, 29.9], [34.6, 30.6], [35.0, 31.3], [35.25, 31.75], [35.45, 32.0], ABEL_MEHOLAH],
     ],
   },
+  "j-jehu": {
+    color: "coral", dash: "dashed", label: "Jehu",
+    lines: [[RAMOTH_GILEAD, [35.75, 32.48], [35.57, 32.5], JEZREEL, [35.25, 32.4], SAMARIA]],
+  },
+  "j-exile-israel": {
+    color: "teal", dash: "dashed", label: "Israel’s exile",
+    lines: [[
+      SAMARIA, [35.4, 32.7], [35.62, 33.0], DAMASCUS, [36.7, 34.73], [36.75, 35.13], [37.15, 36.2], [38.0, 36.7], HARAN, GOZAN,
+      [41.5, 36.5], NINEVEH, [45.0, 35.6], [46.8, 35.0], [48.5, 34.8],
+    ]],
+  },
+  "j-exile-judah": {
+    color: "purpleDeep", dash: "dashed", label: "Judah’s exile",
+    lines: [[
+      JERUSALEM, [35.3, 32.3], [35.55, 32.8], [35.75, 33.1], DAMASCUS, RIBLAH, [36.75, 35.13], [37.15, 36.2], [38.0, 36.3],
+      [39.0, 35.95], [40.15, 34.75], [41.5, 34.4], [43.0, 33.4], BABYLON,
+    ]],
+  },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
     lines: [[
@@ -326,14 +351,14 @@ export const SHAPES: Record<string, Shape> = {
   peniel: city(...PENIEL, "Peniel", { minZoom: 7, uncertain: "Site debated; often placed at Telul edh-Dhahab on the Jabbok." }),
   succoth: city(...SUCCOTH, "Succoth", { minZoom: 7, uncertain: "Usually identified with Tell Deir Alla." }),
   "el-elohe-israel": city(35.286, 32.209, "El-Elohe-Israel", { color: "rust", marker: "altar", minZoom: 8, uncertain: "The altar's exact spot near Shechem is unknown." }),
-  samaria: city(35.19, 32.276, "Samaria", { minZoom: 6 }),
+  samaria: city(...SAMARIA, "Samaria", { minZoom: 6 }),
   dan: city(...DAN, "Dan"),
   damascus: city(...DAMASCUS, "Damascus"),
   haran: city(...HARAN, "Haran"),
   carchemish: city(38.016, 36.83, "Carchemish"),
   hamath: city(36.75, 35.135, "Hamath"),
   hattusa: city(34.615, 40.02, "Hattusa"),
-  nineveh: city(43.153, 36.359, "Nineveh"),
+  nineveh: city(...NINEVEH, "Nineveh"),
   ashur: city(43.263, 35.457, "Ashur"),
   babylon: city(...BABYLON, "Babylon"),
   ur: city(...UR, "Ur", { uncertain: "Usually Tell el-Muqayyar; some argue for a northern Ur." }),
@@ -371,7 +396,7 @@ export const SHAPES: Record<string, Shape> = {
   "beth-shean": city(35.502, 32.504, "Beth-shean", { minZoom: 7 }),
   kedesh: city(35.53, 33.109, "Kedesh", { minZoom: 7 }),
   bezer: city(35.87, 31.73, "Bezer", { minZoom: 7, uncertain: "Site unknown; Umm el-Amad is one proposal." }),
-  "ramoth-gilead": city(35.98, 32.45, "Ramoth-gilead", { minZoom: 7, uncertain: "Often placed at Tell er-Rumeith." }),
+  "ramoth-gilead": city(...RAMOTH_GILEAD, "Ramoth-gilead", { minZoom: 7, uncertain: "Often placed at Tell er-Rumeith." }),
   golan: city(35.95, 32.8, "Golan", { minZoom: 7, uncertain: "Often placed at Sahm el-Jolan." }),
   heshbon: city(35.81, 31.8, "Heshbon", { minZoom: 7 }),
   bashan: { color: "earth", point: [36.3, 32.85], marker: "none", label: "Bashan", minZoom: 6 },
@@ -449,6 +474,16 @@ export const SHAPES: Record<string, Shape> = {
   jezreel: city(...JEZREEL, "Jezreel", { minZoom: 8 }),
   "abel-meholah": city(...ABEL_MEHOLAH, "Abel-meholah", { minZoom: 8, uncertain: "In the Jordan valley south of Beth-shean; the exact site is debated." }),
   "aphek-golan": city(35.69, 32.78, "Aphek", { minZoom: 8, uncertain: "East of the Sea of Galilee, perhaps near Fiq or En Gev." }),
+
+  // 2 Kings
+  dothan: city(35.21, 32.41, "Dothan", { minZoom: 8 }),
+  "kir-hareseth": city(35.703, 31.181, "Kir-hareseth", { minZoom: 7, uncertain: "Usually identified with Kerak." }),
+  "gath-hepher": city(35.32, 32.74, "Gath-hepher", { minZoom: 8 }),
+  gozan: city(...GOZAN, "Gozan", { minZoom: 5 }),
+  cuthah: city(44.61, 32.76, "Cuthah", { minZoom: 7 }),
+  arpad: city(37.33, 36.47, "Arpad", { minZoom: 6 }),
+  ararat: peak(44.3, 39.7, "Mountains of Ararat", { uncertain: "Genesis names the mountains of Ararat, the land of Urartu; the single peak called Ararat today is a later identification." }),
+  riblah: city(...RIBLAH, "Riblah", { minZoom: 6 }),
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
