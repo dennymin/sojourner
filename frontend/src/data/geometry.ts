@@ -176,6 +176,9 @@ const NINEVEH: LngLat = [43.153, 36.359];
 // Ezra, Nehemiah and Esther
 const SUSA: LngLat = [48.257, 32.19];
 
+// Jeremiah
+const TAHPANHES: LngLat = [32.17, 30.87];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -290,6 +293,10 @@ export const SHAPES: Record<string, Shape> = {
         RIBLAH, DAMASCUS, [35.75, 33.1], [35.55, 32.8], [35.3, 32.3], JERUSALEM,
       ],
     ],
+  },
+  "j-jeremiah": {
+    color: "magenta", dash: "dashed", label: "To Egypt",
+    lines: [[[35.213, 31.886], [35.22, 31.78], [35.2, 31.72], [34.9, 31.4], [34.5, 31.2], [33.5, 31.0], [32.6, 31.0], TAHPANHES]],
   },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
@@ -521,6 +528,11 @@ export const SHAPES: Record<string, Shape> = {
   memphis: city(31.255, 29.845, "Memphis", { minZoom: 6 }),
   zoan: city(31.88, 30.976, "Zoan", { minZoom: 6 }),
   javan: { color: "earth", point: [21.8, 39.3], marker: "none", label: "Javan (Greece)", minZoom: 4 },
+
+  // Jeremiah
+  tahpanhes: city(...TAHPANHES, "Tahpanhes", { minZoom: 6, uncertain: "Usually Tell Defenneh, in the eastern Nile delta." }),
+  on: city(31.307, 30.129, "On", { minZoom: 6 }),
+  thebes: city(32.65, 25.7, "Thebes", { minZoom: 5 }),
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
