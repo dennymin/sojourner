@@ -507,6 +507,10 @@ export const SHAPES: Record<string, Shape> = {
   susa: city(...SUSA, "Susa", { minZoom: 5 }),
   ecbatana: city(48.515, 34.806, "Ecbatana", { minZoom: 5 }),
 
+  // Poetry
+  uz: { color: "earth", point: [36.4, 30.4], marker: "none", label: "Uz", minZoom: 5, uncertain: "Somewhere east of Canaan, perhaps near Edom (Lam 4:21) or in northern Arabia; the site is unknown." },
+  kedar: { color: "earth", point: [38.6, 31.2], marker: "none", label: "Kedar", minZoom: 5, uncertain: "A roving tribe of the Syrian and north Arabian desert, not a fixed territory." },
+
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
   capernaum: city(35.575, 32.881, "Capernaum", { minZoom: 6 }),

@@ -1628,5 +1628,15 @@
   "name": "Return from exile",
   "description": "Exiles return from Babylon under Zerubbabel and later Ezra to rebuild the temple; Nehemiah comes from Susa to rebuild the walls.",
   "refs": "Ezra 1–2; 7–8; Neh 2"
+ },
+ "uz": {
+  "name": "Land of Uz",
+  "description": "Job’s homeland, somewhere east of Canaan; Lamentations places it with Edom.",
+  "refs": "Job 1:1; Jer 25:20; Lam 4:21"
+ },
+ "kedar": {
+  "name": "Kedar",
+  "description": "Tent-dwelling Arabian tribe of the Syrian desert, descended from Ishmael, famed for flocks and archers.",
+  "refs": "Ps 120:5; Song 1:5; Isa 21:16–17; 42:11; 60:7; Jer 2:10; 49:28–29; Ezek 27:21"
  }
 }
