@@ -1703,5 +1703,15 @@
   "name": "Jeremiah taken to Egypt",
   "description": "After Gedaliah’s murder at Mizpah the remnant gathers near Bethlehem and, against Jeremiah’s word, takes him to Tahpanhes in Egypt.",
   "refs": "Jer 41:16–43:7"
+ },
+ "chebar": {
+  "name": "River Chebar",
+  "description": "A canal near Nippur in Babylonia where the exiles live. Ezekiel sees the glory of God beside it.",
+  "refs": "Ezek 1:1, 3; 3:15, 23; 10:15, 20, 22; 43:3"
+ },
+ "syene": {
+  "name": "Syene (Aswan)",
+  "description": "Egypt’s southern frontier; “from Migdol to Syene” spans the whole land.",
+  "refs": "Ezek 29:10; 30:6"
  }
 }

@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **Ezekiel and Daniel:** All 60 chapters, with the river Chebar, where Ezekiel's visions begin, and Syene at Egypt's southern frontier. Tyre's trading partners and Daniel's empires light up across the map. ([#38](https://github.com/dennymin/sojourner/pull/38))
 - **Jeremiah and Lamentations:** All 57 chapters, with Tahpanhes, On (Heliopolis, also now in Genesis 41 and 46) and Thebes. A new route follows Jeremiah being taken to Egypt. ([#37](https://github.com/dennymin/sojourner/pull/37))
 - **Isaiah:** All 66 chapters, with 9 new places across Moab, Edom, Arabia, Egypt and Greece, including Mount Nebo, which now also appears where Moses dies in Deuteronomy 34. ([#36](https://github.com/dennymin/sojourner/pull/36))
 - **Phones:** The books and chapters now scroll separately on phones too. The intro above them is hidden on phones to make room. A phone on its side keeps one scrolling list. ([#35](https://github.com/dennymin/sojourner/pull/35))

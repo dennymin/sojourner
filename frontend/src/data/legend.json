@@ -1328,6 +1328,47 @@
   ]
  },
  {
+  "title": "Ezekiel and Daniel",
+  "items": [
+   {
+    "key": "chebar",
+    "label": "River Chebar",
+    "note": "Ezekiel’s visions",
+    "group": "Ezekiel"
+   },
+   {
+    "key": "tyre",
+    "label": "Tyre",
+    "note": "The proud merchant city",
+    "group": "Ezekiel"
+   },
+   {
+    "key": "syene",
+    "label": "Syene (Aswan)",
+    "note": "Egypt’s far south",
+    "group": "Ezekiel"
+   },
+   {
+    "key": "babylon",
+    "label": "Babylon",
+    "note": "Daniel at the king’s court",
+    "group": "Daniel"
+   },
+   {
+    "key": "susa",
+    "label": "Susa",
+    "note": "Daniel’s vision by the Ulai",
+    "group": "Daniel"
+   },
+   {
+    "key": "tigris",
+    "label": "Tigris",
+    "note": "Daniel’s last vision",
+    "group": "Daniel"
+   }
+  ]
+ },
+ {
   "title": "Gospels",
   "items": [
    {
