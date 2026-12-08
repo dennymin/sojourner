@@ -53,7 +53,7 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await page.locator(".chip").first().click();
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(259);
+  await expect(layers(page)).toHaveCount(277);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");
@@ -179,6 +179,17 @@ test("Joshua is available, with the tribes and the conquest", async ({ page }) =
   await page.locator(".chip", { hasText: "Beth-horon" }).click();
   await expect(page.locator(".card")).toContainText("hailstones");
   await expect(page.locator('.walker[data-journey="j-joshua"]')).toBeVisible();
+});
+
+test("Judges and Ruth are available", async ({ page }) => {
+  await open(page);
+  await page.locator(".books nav").getByRole("button", { name: "Ruth", exact: true }).click();
+  await page.getByRole("button", { name: /^Ruth 1,/ }).click();
+  await expect(page.locator('.walker[data-journey="j-naomi"]')).toBeVisible();
+  await page.locator(".books nav").getByRole("button", { name: "Judges", exact: true }).click();
+  await page.getByRole("button", { name: /^Judges 7,/ }).click();
+  await page.locator(".chip", { hasText: "Spring of Harod" }).click();
+  await expect(page.locator(".card")).toContainText("three hundred");
 });
 
 test("Acts is available, with Paul's journeys and the voyage to Rome", async ({ page }) => {
