@@ -369,7 +369,7 @@
   "5": ["aroer","euphrates","gilead","bashan","hermon","assyria","gozan","t-reuben","t-gad","t-manasseh-east"],
   "6": ["jerusalem","hebron","libnah","debir","beth-shemesh","anathoth","gezer","shechem","beth-horon","aijalon","golan","kedesh","ramoth-gilead","mahanaim","heshbon","jericho","jordan","bezer","tabor","galilee-region","bashan","gilead","hills","t-judah","t-simeon","t-benjamin","t-ephraim","t-manasseh-west","t-manasseh-east","t-issachar","t-asher","t-naphtali","t-zebulun","t-reuben","t-gad","t-dan"],
   "7": ["gath","beth-horon","bethel","gezer","shechem","beth-shean","taanach","megiddo","dor"],
-  "8": ["moab","aijalon","gath","jerusalem","gibeon"],
+  "8": ["moab","aijalon","gath","jerusalem","gibeon","lydda"],
   "9": ["babylon","jerusalem","gibeon"],
   "10": ["gilboa","philistia","jabesh-gilead","gilead"],
   "11": ["hebron","jerusalem","philistia","adullam","rephaim-valley","bethlehem","moab","united"],
@@ -428,7 +428,46 @@
   "33": ["assyria","babylon","jerusalem"],
   "34": ["jerusalem","t-manasseh-west","t-ephraim","t-simeon","t-naphtali","t-benjamin"],
   "35": ["egypt","carchemish","euphrates","megiddo","jerusalem"],
-  "36": ["egypt","babylon","babylonia","jerusalem"]
+  "36": ["egypt","babylon","babylonia","jerusalem","persia"]
+ },
+ "Ezra": {
+  "1": ["persia","jerusalem","babylon","t-benjamin","t-judah","j-return"],
+  "2": ["babylon","jerusalem","bethlehem","anathoth","kiriath-jearim","ramah","michmash","bethel","ai","jericho","lydda","j-return"],
+  "3": ["jerusalem","lebanon","tyre","sidon","joppa","persia"],
+  "4": ["jerusalem","samaria","euphrates","persia","susa","elam","assyria","t-benjamin","t-judah"],
+  "5": ["jerusalem","babylon","babylonia","euphrates"],
+  "6": ["jerusalem","ecbatana","media","persia","babylon","euphrates","assyria"],
+  "7": ["persia","babylon","jerusalem","euphrates","j-return"],
+  "8": ["babylon","jerusalem","euphrates","j-return"],
+  "9": ["jerusalem","persia"],
+  "10": ["jerusalem","t-benjamin","t-judah"]
+ },
+ "Nehemiah": {
+  "1": ["susa","jerusalem"],
+  "2": ["jerusalem","euphrates","j-return"],
+  "3": ["jerusalem","jericho","gibeon","mizpah","keilah","euphrates","siloam"],
+  "4": ["samaria","jerusalem","ammon","azotus"],
+  "5": [],
+  "6": ["jerusalem"],
+  "7": ["jerusalem","babylon","bethlehem","anathoth","kiriath-jearim","ramah","michmash","bethel","ai","jericho","lydda","gibeon"],
+  "8": ["jerusalem"],
+  "9": ["ur","egypt","redsea","mt-sinai","heshbon","bashan","canaan","assyria"],
+  "10": [],
+  "11": ["jerusalem","hebron","beersheba","ziklag","zorah","jarmuth","adullam","lachish","azekah","michmash","ai","bethel","anathoth","nob","ramah","lydda","t-benjamin","t-judah"],
+  "12": ["jerusalem","persia"],
+  "13": ["jerusalem","babylon","tyre","moab","ammon","azotus"]
+ },
+ "Esther": {
+  "1": ["susa","persia","media"],
+  "2": ["susa","jerusalem","babylon"],
+  "3": ["susa"],
+  "4": ["susa"],
+  "5": [],
+  "6": [],
+  "7": [],
+  "8": ["susa"],
+  "9": ["susa"],
+  "10": ["persia","media"]
  },
  "Matthew": {
   "1": ["babylon"],

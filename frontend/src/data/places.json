@@ -610,9 +610,9 @@
   "refs": "Acts 9:36–43; 10:5–23; 11:5; Jonah 1:3"
  },
  "lydda": {
-  "name": "Lydda",
-  "description": "Peter heals Aeneas, and all of Lydda and Sharon turn to the Lord.",
-  "refs": "Acts 9:32–38"
+  "name": "Lydda (Lod)",
+  "description": "Lod is resettled by Benjamites and returning exiles. As Lydda, Peter heals Aeneas there, and all of Lydda and Sharon turn to the Lord.",
+  "refs": "1 Chr 8:12; Ezra 2:33; Neh 7:37; 11:35; Acts 9:32–38"
  },
  "sharon": {
   "name": "Sharon",
@@ -1608,5 +1608,25 @@
   "name": "Mareshah",
   "description": "One of Rehoboam’s forts. Asa defeats Zerah the Cushite in the valley nearby.",
   "refs": "Josh 15:44; 2 Chr 11:8; 14:9–13; Mic 1:15"
+ },
+ "persia": {
+  "name": "Persia",
+  "description": "Cyrus of Persia conquers Babylon and lets the exiles go home; his successors rule from India to Cush. Persia itself lies east of the map’s edge.",
+  "refs": "2 Chr 36:20–23; Ezra 1:1–8; 4:3–24; 6:14; 7:1; 9:9; Neh 12:22; Esth 1:3, 14, 18–19; 10:2; Dan 8:20; 10:1"
+ },
+ "susa": {
+  "name": "Susa (Shushan)",
+  "description": "Persian royal city. Nehemiah serves the king here; Esther becomes queen and saves her people.",
+  "refs": "Ezra 4:9; Neh 1:1; Esth 1:2; 2:3–8; 3:15; 4:8–16; 8:14–15; 9:6–18; Dan 8:2"
+ },
+ "ecbatana": {
+  "name": "Ecbatana",
+  "description": "Median capital where Cyrus’s decree for the temple is found in the archives.",
+  "refs": "Ezra 6:2"
+ },
+ "j-return": {
+  "name": "Return from exile",
+  "description": "Exiles return from Babylon under Zerubbabel and later Ezra to rebuild the temple; Nehemiah comes from Susa to rebuild the walls.",
+  "refs": "Ezra 1–2; 7–8; Neh 2"
  }
 }

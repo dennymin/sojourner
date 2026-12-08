@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **Ezra, Nehemiah and Esther:** All 33 chapters, with Persia, Susa and Ecbatana. A new route follows the return from exile, from Babylon and Susa to Jerusalem. The returnees' home towns light up, and Lydda is now also listed as Lod. ([#33](https://github.com/dennymin/sojourner/pull/33))
 - **1 and 2 Chronicles:** All 65 chapters. They mostly retell Samuel and Kings, so they light up places already on the map, from the Levite cities to Rehoboam's forts and the last kings' wars. Two new places: Tadmor and Mareshah. ([#32](https://github.com/dennymin/sojourner/pull/32))
 - **2 Kings:** All 25 chapters, with 8 new places, among them Dothan, Kir-hareseth, Gozan, Riblah and the mountains of Ararat, which also appear in Genesis 8. Three new routes: Jehu's ride, Israel's exile to Assyria and Judah's exile to Babylon. ([#31](https://github.com/dennymin/sojourner/pull/31))
 - **1 Kings:** All 22 chapters, with 8 new places, among them Tirzah, Jezreel, Ezion-geber, the brook Cherith and Abel-meholah. Elijah's journey from Cherith to Horeb is a new route. The town of Jezreel is now separate from its valley. ([#30](https://github.com/dennymin/sojourner/pull/30))
