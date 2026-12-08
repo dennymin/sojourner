@@ -1598,5 +1598,15 @@
   "name": "Judah’s exile",
   "description": "Nebuchadnezzar takes Jehoiachin and then Zedekiah, who is brought to Riblah, blinded and taken to Babylon with the people.",
   "refs": "2 Kgs 24:10–16; 25:1–21"
+ },
+ "tadmor": {
+  "name": "Tadmor",
+  "description": "Oasis city in the Syrian desert, later Palmyra, which Solomon builds.",
+  "refs": "2 Chr 8:4"
+ },
+ "mareshah": {
+  "name": "Mareshah",
+  "description": "One of Rehoboam’s forts. Asa defeats Zerah the Cushite in the valley nearby.",
+  "refs": "Josh 15:44; 2 Chr 11:8; 14:9–13; Mic 1:15"
  }
 }
