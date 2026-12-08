@@ -60,6 +60,30 @@
     "label": "Jacob",
     "note": "To Haran and back via Mahanaim; to Egypt",
     "group": null
+   },
+   {
+    "key": "j-paul1",
+    "label": "Paul, first journey",
+    "note": "Cyprus and Galatia",
+    "group": null
+   },
+   {
+    "key": "j-paul2",
+    "label": "Paul, second journey",
+    "note": "Macedonia and Greece",
+    "group": null
+   },
+   {
+    "key": "j-paul3",
+    "label": "Paul, third journey",
+    "note": "Ephesus, Greece, Jerusalem",
+    "group": null
+   },
+   {
+    "key": "j-paul-rome",
+    "label": "Paul to Rome",
+    "note": "Prisoner by sea",
+    "group": null
    }
   ]
  },
@@ -560,6 +584,455 @@
     "label": "Zebulun and Naphtali",
     "note": "Matt 4:13",
     "group": "Districts"
+   }
+  ]
+ },
+ {
+  "title": "Acts",
+  "items": [
+   {
+    "key": "caesarea",
+    "label": "Caesarea",
+    "note": "Cornelius; Paul held two years",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "joppa",
+    "label": "Joppa",
+    "note": "Tabitha; Peter’s vision",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "lydda",
+    "label": "Lydda",
+    "note": "Aeneas healed",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "sharon",
+    "label": "Sharon",
+    "note": "Coastal plain",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "azotus",
+    "label": "Azotus",
+    "note": "Philip after the Ethiopian",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "antipatris",
+    "label": "Antipatris",
+    "note": "Paul under guard",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "ptolemais",
+    "label": "Ptolemais",
+    "note": "Paul stops a day",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "phoenicia",
+    "label": "Phoenicia",
+    "note": "Coast of Tyre and Sidon",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "antioch",
+    "label": "Antioch (Syria)",
+    "note": "Base of Paul’s journeys",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "seleucia",
+    "label": "Seleucia",
+    "note": "Antioch’s port",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "tarsus",
+    "label": "Tarsus",
+    "note": "Paul’s home town",
+    "group": "Judea and Syria"
+   },
+   {
+    "key": "salamis",
+    "label": "Salamis",
+    "note": "First stop on Cyprus",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "paphos",
+    "label": "Paphos",
+    "note": "Sergius Paulus believes",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "perga",
+    "label": "Perga",
+    "note": "John Mark turns back",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "attalia",
+    "label": "Attalia",
+    "note": "Sailing home",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "pisidian-antioch",
+    "label": "Antioch (Pisidia)",
+    "note": "Paul’s synagogue sermon",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "iconium",
+    "label": "Iconium",
+    "note": "A plot to stone them",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "lystra",
+    "label": "Lystra",
+    "note": "Paul stoned; Timothy’s home",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "derbe",
+    "label": "Derbe",
+    "note": "Farthest point, first journey",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "troas",
+    "label": "Troas",
+    "note": "Vision of the Macedonian",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "assos",
+    "label": "Assos",
+    "note": "Paul walks from Troas",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "adramyttium",
+    "label": "Adramyttium",
+    "note": "Home of Paul’s first ship",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "thyatira",
+    "label": "Thyatira",
+    "note": "Lydia’s home",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "ephesus",
+    "label": "Ephesus",
+    "note": "Riot of the silversmiths",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "miletus",
+    "label": "Miletus",
+    "note": "Farewell to the elders",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "patara",
+    "label": "Patara",
+    "note": "Change of ship",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "myra",
+    "label": "Myra",
+    "note": "Onto the grain ship",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "cnidus",
+    "label": "Cnidus",
+    "note": "Held back by the wind",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "galatia",
+    "label": "Galatia",
+    "note": "Roman province",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "asia",
+    "label": "Asia",
+    "note": "Roman province",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "cilicia",
+    "label": "Cilicia",
+    "note": "Paul’s homeland",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "pamphylia",
+    "label": "Pamphylia",
+    "note": "Around Perga",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "pisidia",
+    "label": "Pisidia",
+    "note": "Hill country",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "lycaonia",
+    "label": "Lycaonia",
+    "note": "Lystra and Derbe",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "phrygia",
+    "label": "Phrygia",
+    "note": "Inland region",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "mysia",
+    "label": "Mysia",
+    "note": "On the way to Troas",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "bithynia",
+    "label": "Bithynia",
+    "note": "Paul kept out",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "pontus",
+    "label": "Pontus",
+    "note": "Aquila’s home",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "cappadocia",
+    "label": "Cappadocia",
+    "note": "At Pentecost",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "lycia",
+    "label": "Lycia",
+    "note": "Patara and Myra",
+    "group": "Cyprus and Asia Minor"
+   },
+   {
+    "key": "samothrace",
+    "label": "Samothrace",
+    "note": "Overnight on the way",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "neapolis",
+    "label": "Neapolis",
+    "note": "Paul lands in Europe",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "philippi",
+    "label": "Philippi",
+    "note": "Lydia; the jailer",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "amphipolis",
+    "label": "Amphipolis",
+    "note": "On the Egnatian Way",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "apollonia",
+    "label": "Apollonia",
+    "note": "On the Egnatian Way",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "thessalonica",
+    "label": "Thessalonica",
+    "note": "Jason’s house attacked",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "berea",
+    "label": "Berea",
+    "note": "They searched the Scriptures",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "athens",
+    "label": "Athens",
+    "note": "Paul at the Areopagus",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "corinth",
+    "label": "Corinth",
+    "note": "A year and a half",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "cenchreae",
+    "label": "Cenchreae",
+    "note": "Paul’s vow",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "macedonia",
+    "label": "Macedonia",
+    "note": "Roman province",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "achaia",
+    "label": "Achaia",
+    "note": "Roman province",
+    "group": "Macedonia and Greece"
+   },
+   {
+    "key": "mitylene",
+    "label": "Mitylene",
+    "note": "Lesbos",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "chios",
+    "label": "Chios",
+    "note": "Passed by ship",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "samos",
+    "label": "Samos",
+    "note": "Passed by ship",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "cos",
+    "label": "Cos",
+    "note": "Overnight stop",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "rhodes",
+    "label": "Rhodes",
+    "note": "On the way to Patara",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "crete",
+    "label": "Crete",
+    "note": "Paul’s warning ignored",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "fair-havens",
+    "label": "Fair Havens",
+    "note": "Paul urges them to stay",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "cauda",
+    "label": "Cauda",
+    "note": "Storm drives them west",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "adria",
+    "label": "Sea of Adria",
+    "note": "Fourteen nights adrift",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "malta",
+    "label": "Malta",
+    "note": "Shipwreck and the viper",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "syracuse",
+    "label": "Syracuse",
+    "note": "Three days on Sicily",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "rhegium",
+    "label": "Rhegium",
+    "note": "Toe of Italy",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "puteoli",
+    "label": "Puteoli",
+    "note": "Landing in Italy",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "forum-appius",
+    "label": "Forum of Appius",
+    "note": "Believers come to meet him",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "three-taverns",
+    "label": "Three Taverns",
+    "note": "Paul takes courage",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "rome",
+    "label": "Rome",
+    "note": "Paul preaches under guard",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "italy",
+    "label": "Italy",
+    "note": "Paul’s destination",
+    "group": "Islands and the voyage to Rome"
+   },
+   {
+    "key": "alexandria",
+    "label": "Alexandria",
+    "note": "Apollos; the grain ships",
+    "group": "Pentecost and Stephen"
+   },
+   {
+    "key": "cyrene",
+    "label": "Cyrene",
+    "note": "Libya at Pentecost",
+    "group": "Pentecost and Stephen"
+   },
+   {
+    "key": "mesopotamia",
+    "label": "Mesopotamia",
+    "note": "At Pentecost; Stephen’s speech",
+    "group": "Pentecost and Stephen"
+   },
+   {
+    "key": "media",
+    "label": "Media",
+    "note": "At Pentecost",
+    "group": "Pentecost and Stephen"
+   },
+   {
+    "key": "elam",
+    "label": "Elam",
+    "note": "At Pentecost",
+    "group": "Pentecost and Stephen"
    }
   ]
  },

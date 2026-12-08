@@ -67,6 +67,55 @@ const MAHANAIM: LngLat = [35.687, 32.185];
 const SUCCOTH: LngLat = [35.621, 32.196];
 const GOSHEN: LngLat = [31.85, 30.65];
 
+// Acts
+const JERUSALEM: LngLat = [35.235, 31.778];
+const CAESAREA: LngLat = [34.891, 32.5];
+const ANTIOCH: LngLat = [36.161, 36.202];
+const SELEUCIA: LngLat = [35.925, 36.122];
+const TARSUS: LngLat = [34.893, 36.917];
+const SALAMIS: LngLat = [33.901, 35.184];
+const PAPHOS: LngLat = [32.411, 34.757];
+const PERGA: LngLat = [30.854, 36.961];
+const ATTALIA: LngLat = [30.704, 36.886];
+const PISIDIAN_ANTIOCH: LngLat = [31.189, 38.306];
+const ICONIUM: LngLat = [32.485, 37.871];
+const LYSTRA: LngLat = [32.33, 37.58];
+const DERBE: LngLat = [33.36, 37.35];
+const TROAS: LngLat = [26.155, 39.752];
+const NEAPOLIS: LngLat = [24.41, 40.937];
+const PHILIPPI: LngLat = [24.287, 41.013];
+const AMPHIPOLIS: LngLat = [23.845, 40.82];
+const APOLLONIA: LngLat = [23.47, 40.63];
+const THESSALONICA: LngLat = [22.944, 40.64];
+const BEREA: LngLat = [22.203, 40.524];
+const ATHENS: LngLat = [23.727, 37.972];
+const CORINTH: LngLat = [22.88, 37.906];
+const CENCHREAE: LngLat = [22.992, 37.884];
+const EPHESUS: LngLat = [27.341, 37.939];
+const ASSOS: LngLat = [26.336, 39.49];
+const MITYLENE: LngLat = [26.555, 39.11];
+const MILETUS: LngLat = [27.278, 37.531];
+const PATARA: LngLat = [29.317, 36.264];
+const MYRA: LngLat = [29.985, 36.259];
+const CNIDUS: LngLat = [27.374, 36.686];
+const TYRE: LngLat = [35.194, 33.271];
+const SIDON: LngLat = [35.371, 33.561];
+const PTOLEMAIS: LngLat = [35.07, 32.925];
+const FAIR_HAVENS: LngLat = [24.79, 34.93];
+const MALTA: LngLat = [14.42, 35.88];
+const SYRACUSE: LngLat = [15.29, 37.075];
+const RHEGIUM: LngLat = [15.65, 38.11];
+const PUTEOLI: LngLat = [14.12, 40.822];
+const FORUM_APPIUS: LngLat = [13.08, 41.43];
+const THREE_TAVERNS: LngLat = [12.82, 41.66];
+const ROME: LngLat = [12.496, 41.903];
+// Overland legs between Antioch and the cities of Galatia, through the Syrian and Cilician gates.
+const toGalatia: LngLat[] = [ANTIOCH, [36.2, 36.55], [36.0, 36.85], TARSUS, [34.75, 37.3], [34.0, 37.4], DERBE, LYSTRA, ICONIUM];
+// By sea from Ephesus round Rhodes and south of Cyprus to the coast of Judea and Syria.
+const aegeanToLevant: LngLat[] = [[27.1, 37.5], [27.45, 36.9], [28.45, 36.3], [29.5, 35.8], [32.0, 34.4], [33.5, 34.3]];
+// Macedonia's road and back down to Athens by sea, east of Euboea.
+const toAthens: LngLat[] = [BEREA, [22.6, 40.35], [22.95, 39.95], [23.75, 39.3], [24.3, 38.95], [24.75, 38.35], [24.45, 37.85], [24.05, 37.55], [23.6, 37.85], ATHENS];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -103,6 +152,38 @@ export const SHAPES: Record<string, Shape> = {
       [HARAN, [38.4, 36.2], [37.4, 35.0], [36.6, 33.3], [35.95, 32.5], MAHANAIM, PENIEL, SUCCOTH, SHECHEM, BETHEL, HEBRON, BEERSHEBA, [34.0, 30.9], GOSHEN],
     ],
   },
+  "j-paul1": {
+    color: "rust", dash: "solid", label: "Paul, first journey",
+    lines: [[
+      ANTIOCH, SELEUCIA, [35.0, 35.65], SALAMIS, [33.3, 35.0], PAPHOS, [31.5, 36.1], [31.0, 36.75], PERGA, [30.6, 37.6], PISIDIAN_ANTIOCH, ICONIUM, LYSTRA, DERBE,
+      LYSTRA, ICONIUM, PISIDIAN_ANTIOCH, [30.6, 37.6], PERGA, ATTALIA, [31.3, 36.45], [32.8, 35.9], [34.5, 35.95], SELEUCIA, ANTIOCH,
+    ]],
+  },
+  "j-paul2": {
+    color: "teal", dash: "dashed", label: "Paul, second journey",
+    lines: [
+      [...toGalatia, PISIDIAN_ANTIOCH, [30.0, 39.0], [28.6, 39.7], [27.2, 39.8], TROAS, [25.6, 40.3], NEAPOLIS, PHILIPPI, AMPHIPOLIS, APOLLONIA, THESSALONICA, ...toAthens],
+      [ATHENS, [23.35, 37.99], CORINTH, CENCHREAE, [23.5, 37.75], [24.2, 37.55], [25.0, 37.72], [26.0, 37.8], [26.5, 37.95], [27.2, 37.95], EPHESUS],
+      [EPHESUS, ...aegeanToLevant, CAESAREA, [35.0, 32.1], JERUSALEM, [35.3, 32.4], [35.45, 33.0], [35.9, 33.9], [36.3, 34.8], [36.6, 35.6], ANTIOCH],
+    ],
+  },
+  "j-paul3": {
+    color: "magenta", dash: "dotted", label: "Paul, third journey",
+    lines: [
+      [...toGalatia, PISIDIAN_ANTIOCH, [30.0, 38.4], [29.1, 37.8], [28.2, 37.9], EPHESUS],
+      [EPHESUS, [27.5, 38.7], [27.0, 39.3], TROAS, [25.6, 40.3], NEAPOLIS, PHILIPPI, AMPHIPOLIS, APOLLONIA, THESSALONICA, BEREA, [22.4, 39.6], [22.5, 38.9], [23.3, 38.3], [23.35, 37.99], CORINTH],
+      [CORINTH, [22.5, 38.9], [22.4, 39.6], BEREA, THESSALONICA, APOLLONIA, AMPHIPOLIS, PHILIPPI, NEAPOLIS, [25.6, 40.3], TROAS, ASSOS, MITYLENE, [26.3, 38.6], [26.4, 38.0], [26.95, 37.65], MILETUS],
+      [MILETUS, [27.1, 37.2], [27.3, 36.9], [28.2, 36.55], [28.4, 36.3], PATARA, [30.5, 35.6], [32.0, 34.4], [33.5, 34.3], [34.5, 33.6], TYRE, PTOLEMAIS, CAESAREA, [35.0, 32.1], JERUSALEM],
+    ],
+  },
+  "j-paul-rome": {
+    color: "red", dash: "dashed", label: "Paul to Rome",
+    lines: [[
+      CAESAREA, [34.95, 33.0], SIDON, [34.7, 35.9], [33.5, 36.05], [32.0, 36.2], [31.0, 36.5], [30.5, 36.15], MYRA, [29.0, 36.15], [28.4, 36.55], CNIDUS, [26.6, 35.6], [26.3, 35.15],
+      [25.4, 34.9], FAIR_HAVENS, [24.08, 34.75], [19.0, 35.4], MALTA, SYRACUSE, RHEGIUM, [15.4, 38.8], [15.4, 39.9], [14.5, 40.45], [14.05, 40.7], PUTEOLI,
+      [14.25, 41.08], [13.6, 41.25], FORUM_APPIUS, THREE_TAVERNS, ROME,
+    ]],
+  },
 
   // Promised land and kingdoms
   gen15: region("green", "Land promised to Abram", [37.2, 34.5], [
@@ -133,7 +214,7 @@ export const SHAPES: Record<string, Shape> = {
   "hittites-hebron": { color: "magenta", point: [35.14, 31.55], marker: "none", label: "Hittites (sons of Heth)", minZoom: 8 },
 
   // Cities
-  jerusalem: city(35.235, 31.778, "Jerusalem", { marker: "major" }),
+  jerusalem: city(...JERUSALEM, "Jerusalem", { marker: "major" }),
   beersheba: city(...BEERSHEBA, "Beersheba"),
   gerar: city(...GERAR, "Gerar", { minZoom: 6, uncertain: "Usually identified with Tel Haror." }),
   kadesh: city(34.422, 30.648, "Kadesh", { uncertain: "Usually identified with Ein el-Qudeirat." }),
@@ -168,8 +249,8 @@ export const SHAPES: Record<string, Shape> = {
   tiberias: city(35.54, 32.768, "Tiberias", { minZoom: 8 }),
   gerasenes: city(35.65, 32.826, "Gerasenes", { minZoom: 8, uncertain: "Shown at Kursi, the traditional site; manuscripts name Gerasa, Gadara or Gergesa." }),
   "caesarea-philippi": city(35.694, 33.249, "Caesarea Philippi", { minZoom: 6 }),
-  tyre: city(35.194, 33.271, "Tyre"),
-  sidon: city(35.371, 33.561, "Sidon"),
+  tyre: city(...TYRE, "Tyre"),
+  sidon: city(...SIDON, "Sidon"),
   zarephath: city(35.295, 33.457, "Zarephath", { minZoom: 7 }),
   sychar: city(35.29, 32.219, "Sychar", { minZoom: 8, uncertain: "Usually identified with Askar, near Jacob's well." }),
   aenon: city(35.545, 32.385, "Aenon", { minZoom: 7, uncertain: "Site debated." }),
@@ -201,6 +282,82 @@ export const SHAPES: Record<string, Shape> = {
   abilene: region("teal", "Abilene", [36.15, 33.6], [[35.95, 33.5], [36.2, 33.75], [36.35, 33.65], [36.1, 33.45]], { minZoom: 7 }),
   syria: region("earth", "Syria", [37.0, 35.4], [[35.9, 34.6], [36.0, 35.9], [36.3, 36.7], [38.0, 36.8], [38.0, 35.0], [37.0, 33.8], [36.4, 33.4], [36.0, 34.0]]),
   zebulun: region("sky", "Zebulun and Naphtali", [35.45, 32.95], [[35.15, 32.8], [35.4, 33.2], [35.62, 33.2], [35.6, 32.85], [35.5, 32.65], [35.2, 32.65]], { minZoom: 8, uncertain: "Tribal borders are approximate." }),
+
+  // Acts
+  caesarea: city(...CAESAREA, "Caesarea", { marker: "major" }),
+  joppa: city(34.752, 32.054, "Joppa", { minZoom: 6 }),
+  lydda: city(34.895, 31.951, "Lydda", { minZoom: 7 }),
+  azotus: city(34.656, 31.754, "Azotus", { minZoom: 6 }),
+  antipatris: city(34.93, 32.105, "Antipatris", { minZoom: 7 }),
+  ptolemais: city(...PTOLEMAIS, "Ptolemais", { minZoom: 6 }),
+  antioch: city(...ANTIOCH, "Antioch", { marker: "major" }),
+  seleucia: city(...SELEUCIA, "Seleucia", { minZoom: 7 }),
+  tarsus: city(...TARSUS, "Tarsus"),
+  salamis: city(...SALAMIS, "Salamis", { minZoom: 6 }),
+  paphos: city(...PAPHOS, "Paphos", { minZoom: 6 }),
+  perga: city(...PERGA, "Perga", { minZoom: 6 }),
+  attalia: city(...ATTALIA, "Attalia", { minZoom: 7 }),
+  "pisidian-antioch": city(...PISIDIAN_ANTIOCH, "Antioch (Pisidia)"),
+  iconium: city(...ICONIUM, "Iconium"),
+  lystra: city(...LYSTRA, "Lystra", { minZoom: 6 }),
+  derbe: city(...DERBE, "Derbe", { minZoom: 6, uncertain: "Usually placed at Kerti Höyük." }),
+  troas: city(...TROAS, "Troas"),
+  assos: city(...ASSOS, "Assos", { minZoom: 7 }),
+  adramyttium: city(26.94, 39.6, "Adramyttium", { minZoom: 6 }),
+  thyatira: city(27.84, 38.92, "Thyatira", { minZoom: 6 }),
+  ephesus: city(...EPHESUS, "Ephesus", { marker: "major" }),
+  miletus: city(...MILETUS, "Miletus", { minZoom: 6 }),
+  patara: city(...PATARA, "Patara", { minZoom: 6 }),
+  myra: city(...MYRA, "Myra", { minZoom: 6 }),
+  cnidus: city(...CNIDUS, "Cnidus", { minZoom: 6 }),
+  mitylene: city(...MITYLENE, "Mitylene", { minZoom: 6 }),
+  neapolis: city(...NEAPOLIS, "Neapolis", { minZoom: 7 }),
+  philippi: city(...PHILIPPI, "Philippi"),
+  amphipolis: city(...AMPHIPOLIS, "Amphipolis", { minZoom: 6 }),
+  apollonia: city(...APOLLONIA, "Apollonia", { minZoom: 7 }),
+  thessalonica: city(...THESSALONICA, "Thessalonica", { marker: "major" }),
+  berea: city(...BEREA, "Berea", { minZoom: 6 }),
+  athens: city(...ATHENS, "Athens", { marker: "major" }),
+  corinth: city(...CORINTH, "Corinth", { marker: "major" }),
+  cenchreae: city(...CENCHREAE, "Cenchreae", { minZoom: 8 }),
+  "fair-havens": city(...FAIR_HAVENS, "Fair Havens", { minZoom: 6, uncertain: "Usually identified with Kali Limenes." }),
+  syracuse: city(...SYRACUSE, "Syracuse"),
+  rhegium: city(...RHEGIUM, "Rhegium"),
+  puteoli: city(...PUTEOLI, "Puteoli"),
+  "forum-appius": city(...FORUM_APPIUS, "Forum of Appius", { minZoom: 7 }),
+  "three-taverns": city(...THREE_TAVERNS, "Three Taverns", { minZoom: 7, uncertain: "Its exact site on the Appian Way is uncertain." }),
+  rome: city(...ROME, "Rome", { marker: "major" }),
+  alexandria: city(29.92, 31.2, "Alexandria", { marker: "major" }),
+  cyrene: city(21.858, 32.825, "Cyrene"),
+  macedonia: region("teal", "Macedonia", [22.3, 41.0], [[20.5, 40.2], [20.8, 41.3], [22.0, 41.6], [23.5, 41.5], [24.6, 41.3], [24.75, 40.9], [24.0, 40.7], [23.8, 40.3], [23.3, 39.95], [22.6, 40.2], [22.5, 39.9], [21.5, 39.9]]),
+  achaia: region("purple", "Achaia", [22.2, 37.5], [[21.0, 38.4], [22.4, 38.9], [23.4, 38.7], [24.1, 38.2], [24.05, 37.65], [23.2, 37.3], [23.1, 36.45], [22.5, 36.4], [21.7, 36.8], [21.1, 37.6]]),
+  asia: region("rust", "Asia", [28.4, 38.6], [[26.0, 40.1], [27.2, 40.4], [28.9, 40.3], [29.9, 39.5], [30.2, 38.3], [29.6, 37.2], [28.6, 36.75], [27.6, 36.8], [27.1, 37.4], [26.7, 38.3], [26.3, 38.6], [26.6, 39.1], [26.05, 39.4]]),
+  galatia: region("green", "Galatia", [32.9, 39.4], [[30.7, 38.1], [31.0, 39.4], [32.0, 40.6], [33.8, 40.8], [34.8, 40.0], [34.3, 38.6], [33.9, 37.3], [32.8, 37.15], [31.6, 37.6], [30.9, 37.75]]),
+  cilicia: region("amber", "Cilicia", [35.3, 37.1], [[32.5, 36.4], [33.4, 36.95], [34.6, 37.35], [35.6, 37.45], [36.35, 37.05], [36.15, 36.5], [35.6, 36.65], [34.9, 36.7], [34.1, 36.25], [33.3, 36.05], [32.7, 36.05]]),
+  phoenicia: { color: "earth", point: [35.55, 33.75], marker: "none", label: "Phoenicia", minZoom: 6 },
+  sharon: { color: "earth", point: [34.93, 32.3], marker: "none", label: "Sharon", minZoom: 7 },
+  pamphylia: { color: "earth", point: [31.2, 37.15], marker: "none", label: "Pamphylia", minZoom: 6 },
+  pisidia: { color: "earth", point: [30.8, 37.75], marker: "none", label: "Pisidia", minZoom: 6 },
+  lycaonia: { color: "earth", point: [33.0, 37.75], marker: "none", label: "Lycaonia", minZoom: 6 },
+  phrygia: { color: "earth", point: [30.3, 38.9], marker: "none", label: "Phrygia" },
+  mysia: { color: "earth", point: [27.8, 39.75], marker: "none", label: "Mysia", minZoom: 6 },
+  bithynia: { color: "earth", point: [30.5, 40.55], marker: "none", label: "Bithynia" },
+  pontus: { color: "earth", point: [36.5, 40.8], marker: "none", label: "Pontus" },
+  cappadocia: { color: "earth", point: [35.4, 38.7], marker: "none", label: "Cappadocia" },
+  lycia: { color: "earth", point: [29.6, 36.6], marker: "none", label: "Lycia", minZoom: 6 },
+  mesopotamia: { color: "earth", point: [41.0, 35.4], marker: "none", label: "Mesopotamia" },
+  media: { color: "earth", point: [48.0, 35.3], marker: "none", label: "Media" },
+  elam: { color: "earth", point: [48.3, 32.0], marker: "none", label: "Elam" },
+  italy: { color: "earth", point: [15.6, 40.6], marker: "none", label: "Italy" },
+  samothrace: { color: "earth", point: [25.55, 40.47], marker: "none", label: "Samothrace", minZoom: 6 },
+  chios: { color: "earth", point: [26.0, 38.38], marker: "none", label: "Chios", minZoom: 6 },
+  samos: { color: "earth", point: [26.8, 37.72], marker: "none", label: "Samos", minZoom: 6 },
+  cos: { color: "earth", point: [27.15, 36.85], marker: "none", label: "Cos", minZoom: 6 },
+  rhodes: { color: "earth", point: [27.98, 36.2], marker: "none", label: "Rhodes", minZoom: 6 },
+  crete: { color: "earth", point: [24.9, 35.22], marker: "none", label: "Crete" },
+  cauda: { color: "earth", point: [24.08, 34.84], marker: "none", label: "Cauda", minZoom: 6 },
+  malta: { color: "earth", point: [14.42, 35.92], marker: "none", label: "Malta" },
+  adria: waterLabel(18.5, 37.0, "Sea of Adria"),
 
   // Lands and regions
   egypt: region("earth", "Egypt", [30.9, 29.2], [[30.0, 31.3], [31.2, 31.55], [32.3, 31.2], [32.2, 30.2], [31.6, 29.6], [31.3, 28.2], [32.0, 26.9], [33.0, 26.2], [32.9, 24.6], [32.5, 24.6], [32.4, 25.6], [31.3, 26.5], [30.5, 28.2], [30.6, 29.8]]),

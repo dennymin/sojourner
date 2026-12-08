@@ -598,5 +598,395 @@
   "name": "Zebulun and Naphtali",
   "description": "Old tribal lands in Galilee. Matthew quotes Isaiah: the people sitting in darkness saw a great light.",
   "refs": "Josh 19:10–39; Isa 9:1–2; Matt 4:13–16"
+ },
+ "caesarea": {
+  "name": "Caesarea",
+  "description": "Herod’s harbour city and Rome’s seat in Judea. Philip settles here, Peter baptizes Cornelius, and Paul is held two years before sailing for Rome.",
+  "refs": "Acts 8:40; 9:30; 10:1–48; 12:19; 18:22; 21:8; 23:23–26:32"
+ },
+ "joppa": {
+  "name": "Joppa",
+  "description": "Port where Peter raises Tabitha and sees the vision of the sheet.",
+  "refs": "Acts 9:36–43; 10:5–23; 11:5; Jonah 1:3"
+ },
+ "lydda": {
+  "name": "Lydda",
+  "description": "Peter heals Aeneas, and all of Lydda and Sharon turn to the Lord.",
+  "refs": "Acts 9:32–38"
+ },
+ "sharon": {
+  "name": "Sharon",
+  "description": "The coastal plain north of Lydda.",
+  "refs": "Acts 9:35; Isa 35:2"
+ },
+ "azotus": {
+  "name": "Azotus",
+  "description": "Old Ashdod. Philip is found here after baptizing the Ethiopian.",
+  "refs": "Acts 8:40"
+ },
+ "antipatris": {
+  "name": "Antipatris",
+  "description": "Night stop for the soldiers taking Paul from Jerusalem to Caesarea.",
+  "refs": "Acts 23:31"
+ },
+ "ptolemais": {
+  "name": "Ptolemais",
+  "description": "Old Acco. Paul greets the believers for a day on his way to Jerusalem.",
+  "refs": "Acts 21:7"
+ },
+ "phoenicia": {
+  "name": "Phoenicia",
+  "description": "The coast of Tyre and Sidon, where believers scattered after Stephen’s death.",
+  "refs": "Acts 11:19; 15:3; 21:2"
+ },
+ "antioch": {
+  "name": "Antioch (Syria)",
+  "description": "Where believers were first called Christians, and the church that sent out Paul and Barnabas.",
+  "refs": "Acts 6:5; 11:19–30; 13:1–3; 14:26–28; 15:22–35; 18:22"
+ },
+ "seleucia": {
+  "name": "Seleucia",
+  "description": "Antioch’s port, where Paul and Barnabas set sail for Cyprus.",
+  "refs": "Acts 13:4"
+ },
+ "tarsus": {
+  "name": "Tarsus",
+  "description": "Paul’s home city in Cilicia.",
+  "refs": "Acts 9:11, 30; 11:25; 21:39; 22:3"
+ },
+ "salamis": {
+  "name": "Salamis",
+  "description": "First stop on Cyprus; Paul and Barnabas preach in the synagogues.",
+  "refs": "Acts 13:5"
+ },
+ "paphos": {
+  "name": "Paphos",
+  "description": "The proconsul Sergius Paulus believes, and Elymas the magician is struck blind.",
+  "refs": "Acts 13:6–12"
+ },
+ "perga": {
+  "name": "Perga",
+  "description": "City of Pamphylia where John Mark leaves Paul and Barnabas.",
+  "refs": "Acts 13:13–14; 14:25"
+ },
+ "attalia": {
+  "name": "Attalia",
+  "description": "Port where Paul and Barnabas sail home to Antioch.",
+  "refs": "Acts 14:25–26"
+ },
+ "pisidian-antioch": {
+  "name": "Antioch (Pisidia)",
+  "description": "Paul’s long synagogue sermon; he turns to the Gentiles.",
+  "refs": "Acts 13:14–52; 14:19–21; 2 Tim 3:11"
+ },
+ "iconium": {
+  "name": "Iconium",
+  "description": "Many believe, but a plot to stone the apostles drives them on.",
+  "refs": "Acts 13:51–14:6; 14:21; 16:2"
+ },
+ "lystra": {
+  "name": "Lystra",
+  "description": "A lame man is healed, the crowd calls them gods, then Paul is stoned. Timothy’s home.",
+  "refs": "Acts 14:6–21; 16:1–2"
+ },
+ "derbe": {
+  "name": "Derbe",
+  "description": "The farthest point of the first journey, where many became disciples.",
+  "refs": "Acts 14:6, 20–21; 16:1; 20:4"
+ },
+ "troas": {
+  "name": "Troas",
+  "description": "Paul sees the vision of the man of Macedonia; later Eutychus falls from a window.",
+  "refs": "Acts 16:8–11; 20:5–12; 2 Cor 2:12"
+ },
+ "assos": {
+  "name": "Assos",
+  "description": "Paul walks here from Troas and boards the ship.",
+  "refs": "Acts 20:13–14"
+ },
+ "adramyttium": {
+  "name": "Adramyttium",
+  "description": "Home port of the ship Paul first sailed on as a prisoner.",
+  "refs": "Acts 27:2"
+ },
+ "thyatira": {
+  "name": "Thyatira",
+  "description": "Home of Lydia, the seller of purple cloth.",
+  "refs": "Acts 16:14; Rev 2:18–29"
+ },
+ "ephesus": {
+  "name": "Ephesus",
+  "description": "Paul teaches here more than two years; the silversmiths riot over Artemis.",
+  "refs": "Acts 18:19–21; 19:1–41; 20:16–17; Eph 1:1"
+ },
+ "miletus": {
+  "name": "Miletus",
+  "description": "Paul says farewell to the Ephesian elders.",
+  "refs": "Acts 20:15–38"
+ },
+ "patara": {
+  "name": "Patara",
+  "description": "Paul changes ships here for Phoenicia.",
+  "refs": "Acts 21:1–2"
+ },
+ "myra": {
+  "name": "Myra",
+  "description": "Paul, as a prisoner, is moved to an Alexandrian grain ship bound for Italy.",
+  "refs": "Acts 27:5–6"
+ },
+ "cnidus": {
+  "name": "Cnidus",
+  "description": "Headwinds keep the ship from going on past here.",
+  "refs": "Acts 27:7"
+ },
+ "galatia": {
+  "name": "Galatia",
+  "description": "Roman province holding Pisidian Antioch, Iconium, Lystra and Derbe.",
+  "refs": "Acts 16:6; 18:23; Gal 1:2"
+ },
+ "asia": {
+  "name": "Asia",
+  "description": "Roman province of western Asia Minor, centred on Ephesus.",
+  "refs": "Acts 2:9; 6:9; 16:6; 19:10, 22, 26–27; 20:4, 16–18; 21:27; 24:19; 27:2"
+ },
+ "cilicia": {
+  "name": "Cilicia",
+  "description": "Region around Tarsus, Paul’s homeland.",
+  "refs": "Acts 6:9; 15:23, 41; 21:39; 22:3; 23:34; 27:5"
+ },
+ "pamphylia": {
+  "name": "Pamphylia",
+  "description": "Coastal plain around Perga.",
+  "refs": "Acts 2:10; 13:13; 14:24; 15:38; 27:5"
+ },
+ "pisidia": {
+  "name": "Pisidia",
+  "description": "Hill country Paul crosses between Perga and Antioch.",
+  "refs": "Acts 13:14; 14:24"
+ },
+ "lycaonia": {
+  "name": "Lycaonia",
+  "description": "District of Lystra and Derbe, where the crowd spoke Lycaonian.",
+  "refs": "Acts 14:6, 11"
+ },
+ "phrygia": {
+  "name": "Phrygia",
+  "description": "Inland region Paul passes through on his second and third journeys.",
+  "refs": "Acts 2:10; 16:6; 18:23"
+ },
+ "mysia": {
+  "name": "Mysia",
+  "description": "North-west region Paul skirts on the way to Troas.",
+  "refs": "Acts 16:7–8"
+ },
+ "bithynia": {
+  "name": "Bithynia",
+  "description": "Region the Spirit did not allow Paul to enter.",
+  "refs": "Acts 16:7; 1 Pet 1:1"
+ },
+ "pontus": {
+  "name": "Pontus",
+  "description": "Region on the Black Sea; home of Aquila.",
+  "refs": "Acts 2:9; 18:2; 1 Pet 1:1"
+ },
+ "cappadocia": {
+  "name": "Cappadocia",
+  "description": "Highland region of central Asia Minor.",
+  "refs": "Acts 2:9; 1 Pet 1:1"
+ },
+ "lycia": {
+  "name": "Lycia",
+  "description": "South-west coast of Asia Minor, around Patara and Myra.",
+  "refs": "Acts 27:5"
+ },
+ "samothrace": {
+  "name": "Samothrace",
+  "description": "Island where Paul’s ship stops overnight on the way to Macedonia.",
+  "refs": "Acts 16:11"
+ },
+ "neapolis": {
+  "name": "Neapolis",
+  "description": "Port of Philippi, where Paul first lands in Europe.",
+  "refs": "Acts 16:11"
+ },
+ "philippi": {
+  "name": "Philippi",
+  "description": "Lydia believes, Paul and Silas are jailed and the jailer is baptized.",
+  "refs": "Acts 16:12–40; 20:6; Phil 1:1"
+ },
+ "amphipolis": {
+  "name": "Amphipolis",
+  "description": "On the road to Thessalonica.",
+  "refs": "Acts 17:1"
+ },
+ "apollonia": {
+  "name": "Apollonia",
+  "description": "On the road to Thessalonica.",
+  "refs": "Acts 17:1"
+ },
+ "thessalonica": {
+  "name": "Thessalonica",
+  "description": "Paul preaches three Sabbaths; a mob attacks Jason’s house.",
+  "refs": "Acts 17:1–9; 20:4; 27:2; 1 Thess 1:1"
+ },
+ "berea": {
+  "name": "Berea",
+  "description": "The Bereans examine the Scriptures daily to see if these things were so.",
+  "refs": "Acts 17:10–15; 20:4"
+ },
+ "athens": {
+  "name": "Athens",
+  "description": "Paul speaks at the Areopagus about the unknown god.",
+  "refs": "Acts 17:15–34; 18:1; 1 Thess 3:1"
+ },
+ "corinth": {
+  "name": "Corinth",
+  "description": "Paul stays a year and a half with Aquila and Priscilla, tentmakers.",
+  "refs": "Acts 18:1–18; 19:1; 1 Cor 1:2"
+ },
+ "cenchreae": {
+  "name": "Cenchreae",
+  "description": "Corinth’s eastern port, where Paul cuts his hair under a vow.",
+  "refs": "Acts 18:18; Rom 16:1"
+ },
+ "macedonia": {
+  "name": "Macedonia",
+  "description": "Roman province of northern Greece, reached after Paul’s vision at Troas.",
+  "refs": "Acts 16:9–12; 19:21–22; 20:1–3; 27:2"
+ },
+ "achaia": {
+  "name": "Achaia",
+  "description": "Roman province of southern Greece, with Corinth its capital.",
+  "refs": "Acts 18:12, 27; 19:21; 20:2"
+ },
+ "mitylene": {
+  "name": "Mitylene",
+  "description": "Chief town of Lesbos; a stop on the way to Jerusalem.",
+  "refs": "Acts 20:14"
+ },
+ "chios": {
+  "name": "Chios",
+  "description": "Island passed on the way to Jerusalem.",
+  "refs": "Acts 20:15"
+ },
+ "samos": {
+  "name": "Samos",
+  "description": "Island where the ship touches on the way to Miletus.",
+  "refs": "Acts 20:15"
+ },
+ "cos": {
+  "name": "Cos",
+  "description": "Island where Paul’s ship anchors overnight.",
+  "refs": "Acts 21:1"
+ },
+ "rhodes": {
+  "name": "Rhodes",
+  "description": "Island stop on the way to Patara.",
+  "refs": "Acts 21:1"
+ },
+ "crete": {
+  "name": "Crete",
+  "description": "The ship runs along its south coast, and Paul warns against sailing on.",
+  "refs": "Acts 2:11; 27:7–21; Titus 1:5"
+ },
+ "fair-havens": {
+  "name": "Fair Havens",
+  "description": "Bay on Crete’s south coast where Paul urges the crew to winter; they sail for Phoenix instead.",
+  "refs": "Acts 27:8–13"
+ },
+ "cauda": {
+  "name": "Cauda",
+  "description": "Small island where the crew secure the boat as the storm drives them west.",
+  "refs": "Acts 27:16"
+ },
+ "adria": {
+  "name": "Sea of Adria",
+  "description": "The open sea where the ship drifts fourteen nights. Then it meant the sea between Crete and Sicily, not just today’s Adriatic.",
+  "refs": "Acts 27:27"
+ },
+ "malta": {
+  "name": "Malta",
+  "description": "The ship runs aground; Paul shakes off a viper and heals the sick.",
+  "refs": "Acts 28:1–10"
+ },
+ "syracuse": {
+  "name": "Syracuse",
+  "description": "Three days’ stop on Sicily.",
+  "refs": "Acts 28:12"
+ },
+ "rhegium": {
+  "name": "Rhegium",
+  "description": "Port on the toe of Italy.",
+  "refs": "Acts 28:13"
+ },
+ "puteoli": {
+  "name": "Puteoli",
+  "description": "Paul lands in Italy and stays a week with believers.",
+  "refs": "Acts 28:13–14"
+ },
+ "forum-appius": {
+  "name": "Forum of Appius",
+  "description": "Believers from Rome come out to meet Paul.",
+  "refs": "Acts 28:15"
+ },
+ "three-taverns": {
+  "name": "Three Taverns",
+  "description": "More believers meet Paul, and he takes courage.",
+  "refs": "Acts 28:15"
+ },
+ "rome": {
+  "name": "Rome",
+  "description": "Capital of the empire. Paul lives two years under guard, preaching freely.",
+  "refs": "Acts 2:10; 18:2; 19:21; 23:11; 28:14–31; Rom 1:7"
+ },
+ "italy": {
+  "name": "Italy",
+  "description": "Paul’s destination as a prisoner.",
+  "refs": "Acts 18:2; 27:1, 6; Heb 13:24"
+ },
+ "alexandria": {
+  "name": "Alexandria",
+  "description": "Egypt’s great port. Home of Apollos, and of the grain ships Paul sailed on.",
+  "refs": "Acts 6:9; 18:24; 27:6; 28:11"
+ },
+ "cyrene": {
+  "name": "Cyrene",
+  "description": "City of Libya; its Jews were at Pentecost, and men of Cyrene first preached to Greeks in Antioch.",
+  "refs": "Acts 2:10; 6:9; 11:20; 13:1; Matt 27:32; Mark 15:21; Luke 23:26"
+ },
+ "mesopotamia": {
+  "name": "Mesopotamia",
+  "description": "The land between the rivers, where God appeared to Abraham.",
+  "refs": "Acts 2:9; 7:2"
+ },
+ "media": {
+  "name": "Media",
+  "description": "Its people heard the apostles in their own language.",
+  "refs": "Acts 2:9; Dan 5:28"
+ },
+ "elam": {
+  "name": "Elam",
+  "description": "Its people heard the apostles in their own language.",
+  "refs": "Acts 2:9; Gen 10:22"
+ },
+ "j-paul1": {
+  "name": "Paul, first journey",
+  "description": "Paul’s first journey with Barnabas: Cyprus and the cities of southern Galatia.",
+  "refs": "Acts 13:1–14:28"
+ },
+ "j-paul2": {
+  "name": "Paul, second journey",
+  "description": "With Silas through Galatia to Troas, then over to Macedonia and Greece.",
+  "refs": "Acts 15:36–18:22"
+ },
+ "j-paul3": {
+  "name": "Paul, third journey",
+  "description": "Back through Galatia to Ephesus, Macedonia and Greece, then to Jerusalem.",
+  "refs": "Acts 18:23–21:17"
+ },
+ "j-paul-rome": {
+  "name": "Paul to Rome",
+  "description": "As a prisoner by sea: Crete, the storm, shipwreck on Malta, and on to Rome.",
+  "refs": "Acts 27:1–28:16"
  }
 }

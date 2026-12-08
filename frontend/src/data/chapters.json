@@ -9,7 +9,7 @@
   "7": [],
   "8": [],
   "9": [],
-  "10": ["canaan","babylon","babylonia","assyria","nineveh","ashur","aram","cyprus","egypt","philistia","gerar","gaza","deadsea","hittites-hebron","hamath","sidon","sodom"],
+  "10": ["canaan","babylon","babylonia","assyria","nineveh","ashur","aram","cyprus","egypt","philistia","gerar","gaza","deadsea","hittites-hebron","hamath","sidon","sodom","elam"],
   "11": ["babylonia","babylon","ur","haran","canaan","j-abraham"],
   "12": ["haran","canaan","shechem","bethel","hills","negev","egypt","j-abraham","syrian"],
   "13": ["egypt","negev","bethel","jordan","canaan","deadsea","hebron","j-abraham","sodom"],
@@ -223,7 +223,7 @@
   "24": ["olives","judea"],
   "25": [],
   "26": ["jerusalem","nazareth","bethany","olives","gethsemane","galilee-region"],
-  "27": ["jerusalem","golgotha","arimathea","field-of-blood","galilee-region"],
+  "27": ["jerusalem","golgotha","arimathea","field-of-blood","galilee-region","cyrene"],
   "28": ["jerusalem","galilee-region"]
  },
  "Mark": {
@@ -241,7 +241,7 @@
   "12": [],
   "13": ["olives","judea"],
   "14": ["jerusalem","nazareth","bethany","olives","gethsemane","galilee-region"],
-  "15": ["jerusalem","golgotha","arimathea","galilee-region"],
+  "15": ["jerusalem","golgotha","arimathea","galilee-region","cyrene"],
   "16": ["nazareth","galilee-region"]
  },
  "Luke": {
@@ -267,7 +267,7 @@
   "20": [],
   "21": ["jerusalem","olives","judea"],
   "22": ["jerusalem","olives"],
-  "23": ["jerusalem","golgotha","arimathea","galilee-region","judea"],
+  "23": ["jerusalem","golgotha","arimathea","galilee-region","judea","cyrene"],
   "24": ["jerusalem","nazareth","bethany","emmaus","galilee-region"]
  },
  "John": {
@@ -292,5 +292,35 @@
   "19": ["jerusalem","golgotha","arimathea"],
   "20": ["jerusalem"],
   "21": ["cana","galilee-region","galilee"]
+ },
+ "Acts": {
+  "1": ["jerusalem","judea","samaria-region","olives","galilee-region","field-of-blood"],
+  "2": ["jerusalem","galilee-region","media","elam","mesopotamia","judea","cappadocia","pontus","asia","phrygia","pamphylia","egypt","cyrene","rome","crete","arabian","anatolia"],
+  "3": ["jerusalem"],
+  "4": ["jerusalem","cyprus"],
+  "5": ["jerusalem","galilee-region"],
+  "6": ["jerusalem","antioch","cyrene","alexandria","cilicia","asia"],
+  "7": ["mesopotamia","haran","babylonia","canaan","egypt","shechem","midian","mt-sinai","redsea","desert","babylon","ur"],
+  "8": ["jerusalem","judea","samaria-region","samaria","gaza","azotus","caesarea"],
+  "9": ["damascus","jerusalem","tarsus","caesarea","judea","galilee-region","samaria-region","lydda","sharon","joppa"],
+  "10": ["caesarea","joppa","judea","galilee-region","jerusalem"],
+  "11": ["judea","jerusalem","joppa","caesarea","phoenicia","cyprus","antioch","cyrene","tarsus"],
+  "12": ["jerusalem","judea","caesarea","tyre","sidon"],
+  "13": ["antioch","cyrene","seleucia","cyprus","salamis","paphos","perga","pamphylia","pisidian-antioch","pisidia","egypt","canaan","galilee-region","jerusalem","iconium","j-paul1"],
+  "14": ["iconium","lystra","derbe","lycaonia","pisidia","pamphylia","perga","attalia","antioch","j-paul1","pisidian-antioch"],
+  "15": ["judea","antioch","phoenicia","samaria-region","jerusalem","syria","cilicia","cyprus","pamphylia","j-paul2"],
+  "16": ["derbe","lystra","iconium","phrygia","galatia","asia","mysia","bithynia","troas","macedonia","samothrace","neapolis","philippi","thyatira","j-paul2","anatolia"],
+  "17": ["amphipolis","apollonia","thessalonica","berea","athens","j-paul2"],
+  "18": ["athens","corinth","pontus","italy","rome","achaia","syria","cenchreae","ephesus","caesarea","antioch","galatia","phrygia","alexandria","j-paul2","j-paul3"],
+  "19": ["corinth","ephesus","asia","macedonia","achaia","jerusalem","rome","j-paul3"],
+  "20": ["macedonia","achaia","syria","berea","thessalonica","derbe","asia","philippi","troas","assos","mitylene","chios","samos","miletus","ephesus","jerusalem","j-paul3"],
+  "21": ["cos","rhodes","patara","phoenicia","cyprus","syria","tyre","ptolemais","caesarea","judea","jerusalem","asia","egypt","tarsus","cilicia","j-paul3"],
+  "22": ["jerusalem","tarsus","cilicia","damascus"],
+  "23": ["jerusalem","rome","caesarea","antipatris","cilicia"],
+  "24": ["caesarea","jerusalem","asia"],
+  "25": ["caesarea","jerusalem"],
+  "26": ["jerusalem","damascus","judea","caesarea"],
+  "27": ["italy","adramyttium","asia","macedonia","thessalonica","sidon","cyprus","cilicia","pamphylia","lycia","myra","alexandria","cnidus","crete","fair-havens","cauda","adria","j-paul-rome"],
+  "28": ["malta","alexandria","syracuse","rhegium","puteoli","forum-appius","three-taverns","rome","italy","judea","jerusalem","j-paul-rome"]
  }
 }
