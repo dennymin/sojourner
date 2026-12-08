@@ -26,7 +26,7 @@ test.beforeEach(async ({ page, context }) => {
 });
 test.afterEach(() => expect(errors).toEqual([]));
 
-test("a first visit opens on Genesis 12 with no layers ticked and a visible map", async ({ page }) => {
+test("a first visit opens on Genesis 12 with its places ticked in the legend and a visible map", async ({ page }) => {
   await open(page);
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.getByText("Places in Genesis 12 (9)")).toBeVisible();
@@ -34,7 +34,7 @@ test("a first visit opens on Genesis 12 with no layers ticked and a visible map"
   expect(box!.width).toBeGreaterThan(600);
   expect(box!.height).toBeGreaterThan(600);
   await tab(page, "Legend").click();
-  await expect(layers(page)).toHaveCount(0);
+  await expect(layers(page)).toHaveCount(9);
 });
 
 test("the map worker file is served", async ({ page }) => {
@@ -58,7 +58,36 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");
   await tab(page, "Legend").click();
-  await expect(layers(page)).toHaveCount(0);
+  await expect(layers(page)).toHaveCount(9);
+});
+
+test("the chosen chapters carry into the legend, where places can be added or hidden", async ({ page }) => {
+  await open(page);
+  await chapter(page, 12).click();
+  await chapter(page, 36).click();
+  await tab(page, "Legend").click();
+  // Genesis 36's seven places, one of which has two legend entries.
+  const row = (label: string) => page.locator(".row", { has: page.getByRole("button", { name: `Find ${label} on the map`, exact: true }) }).first().locator("input");
+  await expect(row("Edom")).toBeChecked();
+  await expect(row("Mt Seir")).toBeChecked();
+  await expect(row("Egypt")).not.toBeChecked();
+  await expect(page.locator(".checklist-bubble")).toBeVisible();
+  const before = await layers(page).count();
+  await row("Egypt").check();
+  await row("Edom").uncheck();
+  await expect(layers(page)).toHaveCount(before);
+  await tab(page, "Books of the Bible").click();
+  await expect(pressedChapters(page)).toHaveText(["36"]);
+  await tab(page, "Legend").click();
+  await expect(row("Egypt")).toBeChecked();
+  await expect(row("Edom")).not.toBeChecked();
+  // Choosing the chapter again brings back what was hidden; added places stay.
+  await tab(page, "Books of the Bible").click();
+  await chapter(page, 36).click();
+  await chapter(page, 36).click();
+  await tab(page, "Legend").click();
+  await expect(row("Edom")).toBeChecked();
+  await expect(row("Egypt")).toBeChecked();
 });
 
 test("light or dark is remembered, and followed in other tabs", async ({ page, context }) => {

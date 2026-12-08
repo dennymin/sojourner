@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import notes from "@/data/notes.json";
 import { SHAPES } from "@/data/geometry";
-import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, describeSelection, keysFor, keysForSelection, LEGEND, PLACES, selectedBooks, toggleBook, toggleChapter, zoomFor, type Selection } from "@/lib/atlas";
+import { ALL_KEYS, BOOKS, boundsOf, CHAPTERS, describeSelection, keepHidden, keysFor, keysForSelection, LEGEND, PLACES, selectedBooks, setLayers, toggleBook, toggleChapter, zoomFor, type Selection } from "@/lib/atlas";
 import { COLORS, type Theme } from "@/lib/mapStyle";
 import { search } from "@/lib/search";
 import { loadTheme, parseTheme, saveTheme, THEME_KEY } from "@/lib/theme";
@@ -20,7 +20,10 @@ function frame(keys: string[]): Frame | null {
 }
 
 interface State {
+  /** Places ticked in the legend on top of the chosen chapters' places. */
   visible: string[];
+  /** Chosen chapters' places unticked in the legend. */
+  hidden: string[];
   tab: "legend" | "books";
   selection: Selection;
   sheet: Sheet;
@@ -29,7 +32,7 @@ interface State {
   infoOpen: boolean;
 }
 /** Every visit opens here: God's promise to Abram and the start of his journey. */
-const START: State = { visible: [], tab: "books", selection: { Genesis: [12] }, sheet: "half", place: null, infoOpen: true };
+const START: State = { visible: [], hidden: [], tab: "books", selection: { Genesis: [12] }, sheet: "half", place: null, infoOpen: true };
 
 export default function Atlas() {
   const [state, setState] = useState(START);
@@ -44,7 +47,7 @@ export default function Atlas() {
   const [target, setTarget] = useState<Target | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
-  const { visible, tab, selection, sheet, place, infoOpen } = state;
+  const { visible, hidden, tab, selection, sheet, place, infoOpen } = state;
   const theme = chosenTheme ?? system;
   const update = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch }));
 
@@ -68,20 +71,19 @@ export default function Atlas() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const bookKeys = useMemo(() => (tab === "books" ? keysForSelection(selection) : []), [tab, selection]);
-  const highlighted = useMemo(
-    () => [...new Set([...bookKeys, ...(hover ? [hover] : []), ...(selected ? [selected] : [])])],
-    [hover, selected, bookKeys],
-  );
+  // The chosen chapters stay on the map whichever tab is open.
+  const chapterKeys = useMemo(() => keysForSelection(selection), [selection]);
+  const books = selectedBooks(selection);
+  const highlighted = useMemo(() => {
+    const fromChapters = chapterKeys.filter((k) => !hidden.includes(k));
+    // Places added in the legend are highlighted along with the chapters', or they'd be dimmed beside them.
+    const added = books.length ? visible : [];
+    return [...new Set([...fromChapters, ...added, ...(hover ? [hover] : []), ...(selected ? [selected] : [])])];
+  }, [chapterKeys, hidden, books.length, visible, hover, selected]);
   const focus = hover ?? selected;
 
-  const books = selectedBooks(selection);
-  const shown = new Set(visible);
-  const setKeys = (keys: string[], on: boolean) => {
-    const next = new Set(visible);
-    for (const k of keys) if (on) next.add(k); else next.delete(k);
-    update({ visible: [...next] });
-  };
+  const ticked = new Set([...chapterKeys.filter((k) => !hidden.includes(k)), ...visible]);
+  const setKeys = (keys: string[], on: boolean) => update(setLayers({ visible, hidden }, chapterKeys, keys, on));
   const flyTo = (keys: string[]) => {
     const next = frame(keys);
     if (next) setTarget((t) => ({ ...next, id: (t?.id ?? 0) + 1 }));
@@ -103,16 +105,23 @@ export default function Atlas() {
   // Removed list entries never send a pointer-leave, so drop the hover with them.
   const clearFocus = () => { setHover(null); setSelected(null); };
   const switchTab = (next: typeof tab) => { setHover(null); update({ tab: next }); };
-  const choose = (next: Selection, adding: boolean) => {
+  /** `added`: places the new choice names, which come back if they were hidden. */
+  const choose = (next: Selection, adding: boolean, added: string[] = []) => {
     clearFocus();
-    update({ selection: next });
+    update({ selection: next, hidden: keepHidden(hidden, keysForSelection(next), added) });
     // A book that is removed opens unfolded if it is chosen again.
     setCollapsed((c) => c.filter((b) => Object.hasOwn(next, b)));
     // Keep the map still when something is taken away.
     if (adding) flyTo(keysForSelection(next));
   };
-  const pickBook = (book: string) => choose(toggleBook(selection, book), !Object.hasOwn(selection, book));
-  const pickChapter = (book: string, c: number) => choose(toggleChapter(selection, book, c), !selection[book].includes(c));
+  const pickBook = (book: string) => {
+    const adding = !Object.hasOwn(selection, book);
+    choose(toggleBook(selection, book), adding, adding ? keysFor(book, []) : []);
+  };
+  const pickChapter = (book: string, c: number) => {
+    const adding = !selection[book].includes(c);
+    choose(toggleChapter(selection, book, c), adding, adding ? keysFor(book, [c]) : []);
+  };
 
   const matches = useMemo(() => search(query), [query]);
   const hoverProps = (key: string) => ({
@@ -132,12 +141,10 @@ export default function Atlas() {
         />
         {problem && <p className="problem" role="alert">{problem}</p>}
         <InfoBubble place={hover ?? place} open={infoOpen} onToggle={() => update({ infoOpen: !infoOpen })} />
-        {tab === "books" && (
-          <Checklist
-            selection={selection} onBook={pickBook} onChapter={pickChapter} onClear={() => choose({}, false)}
-            onOpen={() => { if (sheet === "full") update({ sheet: "half" }); }}
-          />
-        )}
+        <Checklist
+          selection={selection} onBook={pickBook} onChapter={pickChapter} onClear={() => choose({}, false)}
+          onOpen={() => { if (sheet === "full") update({ sheet: "half" }); }}
+        />
       </main>
 
       <aside className="panel" aria-label="Atlas controls" data-sheet={sheet}>
@@ -164,8 +171,8 @@ export default function Atlas() {
           <>
             <input type="search" className="search" value={query} onChange={(e) => { setHover(null); setQuery(e.target.value); }} placeholder="Search, e.g. Mahanaim or Gen 26" aria-label="Search the legend" />
             <div className="bar">
-              <button type="button" className="btn" onClick={() => update({ visible: ALL_KEYS })}>Show all</button>
-              <button type="button" className="btn" onClick={() => update({ visible: [] })}>Hide all</button>
+              <button type="button" className="btn" onClick={() => setKeys(ALL_KEYS, true)}>Show all</button>
+              <button type="button" className="btn" onClick={() => setKeys(ALL_KEYS, false)}>Hide all</button>
             </div>
             {matches?.size === 0 && <p className="soft">No matches. Try fewer letters.</p>}
             {LEGEND.map((section) => {
@@ -186,7 +193,7 @@ export default function Atlas() {
                       {item.group && item.group !== items[i - 1]?.group && <h3>{item.group}</h3>}
                       <div className={`row${hover === item.key || selected === item.key ? " hl" : ""}`} {...hoverProps(item.key)}>
                         <label>
-                          <input type="checkbox" checked={shown.has(item.key)} onChange={(e) => setKeys([item.key], e.target.checked)} />
+                          <input type="checkbox" checked={ticked.has(item.key)} onChange={(e) => setKeys([item.key], e.target.checked)} />
                           <i className="swatch" style={{ background: COLORS[theme][SHAPES[item.key].color] }} aria-hidden />
                           <span>{item.label}{item.note && <small>{item.note}</small>}</span>
                         </label>
@@ -246,10 +253,10 @@ export default function Atlas() {
                         </section>
                       );
                     })}
-                    <h3>Places in {describeSelection(selection)} ({bookKeys.length})</h3>
-                    {!bookKeys.length && <p className="soft">No places on this map are named there.</p>}
+                    <h3>Places in {describeSelection(selection)} ({chapterKeys.length})</h3>
+                    {!chapterKeys.length && <p className="soft">No places on this map are named there.</p>}
                     <div className="bar">
-                      {[...bookKeys].sort((a, b) => PLACES[a].name.localeCompare(PLACES[b].name)).map((k) => (
+                      {[...chapterKeys].sort((a, b) => PLACES[a].name.localeCompare(PLACES[b].name)).map((k) => (
                         <button type="button" key={k} className={`btn chip${selected === k ? " hl" : ""}`} {...hoverProps(k)} onClick={() => show(k)}>{PLACES[k].name}</button>
                       ))}
                     </div>

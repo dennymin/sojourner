@@ -2,6 +2,10 @@
 
 What has changed in Sojourner, newest first.
 
+## 2026-12-07
+
+- **Legend keeps the chapters:** Switching between Books and Legend no longer resets the map. The legend opens with the chosen chapters' places ticked; tick more to add them, or untick one to hide it while its chapter stays chosen. The Selected box stays on both tabs. ([#20](https://github.com/dennymin/sojourner/pull/20))
+
 ## 2026-11-28
 
 - **Walking travellers:** Abraham, Isaac and Jacob each walk their journey on the map while it is shown, with a pause button. ([#18](https://github.com/dennymin/sojourner/pull/18))
