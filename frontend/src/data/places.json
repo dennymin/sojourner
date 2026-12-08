@@ -1713,5 +1713,10 @@
   "name": "Syene (Aswan)",
   "description": "Egypt’s southern frontier; “from Migdol to Syene” spans the whole land.",
   "refs": "Ezek 29:10; 30:6"
+ },
+ "j-jonah": {
+  "name": "Jonah",
+  "description": "Jonah takes ship at Joppa to flee toward Tarshish; after the storm and the great fish he goes to Nineveh after all.",
+  "refs": "Jonah 1–3"
  }
 }

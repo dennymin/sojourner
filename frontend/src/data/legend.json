@@ -146,6 +146,12 @@
     "group": null
    },
    {
+    "key": "j-jonah",
+    "label": "Jonah",
+    "note": "Joppa, the sea, Nineveh",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -1365,6 +1371,47 @@
     "label": "Tigris",
     "note": "Daniel’s last vision",
     "group": "Daniel"
+   }
+  ]
+ },
+ {
+  "title": "The twelve prophets",
+  "items": [
+   {
+    "key": "tekoa",
+    "label": "Tekoa",
+    "note": "Amos’s home",
+    "group": "The twelve prophets"
+   },
+   {
+    "key": "bethel",
+    "label": "Bethel",
+    "note": "Amos preaches at the king’s shrine",
+    "group": "The twelve prophets"
+   },
+   {
+    "key": "joppa",
+    "label": "Joppa",
+    "note": "Jonah runs away",
+    "group": "The twelve prophets"
+   },
+   {
+    "key": "nineveh",
+    "label": "Nineveh",
+    "note": "Jonah preaches; Nahum foretells its fall",
+    "group": "The twelve prophets"
+   },
+   {
+    "key": "bethlehem",
+    "label": "Bethlehem",
+    "note": "The ruler from Ephrathah",
+    "group": "The twelve prophets"
+   },
+   {
+    "key": "olives",
+    "label": "Mount of Olives",
+    "note": "Split in two",
+    "group": "The twelve prophets"
    }
   ]
  },

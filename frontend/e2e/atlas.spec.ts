@@ -34,7 +34,7 @@ test("a first visit opens on Genesis 12 with its places ticked in the legend and
   expect(box!.width).toBeGreaterThan(600);
   expect(box!.height).toBeGreaterThan(600);
   await tab(page, "Legend").click();
-  await expect(layers(page)).toHaveCount(11);
+  await expect(layers(page)).toHaveCount(12);
 });
 
 test("the map worker file is served", async ({ page }) => {
@@ -53,12 +53,12 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await page.locator(".chip").first().click();
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(367);
+  await expect(layers(page)).toHaveCount(374);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");
   await tab(page, "Legend").click();
-  await expect(layers(page)).toHaveCount(11);
+  await expect(layers(page)).toHaveCount(12);
 });
 
 test("the chosen chapters carry into the legend, where places can be added or hidden", async ({ page }) => {
