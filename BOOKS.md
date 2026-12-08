@@ -16,10 +16,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | 2 Samuel | #29 | Zion and the city of David are shown as Jerusalem. Bahurim, Lo-debar, Helam, Tob, Maacah and the King’s Valley aren't mapped: their sites are unknown or too close to Jerusalem to show apart. The mighty men's home towns (ch. 23) aren't highlighted. |
 | 1 Kings | #30 | Gihon and En-rogel are shown as Jerusalem. Ophir, Sheba and Tarshish lie off the map. Solomon’s district towns (ch. 4) that have no agreed site, Gibbethon, Tiphsah and Tishbe aren't mapped. Jezreel the town is now apart from the valley; 1 Sam 29 and 2 Sam 4 moved to the town. The Hittite Empire card no longer cites 1 Kings 10:29 or 2 Kings 7:6: those are the Neo-Hittite kingdoms. |
 | 2 Kings | #31 | The Gilgal of 2 Kgs 2:1 and 4:38 is probably a hill-country town near Bethel, not Joshua’s camp, so it isn't highlighted. Halah, Habor, Sepharvaim, Avva, Hena, Ivvah, Rezeph, Telassar, Kir, Sela, Ibleam and Gur have uncertain sites and aren't mapped. Ethiopia (Cush) lies off the map. The mountains of Ararat (Gen 8:4) were missing from Genesis and are now added. |
+| 1–2 Chronicles | #32 | Mostly retells Samuel and Kings with places already mapped. In the genealogies (1 Chr 1–9) many town names are people (“Mareshah the father of Hebron”) or only give a person’s home town (“the Anathothite”); those aren't highlighted. The tribes are highlighted where they act as tribes (1 Chr 12, 27; 2 Chr 30, 34). Tadmor is cited only from 2 Chr 8:4, because 1 Kgs 9:18 reads Tamar in the NASB. Sheba, Ophir and the Arabians lie off the map. |
 
 ## Not yet indexed
 
-1 Chronicles through Malachi (apart from Ruth), and Romans through Revelation.
+Ezra through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 

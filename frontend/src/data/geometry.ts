@@ -485,6 +485,10 @@ export const SHAPES: Record<string, Shape> = {
   ararat: peak(44.3, 39.7, "Mountains of Ararat", { uncertain: "Genesis names the mountains of Ararat, the land of Urartu; the single peak called Ararat today is a later identification." }),
   riblah: city(...RIBLAH, "Riblah", { minZoom: 6 }),
 
+  // Chronicles
+  tadmor: city(38.268, 34.551, "Tadmor", { minZoom: 5 }),
+  mareshah: city(34.898, 31.593, "Mareshah", { minZoom: 9 }),
+
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
   capernaum: city(35.575, 32.881, "Capernaum", { minZoom: 6 }),

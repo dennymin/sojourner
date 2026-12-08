@@ -1153,6 +1153,23 @@
   ]
  },
  {
+  "title": "Chronicles",
+  "items": [
+   {
+    "key": "tadmor",
+    "label": "Tadmor",
+    "note": "Solomon’s desert city",
+    "group": "Solomon"
+   },
+   {
+    "key": "mareshah",
+    "label": "Mareshah",
+    "note": "Asa defeats Zerah",
+    "group": "Kings of Judah"
+   }
+  ]
+ },
+ {
   "title": "Gospels",
   "items": [
    {
