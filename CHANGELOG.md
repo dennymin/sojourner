@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **Books tab:** On larger screens the list of books and the chapters scroll on their own, under the tabs and intro, so scrolling to Revelation leaves the chosen chapters where they are. Phones keep one scrolling list. ([#25](https://github.com/dennymin/sojourner/pull/25))
 - **README:** Shows the three latest changes, with a link to this changelog for the rest. `npm run readme` keeps them in step, and a test fails if they drift. ([#24](https://github.com/dennymin/sojourner/pull/24))
 - **Header:** A line now separates the title and theme switch from the list, matching the footer. The "Where the patriarchs settled" subtitle is gone now that the atlas reaches past Genesis, and the lowered panel on phones is a little slimmer. ([#23](https://github.com/dennymin/sojourner/pull/23))
 - **Footer:** The note that borders and routes are approximate stays at the bottom of the panel while the list scrolls. On phones it hides when the panel is lowered. ([#22](https://github.com/dennymin/sojourner/pull/22))

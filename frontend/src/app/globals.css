@@ -123,6 +123,13 @@ details { padding: 4px 0; }
 summary { cursor: pointer; }
 details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
 .books { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: start; }
+/* On the Books tab the books and the chapters scroll on their own, under a fixed intro.
+   Phones keep one scrolling list: their panel is too short to split. */
+@media not ((max-width: 800px) or (max-height: 500px)) {
+  .panel-body[data-tab="books"] { overflow: hidden; }
+  .panel-body[data-tab="books"] > .books { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .books > * { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
+}
 .book { display: block; width: 100%; text-align: left; background: none; color: inherit; font: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 6px; padding: 3px 7px; font-size: 13px; }
 .book:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .book:disabled { color: var(--soft); opacity: .6; cursor: default; }

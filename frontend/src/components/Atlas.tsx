@@ -160,7 +160,7 @@ export default function Atlas() {
           </button>
         </header>
         </div>
-        <div className="panel-body" ref={bodyRef}>
+        <div className="panel-body" data-tab={tab} ref={bodyRef}>
         <div className="tabs">
           <button type="button" aria-pressed={tab === "books"} onClick={() => switchTab("books")}>Books of the Bible</button>
           <button type="button" aria-pressed={tab === "legend"} onClick={() => switchTab("legend")}>Legend</button>
