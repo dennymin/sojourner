@@ -1132,5 +1132,192 @@
   "26": ["jerusalem","damascus","judea","caesarea"],
   "27": ["italy","adramyttium","asia","macedonia","thessalonica","sidon","cyprus","cilicia","pamphylia","lycia","myra","alexandria","cnidus","crete","fair-havens","cauda","adria","j-paul-rome"],
   "28": ["malta","alexandria","syracuse","rhegium","puteoli","forum-appius","three-taverns","rome","italy","judea","jerusalem","j-paul-rome"]
+ },
+ "Romans": {
+  "1": ["rome"],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": [],
+  "7": [],
+  "8": [],
+  "9": ["jerusalem","sodom"],
+  "10": [],
+  "11": ["jerusalem"],
+  "12": [],
+  "13": [],
+  "14": [],
+  "15": ["jerusalem","macedonia","achaia","judea","illyricum"],
+  "16": ["cenchreae","achaia"]
+ },
+ "1 Corinthians": {
+  "1": ["corinth"],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": [],
+  "7": [],
+  "8": [],
+  "9": [],
+  "10": [],
+  "11": [],
+  "12": [],
+  "13": [],
+  "14": [],
+  "15": ["ephesus"],
+  "16": ["jerusalem","galatia","ephesus","macedonia","achaia","asia"]
+ },
+ "2 Corinthians": {
+  "1": ["corinth","macedonia","achaia","asia","judea"],
+  "2": ["troas","macedonia"],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": ["corinth"],
+  "7": ["macedonia"],
+  "8": ["macedonia"],
+  "9": ["macedonia","achaia"],
+  "10": [],
+  "11": ["damascus","macedonia","achaia"],
+  "12": [],
+  "13": []
+ },
+ "Galatians": {
+  "1": ["jerusalem","damascus","arabian","galatia","cilicia","syria","judea","anatolia"],
+  "2": ["jerusalem","antioch"],
+  "3": ["galatia"],
+  "4": ["jerusalem","mt-sinai","arabian"],
+  "5": [],
+  "6": []
+ },
+ "Ephesians": {
+  "1": ["ephesus"],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": []
+ },
+ "Philippians": {
+  "1": ["philippi"],
+  "2": [],
+  "3": [],
+  "4": ["thessalonica","macedonia"]
+ },
+ "Colossians": {
+  "1": ["colossae"],
+  "2": ["laodicea"],
+  "3": [],
+  "4": ["laodicea","hierapolis","colossae"]
+ },
+ "1 Thessalonians": {
+  "1": ["macedonia","achaia","thessalonica"],
+  "2": ["philippi","judea"],
+  "3": ["athens"],
+  "4": ["macedonia"],
+  "5": []
+ },
+ "2 Thessalonians": {
+  "1": ["thessalonica"],
+  "2": [],
+  "3": []
+ },
+ "1 Timothy": {
+  "1": ["ephesus","macedonia"],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": []
+ },
+ "2 Timothy": {
+  "1": ["rome","ephesus","asia"],
+  "2": [],
+  "3": ["iconium","lystra","pisidian-antioch"],
+  "4": ["corinth","galatia","ephesus","thessalonica","troas","miletus","illyricum"]
+ },
+ "Titus": {
+  "1": ["crete"],
+  "2": [],
+  "3": ["nicopolis"]
+ },
+ "Philemon": {
+  "1": []
+ },
+ "Hebrews": {
+  "1": [],
+  "2": [],
+  "3": ["egypt"],
+  "4": [],
+  "5": [],
+  "6": [],
+  "7": ["jerusalem"],
+  "8": ["egypt"],
+  "9": [],
+  "10": [],
+  "11": ["egypt","redsea","jericho"],
+  "12": [],
+  "13": ["italy"]
+ },
+ "James": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": []
+ },
+ "1 Peter": {
+  "1": ["galatia","asia","pontus","cappadocia","bithynia"],
+  "2": ["jerusalem"],
+  "3": [],
+  "4": [],
+  "5": []
+ },
+ "2 Peter": {
+  "1": [],
+  "2": ["sodom"],
+  "3": []
+ },
+ "1 John": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": []
+ },
+ "2 John": {
+  "1": []
+ },
+ "3 John": {
+  "1": []
+ },
+ "Jude": {
+  "1": ["egypt","sodom"]
+ },
+ "Revelation": {
+  "1": ["ephesus","asia","thyatira","laodicea","patmos","smyrna","pergamum","sardis","philadelphia","j-churches"],
+  "2": ["ephesus","thyatira","smyrna","pergamum","j-churches"],
+  "3": ["laodicea","sardis","philadelphia","j-churches"],
+  "4": [],
+  "5": [],
+  "6": [],
+  "7": [],
+  "8": [],
+  "9": ["euphrates"],
+  "10": [],
+  "11": [],
+  "12": [],
+  "13": [],
+  "14": [],
+  "15": [],
+  "16": ["euphrates","megiddo"],
+  "17": [],
+  "18": [],
+  "19": [],
+  "20": [],
+  "21": [],
+  "22": []
  }
 }

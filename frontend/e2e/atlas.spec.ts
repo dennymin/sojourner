@@ -53,7 +53,7 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await page.locator(".chip").first().click();
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(374);
+  await expect(layers(page)).toHaveCount(395);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");

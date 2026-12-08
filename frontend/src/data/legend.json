@@ -174,6 +174,12 @@
     "label": "Paul to Rome",
     "note": "Prisoner by sea",
     "group": null
+   },
+   {
+    "key": "j-churches",
+    "label": "The seven churches",
+    "note": "Patmos to Laodicea",
+    "group": null
    }
   ]
  },
@@ -1412,6 +1418,131 @@
     "label": "Mount of Olives",
     "note": "Split in two",
     "group": "The twelve prophets"
+   }
+  ]
+ },
+ {
+  "title": "Letters and Revelation",
+  "items": [
+   {
+    "key": "colossae",
+    "label": "Colossae",
+    "note": "Paul’s letter",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "laodicea",
+    "label": "Laodicea",
+    "note": "Lukewarm church",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "hierapolis",
+    "label": "Hierapolis",
+    "note": "Epaphras’s care",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "nicopolis",
+    "label": "Nicopolis",
+    "note": "Paul’s winter plans",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "illyricum",
+    "label": "Illyricum (Dalmatia)",
+    "note": "As far as Paul preached",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "rome",
+    "label": "Rome",
+    "note": "Paul’s letter to the Romans",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "corinth",
+    "label": "Corinth",
+    "note": "Two letters to its church",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "galatia",
+    "label": "Galatia",
+    "note": "Letter to the Galatians",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "philippi",
+    "label": "Philippi",
+    "note": "Letter to the Philippians",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "thessalonica",
+    "label": "Thessalonica",
+    "note": "Two letters to its church",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "crete",
+    "label": "Crete",
+    "note": "Titus left to appoint elders",
+    "group": "Paul’s letters"
+   },
+   {
+    "key": "patmos",
+    "label": "Patmos",
+    "note": "John’s exile",
+    "group": "Revelation"
+   },
+   {
+    "key": "ephesus",
+    "label": "Ephesus",
+    "note": "Has left its first love",
+    "group": "Revelation"
+   },
+   {
+    "key": "smyrna",
+    "label": "Smyrna",
+    "note": "Faithful to death",
+    "group": "Revelation"
+   },
+   {
+    "key": "pergamum",
+    "label": "Pergamum",
+    "note": "Where Satan’s throne is",
+    "group": "Revelation"
+   },
+   {
+    "key": "thyatira",
+    "label": "Thyatira",
+    "note": "Tolerates Jezebel",
+    "group": "Revelation"
+   },
+   {
+    "key": "sardis",
+    "label": "Sardis",
+    "note": "Alive in name only",
+    "group": "Revelation"
+   },
+   {
+    "key": "philadelphia",
+    "label": "Philadelphia",
+    "note": "An open door",
+    "group": "Revelation"
+   },
+   {
+    "key": "laodicea",
+    "label": "Laodicea",
+    "note": "Neither hot nor cold",
+    "group": "Revelation"
+   },
+   {
+    "key": "megiddo",
+    "label": "Armageddon",
+    "note": "Har-Magedon, Rev 16:16",
+    "group": "Revelation"
    }
   ]
  },
