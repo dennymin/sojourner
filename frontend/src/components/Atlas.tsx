@@ -153,7 +153,6 @@ export default function Atlas() {
         <header>
           <div>
             <h1>Sojourner</h1>
-            <p className="soft">Where the patriarchs settled, and who came after</p>
           </div>
           <button type="button" className="btn collapse" aria-label={toggleLabel} aria-expanded={sheet !== "peek"} onClick={toggle}><span aria-hidden>{sheet === "peek" ? "▲" : "▼"}</span></button>
           <button type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" className="switch" onClick={switchTheme}>
