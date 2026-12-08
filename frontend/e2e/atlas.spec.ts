@@ -53,7 +53,7 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await page.locator(".chip").first().click();
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(277);
+  await expect(layers(page)).toHaveCount(296);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");
@@ -190,6 +190,15 @@ test("Judges and Ruth are available", async ({ page }) => {
   await page.getByRole("button", { name: /^Judges 7,/ }).click();
   await page.locator(".chip", { hasText: "Spring of Harod" }).click();
   await expect(page.locator(".card")).toContainText("three hundred");
+});
+
+test("1 Samuel is available, with the ark and David's flight", async ({ page }) => {
+  await open(page);
+  await page.locator(".books nav").getByRole("button", { name: "1 Samuel", exact: true }).click();
+  await page.getByRole("button", { name: /^1 Samuel 24,/ }).click();
+  await page.locator(".chip", { hasText: "En-gedi" }).click();
+  await expect(page.locator(".card")).toContainText("spares Saul");
+  await expect(page.locator('.walker[data-journey="j-david"]')).toBeVisible();
 });
 
 test("Acts is available, with Paul's journeys and the voyage to Rome", async ({ page }) => {

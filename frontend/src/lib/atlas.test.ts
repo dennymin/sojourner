@@ -33,7 +33,7 @@ describe("data", () => {
   });
   it("has every chapter of each indexed book", () => {
     const counts = Object.fromEntries(Object.entries(CHAPTERS).map(([b, c]) => [b, Object.keys(c).length]));
-    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Joshua: 24, Judges: 21, Ruth: 4, Matthew: 28, Mark: 16, Luke: 24, John: 21, Acts: 28 });
+    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Joshua: 24, Judges: 21, Ruth: 4, "1 Samuel": 31, Matthew: 28, Mark: 16, Luke: 24, John: 21, Acts: 28 });
   });
   it("combines chapters without duplicates", () => {
     const both = keysFor("Genesis", [2, 10]);
@@ -75,7 +75,8 @@ describe("search", () => {
     expect(search("Genesis 12:1-3")).toEqual(search("Genesis 12"));
     expect(search("Gen 11:31-12:20")).toEqual(search("Gen 11-12"));
     expect(search("GEN12")).toEqual(search("gen. 12"));
-    expect(search("Song of Solomon 1")!.size).toBe(0);
+    expect(search("Song of Solomon 1")!.has("en-gedi")).toBe(true);
+    expect(search("Song of Solomon 3")!.size).toBe(0);
   });
   it("treats single-chapter book references as verses", () => {
     expect(parseRefs("Obad 1–21")).toEqual([{ book: "obad", from: 1, to: 1 }]);
@@ -140,7 +141,7 @@ describe("walking a journey", () => {
     expect(steps.map((s) => s.west)).toEqual([false, false, false, false, false, true]);
   });
   it("starts and ends every journey where its line does", () => {
-    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob", "j-joshua", "j-gideon", "j-danites", "j-naomi", "j-paul1", "j-paul2", "j-paul3", "j-paul-rome"]);
+    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob", "j-joshua", "j-gideon", "j-danites", "j-naomi", "j-ark", "j-david", "j-paul1", "j-paul2", "j-paul3", "j-paul-rome"]);
     for (const key of JOURNEYS) {
       const lines = SHAPES[key].lines!;
       const steps = stepsOf(lines);
