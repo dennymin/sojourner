@@ -396,13 +396,15 @@ test.describe("on a phone", () => {
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "peek");
   });
 
-  test("scrolling the list doesn't move the panel", async ({ page }) => {
+  test("the books scroll on their own, without moving the panel", async ({ page }) => {
     await open(page);
-    const body = (await page.locator(".panel-body").boundingBox())!;
-    const top = () => page.locator(".panel-body").evaluate((e) => e.scrollTop);
-    await swipe(page, body.x + 60, body.y + 250, -200);
-    await expect.poll(top).toBeGreaterThan(50);
-    await swipe(page, body.x + 60, body.y + 100, 60);
+    await expect(page.locator(".panel-body > .intro")).toBeHidden();
+    const nav = (await page.locator(".books nav").boundingBox())!;
+    const top = (selector: string) => page.locator(selector).evaluate((e) => e.scrollTop);
+    await swipe(page, nav.x + 40, nav.y + nav.height - 20, -150);
+    await expect.poll(() => top(".books nav")).toBeGreaterThan(50);
+    expect(await top(".books > div")).toBe(0);
+    await swipe(page, nav.x + 40, nav.y + 30, 40);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
   });
 
