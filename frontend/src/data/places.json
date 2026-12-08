@@ -360,9 +360,9 @@
   "refs": ""
  },
  "hermon": {
-  "name": "Mount Hermon and Lebanon",
-  "description": "Hermon (Sirion, Senir) and the Lebanon ranges mark the northern edge of the land.",
-  "refs": "Deut 1:7; 3:8–9; 11:24; Josh 1:4; 11:17; Ps 133:3"
+  "name": "Mount Hermon",
+  "description": "The high snowy peak (Sirion, Senir) at the northern edge of the land; its dew is a picture of blessing.",
+  "refs": "Deut 3:8–9; 4:48; Josh 11:3, 17; 12:1, 5; 13:5, 11; Ps 133:3"
  },
  "hills": {
   "name": "Hill country of Canaan",
@@ -620,9 +620,9 @@
   "refs": "Acts 9:35; Isa 35:2"
  },
  "azotus": {
-  "name": "Azotus",
-  "description": "Old Ashdod. Philip is found here after baptizing the Ethiopian.",
-  "refs": "Acts 8:40"
+  "name": "Ashdod (Azotus)",
+  "description": "One of the five Philistine cities; the captured ark topples Dagon in its temple. As Azotus, Philip is found here after baptizing the Ethiopian.",
+  "refs": "Josh 11:22; 13:3; 15:46–47; 1 Sam 5:1–7; Acts 8:40"
  },
  "antipatris": {
   "name": "Antipatris",
@@ -988,5 +988,285 @@
   "name": "Paul to Rome",
   "description": "As a prisoner by sea: Crete, the storm, shipwreck on Malta, and on to Rome.",
   "refs": "Acts 27:1–28:16"
+ },
+ "shittim": {
+  "name": "Shittim (Abel-shittim)",
+  "description": "Israel’s last camp east of the Jordan. Israel sins with Moab at Baal Peor, and Joshua sends the two spies from here.",
+  "refs": "Num 25:1; 33:49; Josh 2:1; 3:1; Mic 6:5"
+ },
+ "adam": {
+  "name": "Adam",
+  "description": "Town up the Jordan where the waters stood in a heap so Israel could cross on dry ground.",
+  "refs": "Josh 3:16"
+ },
+ "gilgal": {
+  "name": "Gilgal",
+  "description": "Israel’s first camp in Canaan. Twelve stones from the Jordan are set up, the men are circumcised, the first Passover is kept and the manna stops.",
+  "refs": "Josh 4:19–20; 5:9–10; 9:6; 10:6–43; 14:6; 15:7; 1 Sam 11:14–15; Hos 4:15"
+ },
+ "ai": {
+  "name": "Ai",
+  "description": "Abram camps between Bethel and Ai. Israel is beaten here after Achan’s sin, then takes the city by ambush.",
+  "refs": "Gen 12:8; 13:3; Josh 7:2–8:29; 9:3; 10:1–2; 12:9"
+ },
+ "achor": {
+  "name": "Valley of Achor",
+  "description": "Achan and his household are stoned here; the prophets later promise it will become a door of hope.",
+  "refs": "Josh 7:24–26; 15:7; Isa 65:10; Hos 2:15"
+ },
+ "mt-ebal": {
+  "name": "Mount Ebal",
+  "description": "Joshua builds an altar and writes the law on stones; the curses are read toward it.",
+  "refs": "Deut 11:29; 27:4–13; Josh 8:30–35"
+ },
+ "mt-gerizim": {
+  "name": "Mount Gerizim",
+  "description": "Half the tribes stand on it for the blessings. Jotham later shouts his fable from its top.",
+  "refs": "Deut 11:29; 27:12; Josh 8:33; Judg 9:7"
+ },
+ "gibeon": {
+  "name": "Gibeon",
+  "description": "The Gibeonites trick Israel into a treaty. When five kings attack them, Joshua comes to their aid and the sun stands still.",
+  "refs": "Josh 9:3–27; 10:1–14; 11:19; 18:25; 21:17; 2 Sam 2:12–17; 1 Kgs 3:4–5"
+ },
+ "beth-horon": {
+  "name": "Beth-horon",
+  "description": "The pass where the five kings flee and Yahweh throws down great hailstones.",
+  "refs": "Josh 10:10–11; 16:3–5; 18:13–14; 21:22"
+ },
+ "aijalon": {
+  "name": "Aijalon",
+  "description": "“Sun, stand still on Gibeon; and you, moon, in the valley of Aijalon.”",
+  "refs": "Josh 10:12; 19:42; 21:24; 1 Sam 14:31"
+ },
+ "makkedah": {
+  "name": "Makkedah",
+  "description": "The five kings hide in a cave here and are put to death.",
+  "refs": "Josh 10:10–28; 12:16; 15:41"
+ },
+ "azekah": {
+  "name": "Azekah",
+  "description": "The rout of the five kings reaches here. Later Goliath’s army camps nearby.",
+  "refs": "Josh 10:10–11; 15:35; 1 Sam 17:1; Jer 34:7"
+ },
+ "libnah": {
+  "name": "Libnah",
+  "description": "Taken on Joshua’s southern campaign; later a Levite city.",
+  "refs": "Josh 10:29–32; 12:15; 15:42; 21:13; 2 Kgs 19:8"
+ },
+ "lachish": {
+  "name": "Lachish",
+  "description": "One of the five kings’ cities, taken on the second day. Later Judah’s second city, besieged by Sennacherib.",
+  "refs": "Josh 10:3–35; 12:11; 15:39; 2 Kgs 18:14–17; Jer 34:7"
+ },
+ "eglon": {
+  "name": "Eglon",
+  "description": "One of the five kings’ cities, taken in a day.",
+  "refs": "Josh 10:3–37; 12:12; 15:39"
+ },
+ "jarmuth": {
+  "name": "Jarmuth",
+  "description": "One of the five kings’ cities.",
+  "refs": "Josh 10:3–23; 12:11; 15:35"
+ },
+ "debir": {
+  "name": "Debir (Kiriath-sepher)",
+  "description": "Taken by Joshua; later won by Othniel for Caleb’s daughter Achsah.",
+  "refs": "Josh 10:38–39; 11:21; 12:13; 15:15–17; 21:15; Judg 1:11–13"
+ },
+ "gezer": {
+  "name": "Gezer",
+  "description": "Its king falls trying to help Lachish. Pharaoh later gives it to Solomon.",
+  "refs": "Josh 10:33; 12:12; 16:3, 10; 21:21; 1 Kgs 9:15–17"
+ },
+ "merom": {
+  "name": "Waters of Merom",
+  "description": "The northern kings gather here under Jabin of Hazor and are routed.",
+  "refs": "Josh 11:5–7"
+ },
+ "hazor": {
+  "name": "Hazor",
+  "description": "Head of the northern kingdoms; Joshua burns it. Later Jabin of Hazor oppresses Israel, and Solomon rebuilds it.",
+  "refs": "Josh 11:1–13; 12:19; 19:36; Judg 4:2; 1 Kgs 9:15"
+ },
+ "shiloh": {
+  "name": "Shiloh",
+  "description": "The tabernacle is set up here and the remaining land is divided by lot. Later Samuel grows up here.",
+  "refs": "Josh 18:1–10; 19:51; 21:2; 22:9–12; Judg 21:19; 1 Sam 1–4; Jer 7:12"
+ },
+ "timnath-serah": {
+  "name": "Timnath-serah",
+  "description": "Joshua’s own town in Ephraim, where he is buried.",
+  "refs": "Josh 19:50; 24:30; Judg 2:9"
+ },
+ "kiriath-jearim": {
+  "name": "Kiriath-jearim",
+  "description": "A Gibeonite town on Judah’s border. The ark later rests here twenty years.",
+  "refs": "Josh 9:17; 15:9–10, 60; 18:14–15; 1 Sam 7:1–2; 1 Chr 13:5–6"
+ },
+ "beth-shemesh": {
+  "name": "Beth-shemesh",
+  "description": "Border town of Judah. The ark comes back here from the Philistines on a cart.",
+  "refs": "Josh 15:10; 21:16; 1 Sam 6:9–20; 2 Kgs 14:11"
+ },
+ "gath": {
+  "name": "Gath",
+  "description": "Philistine city where the giant Anakim remained; home of Goliath.",
+  "refs": "Josh 11:22; 13:3; 1 Sam 5:8; 17:4; 21:10; 27:2–4"
+ },
+ "ekron": {
+  "name": "Ekron",
+  "description": "Philistine city on Judah’s northern border.",
+  "refs": "Josh 13:3; 15:11, 45–46; 19:43; 1 Sam 5:10; 2 Kgs 1:2"
+ },
+ "ashkelon": {
+  "name": "Ashkelon",
+  "description": "Philistine city on the coast.",
+  "refs": "Josh 13:3; Judg 14:19; 2 Sam 1:20; Amos 1:8"
+ },
+ "dor": {
+  "name": "Dor",
+  "description": "Coastal city whose king joins the northern alliance; Manasseh cannot drive out its people.",
+  "refs": "Josh 11:2; 12:23; 17:11; 1 Kgs 4:11"
+ },
+ "megiddo": {
+  "name": "Megiddo",
+  "description": "Canaanite city guarding the pass into the Jezreel valley; site of great battles, and of “Armageddon”.",
+  "refs": "Josh 12:21; 17:11; Judg 5:19; 1 Kgs 9:15; 2 Kgs 23:29–30; Rev 16:16"
+ },
+ "beth-shean": {
+  "name": "Beth-shean",
+  "description": "Canaanite city with iron chariots that Manasseh cannot take. The Philistines hang Saul’s body on its wall.",
+  "refs": "Josh 17:11–16; 1 Sam 31:10–12"
+ },
+ "kedesh": {
+  "name": "Kedesh",
+  "description": "City of refuge in Galilee; home of Barak.",
+  "refs": "Josh 12:22; 19:37; 20:7; 21:32; Judg 4:6–10"
+ },
+ "bezer": {
+  "name": "Bezer",
+  "description": "City of refuge on the plateau east of the Dead Sea.",
+  "refs": "Deut 4:43; Josh 20:8; 21:36"
+ },
+ "ramoth-gilead": {
+  "name": "Ramoth-gilead",
+  "description": "City of refuge in Gilead. Ahab dies fighting for it, and Jehu is anointed here.",
+  "refs": "Deut 4:43; Josh 20:8; 21:38; 1 Kgs 22:3–37; 2 Kgs 9:1–14"
+ },
+ "golan": {
+  "name": "Golan",
+  "description": "City of refuge in Bashan.",
+  "refs": "Deut 4:43; Josh 20:8; 21:27"
+ },
+ "heshbon": {
+  "name": "Heshbon",
+  "description": "Sihon’s capital, taken by Israel before the crossing; later a Levite city.",
+  "refs": "Num 21:25–34; 32:3, 37; Deut 1:4; 2:24–30; 3:2–6; 4:46; 29:7; Josh 9:10; 12:2–5; 13:10–27; 21:39"
+ },
+ "bashan": {
+  "name": "Bashan",
+  "description": "Og’s kingdom of sixty walled cities, given to half of Manasseh; famous for its oaks and cattle.",
+  "refs": "Num 21:33; 32:33; Deut 1:4; 3:1–14; 4:43–47; 29:7; 32:14; 33:22; Josh 9:10; 12:4–5; 13:11–30; 17:1–5; 20:8; 21:6, 27; 22:7; Ps 22:12"
+ },
+ "arnon": {
+  "name": "Arnon",
+  "description": "Gorge that formed Moab’s northern border and the southern edge of Israel’s land east of the Jordan.",
+  "refs": "Num 21:13–28; 22:36; Deut 2:24, 36; 3:8–16; 4:48; Josh 12:1–2; 13:9, 16"
+ },
+ "jabbok": {
+  "name": "Jabbok",
+  "description": "Jacob wrestles with God at its ford. It bounded the Ammonites and Sihon’s land.",
+  "refs": "Gen 32:22; Num 21:24; Deut 2:37; 3:16; Josh 12:2"
+ },
+ "lebanon": {
+  "name": "Lebanon",
+  "description": "The mountains on the northern horizon of the promised land, famous for cedars.",
+  "refs": "Deut 1:7; 3:25; 11:24; Josh 1:4; 9:1; 11:17; 12:7; 13:5–6; 1 Kgs 5:6"
+ },
+ "carmel": {
+  "name": "Mount Carmel",
+  "description": "The ridge on Asher’s border. Elijah later faces the prophets of Baal on it.",
+  "refs": "Josh 12:22; 19:26; 1 Kgs 18:19–46"
+ },
+ "tabor": {
+  "name": "Mount Tabor",
+  "description": "Landmark where three tribes met; Barak gathers his army on it.",
+  "refs": "Josh 19:12–34; Judg 4:6–14; Ps 89:12"
+ },
+ "jezreel-valley": {
+  "name": "Valley of Jezreel",
+  "description": "The broad valley whose Canaanites had iron chariots; later a battlefield.",
+  "refs": "Josh 17:16; Judg 6:33; Hos 1:5"
+ },
+ "t-reuben": {
+  "name": "Tribe of Reuben",
+  "description": "The land allotted to Reuben. Borders here are approximate.",
+  "refs": "Num 32:1–38; 34:14; Deut 3:12–16; 29:8; Josh 1:12–15; 12:6; 13:8, 15–23; 14:3; 18:7; 20:8; 21:7, 36; 22"
+ },
+ "t-gad": {
+  "name": "Tribe of Gad",
+  "description": "The land allotted to Gad. Borders here are approximate.",
+  "refs": "Num 32:1–38; 34:14; Deut 3:12–16; 29:8; Josh 1:12–15; 12:6; 13:8, 24–28; 14:3; 18:7; 20:8; 21:7, 38; 22"
+ },
+ "t-manasseh-east": {
+  "name": "Tribe of Manasseh (east)",
+  "description": "The land allotted to Manasseh (east). Borders here are approximate.",
+  "refs": "Num 32:33, 39–42; 34:14; Deut 3:13–15; 29:8; Josh 1:12–15; 12:6; 13:8, 29–31; 14:3; 17:1–6; 18:7; 20:8; 21:6, 27; 22"
+ },
+ "t-judah": {
+  "name": "Tribe of Judah",
+  "description": "The land allotted to Judah. Borders here are approximate.",
+  "refs": "Num 34:19; Deut 34:2; Josh 11:21; 14:6–15; 15; 18:5, 11, 14; 19:1, 9; 20:7; 21:9–11"
+ },
+ "t-simeon": {
+  "name": "Tribe of Simeon",
+  "description": "The land allotted to Simeon. Borders here are approximate.",
+  "refs": "Num 34:20; Josh 19:1–9; 21:9"
+ },
+ "t-benjamin": {
+  "name": "Tribe of Benjamin",
+  "description": "The land allotted to Benjamin. Borders here are approximate.",
+  "refs": "Num 34:21; Josh 18:11–28; 21:17–18"
+ },
+ "t-dan": {
+  "name": "Tribe of Dan",
+  "description": "The land allotted to Dan. Borders here are approximate.",
+  "refs": "Num 34:22; Josh 19:40–48; 21:23–24"
+ },
+ "t-ephraim": {
+  "name": "Tribe of Ephraim",
+  "description": "The land allotted to Ephraim. Borders here are approximate.",
+  "refs": "Num 34:24; Deut 34:2; Josh 16:5–10; 17:8–10, 15–18; 19:50; 20:7; 21:20–22; 24:30, 33"
+ },
+ "t-manasseh-west": {
+  "name": "Tribe of Manasseh (west)",
+  "description": "The land allotted to Manasseh (west). Borders here are approximate.",
+  "refs": "Num 34:23; Deut 34:2; Josh 16:9; 17:1–18; 21:5, 25"
+ },
+ "t-issachar": {
+  "name": "Tribe of Issachar",
+  "description": "The land allotted to Issachar. Borders here are approximate.",
+  "refs": "Num 34:26; Josh 17:10–11; 19:17–23; 21:6, 28–29"
+ },
+ "t-zebulun": {
+  "name": "Tribe of Zebulun",
+  "description": "The land allotted to Zebulun. Borders here are approximate.",
+  "refs": "Num 34:25; Josh 19:10–16; 21:7, 34–35"
+ },
+ "t-asher": {
+  "name": "Tribe of Asher",
+  "description": "The land allotted to Asher. Borders here are approximate.",
+  "refs": "Num 34:27; Josh 17:10–11; 19:24–31; 21:6, 30–31"
+ },
+ "t-naphtali": {
+  "name": "Tribe of Naphtali",
+  "description": "The land allotted to Naphtali. Borders here are approximate.",
+  "refs": "Num 34:28; Deut 34:2; Josh 19:32–39; 20:7; 21:6, 32"
+ },
+ "j-joshua": {
+  "name": "Joshua’s campaigns",
+  "description": "Across the Jordan to Gilgal and Jericho, up to Ai and the altar on Mount Ebal, then south with Gibeon’s rescue through the Shephelah to Hebron and Debir, and north to Merom and Hazor.",
+  "refs": "Josh 3–11"
  }
 }

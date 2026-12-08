@@ -49,6 +49,16 @@ describe("regions", () => {
     asia: ["ephesus", "miletus", "troas", "assos", "thyatira", "adramyttium"],
     galatia: ["pisidian-antioch", "iconium", "lystra", "derbe"],
     cilicia: ["tarsus"],
+    "t-benjamin": ["jericho", "jerusalem", "gibeon", "bethel", "ai", "ramah"],
+    "t-ephraim": ["shechem", "shiloh", "timnath-serah"],
+    "t-judah": ["hebron", "lachish", "debir", "azekah", "bethlehem"],
+    "t-simeon": ["beersheba"],
+    "t-dan": ["aijalon"],
+    "t-naphtali": ["hazor", "kedesh"],
+    "t-zebulun": ["nazareth"],
+    "t-gad": ["mahanaim", "ramoth-gilead"],
+    "t-reuben": ["heshbon", "bezer"],
+    "t-manasseh-east": ["golan"],
     hittite: ["hattusa", "carchemish"], neohittite: ["carchemish", "hamath"],
   }))("%s contains its places", (region, places) => {
     for (const p of places) expect(inRegion(p, region), p).toBe(true);
