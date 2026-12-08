@@ -212,6 +212,16 @@ test("a hovered card goes away when its list entry is filtered out", async ({ pa
   await expect(page.locator(".card h2", { hasText: "Beer-lahai-roi" })).toHaveCount(0);
 });
 
+test("the note about approximate borders stays in view while the list scrolls", async ({ page }) => {
+  await open(page);
+  await tab(page, "Legend").click();
+  const footer = page.locator(".panel footer");
+  for (const top of [0, 100000]) {
+    await page.locator(".panel-body").evaluate((el, y) => el.scrollTo(0, y), top);
+    await expect(footer).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("works without WebGL", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;

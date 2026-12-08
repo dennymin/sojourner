@@ -70,7 +70,8 @@ p { margin: 0; }
 .panel section h2 { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; }
 .panel section h2 span, .bar { display: flex; flex-wrap: wrap; gap: 5px; }
 .panel h3 { margin: 8px 0 4px; font-size: 13px; font-weight: 600; color: var(--soft); }
-.panel footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); }
+/* Stays in view below the scrolling list. */
+.panel footer { flex: none; padding: 8px 16px 10px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.4; }
 .btn { border: 1px solid var(--rule); border-radius: 6px; background: var(--accent-soft); padding: 4px 10px; font-size: 12px; }
 .btn:hover, .chip.hl { border-color: var(--hl); }
 .btn.mini { padding: 1px 8px; background: transparent; font-weight: 400; }
@@ -151,6 +152,7 @@ details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
   .panel { position: absolute; inset: auto 0 0; background: var(--bg); z-index: 5; height: var(--sheet); border-left: 0; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; box-shadow: 0 -4px 16px rgb(0 0 0 / .12); overflow: hidden; transition: height .2s ease-out; }
   .app[data-dragging] .panel { transition: none; }
   .app[data-sheet="peek"]:not([data-dragging]) .panel-body { visibility: hidden; }
+  .app[data-sheet="peek"] .panel footer { display: none; }
   .panel-top { padding: 0 16px 10px; touch-action: none; user-select: none; cursor: grab; }
   .grip { display: grid; place-items: center; width: 100%; height: 26px; padding: 0; border: 0; background: none; cursor: inherit; }
   .grip span { width: 44px; height: 5px; border-radius: 999px; background: var(--soft); }

@@ -266,8 +266,8 @@ export default function Atlas() {
             </div>
           </>
         )}
-        <footer className="soft">Regions, borders and routes are approximate. The base map shows today’s coastlines, lakes and reservoirs.</footer>
         </div>
+        <footer className="soft">Regions, borders and routes are approximate. The base map shows today’s coastlines, lakes and reservoirs.</footer>
       </aside>
     </div>
   );
