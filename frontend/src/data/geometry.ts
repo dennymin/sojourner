@@ -155,6 +155,10 @@ const CARMEL_JUDAH: LngLat = [35.13, 31.425];
 const EN_GEDI: LngLat = [35.39, 31.46];
 const ZIKLAG: LngLat = [34.68, 31.38];
 
+// 2 Samuel
+const AROER: LngLat = [35.735, 31.471];
+const DAN: LngLat = [35.652, 33.249];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -212,13 +216,27 @@ export const SHAPES: Record<string, Shape> = {
   },
   "j-ark": {
     color: "amber", dash: "dotted", label: "The ark",
-    lines: [[EBENEZER, ASHDOD, GATH, EKRON, BETH_SHEMESH, KIRIATH_JEARIM]],
+    lines: [[EBENEZER, ASHDOD, GATH, EKRON, BETH_SHEMESH, KIRIATH_JEARIM, [35.17, 31.79], JERUSALEM]],
   },
   "j-david": {
     color: "purple", dash: "dashed", label: "David",
     lines: [[
       GIBEAH, [35.233, 31.853], NOB, GATH, ADULLAM, [35.25, 31.72], [35.5, 31.82], [35.75, 31.6], [35.75, 31.4],
       [35.75, 31.6], [35.5, 31.82], [35.25, 31.72], KEILAH, ZIPH, MAON, EN_GEDI, CARMEL_JUDAH, ZIPH, GATH, ZIKLAG,
+    ]],
+  },
+  "j-absalom": {
+    color: "purple", dash: "dotted", label: "David flees",
+    lines: [
+      [JERUSALEM, [35.244, 31.778], [35.3, 31.8], [35.45, 31.85], [35.55, 31.87], [35.6, 32.0], MAHANAIM],
+      [MAHANAIM, [35.6, 32.0], [35.55, 31.87], GILGAL, [35.35, 31.83], JERUSALEM],
+    ],
+  },
+  "j-census": {
+    color: "earth", dash: "dashed", label: "The census",
+    lines: [[
+      JERUSALEM, [35.45, 31.83], [35.6, 31.75], AROER, [35.78, 31.95], [35.75, 32.3], [35.65, 32.7], [35.62, 33.0], DAN,
+      SIDON, TYRE, [35.15, 32.9], [35.05, 32.6], [34.98, 32.2], [34.95, 31.8], BEERSHEBA, HEBRON, JERUSALEM,
     ]],
   },
   "j-paul1": {
@@ -295,7 +313,7 @@ export const SHAPES: Record<string, Shape> = {
   succoth: city(...SUCCOTH, "Succoth", { minZoom: 7, uncertain: "Usually identified with Tell Deir Alla." }),
   "el-elohe-israel": city(35.286, 32.209, "El-Elohe-Israel", { color: "rust", marker: "altar", minZoom: 8, uncertain: "The altar's exact spot near Shechem is unknown." }),
   samaria: city(35.19, 32.276, "Samaria", { minZoom: 6 }),
-  dan: city(35.652, 33.249, "Dan"),
+  dan: city(...DAN, "Dan"),
   damascus: city(...DAMASCUS, "Damascus"),
   haran: city(...HARAN, "Haran"),
   carchemish: city(38.016, 36.83, "Carchemish"),
@@ -397,6 +415,16 @@ export const SHAPES: Record<string, Shape> = {
   "en-gedi": city(...EN_GEDI, "En-gedi", { minZoom: 7 }),
   ziklag: city(...ZIKLAG, "Ziklag", { minZoom: 7, uncertain: "Site debated; Tel Sera and Khirbet a-Ra'i are proposed." }),
   besor: { color: "blue", dash: "dashed", label: "Brook Besor", minZoom: 8, lines: [[[34.85, 31.15], [34.62, 31.27], [34.42, 31.37], [34.33, 31.45]]] },
+
+  // 2 Samuel
+  "rephaim-valley": { color: "earth", point: [35.2, 31.755], marker: "none", label: "Valley of Rephaim", minZoom: 10 },
+  zobah: { color: "earth", point: [36.3, 34.0], marker: "none", label: "Zobah", minZoom: 6, uncertain: "An Aramean kingdom, probably in the Beqaa valley; its extent is unknown." },
+  rabbah: city(35.934, 31.954, "Rabbah", { minZoom: 7 }),
+  geshur: { color: "earth", point: [35.72, 32.85], marker: "none", label: "Geshur", minZoom: 7, uncertain: "A small kingdom east of the Sea of Galilee; its borders are unknown." },
+  tekoa: city(35.215, 31.636, "Tekoa", { minZoom: 8 }),
+  "forest-ephraim": { color: "earth", point: [35.72, 32.27], marker: "none", label: "Forest of Ephraim", minZoom: 8, uncertain: "Somewhere in Gilead near Mahanaim; the site is unknown." },
+  "abel-beth-maacah": city(35.58, 33.258, "Abel-beth-maacah", { minZoom: 8 }),
+  aroer: city(...AROER, "Aroer", { minZoom: 8 }),
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),

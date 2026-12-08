@@ -13,10 +13,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Joshua | #26 | Only towns with events or lasting importance; the long boundary lists in chapters 13–19 aren't mapped town by town. Tribal borders are approximate. |
 | Judges, Ruth | #27 | Bochim, Lehi, the rock of Etam, Karkor and the rock of Rimmon have no agreed site and are left out. Ibzan’s Bethlehem (Judg 12:8–10) may be the one in Zebulun, so it isn't highlighted. |
 | 1 Samuel | #28 | Ramathaim-zophim, Naioth and Ramah are all shown as Ramah. Mizpeh of Moab (22:3), the hill of Hachilah, Horesh and the Ziklag raids' towns (30:27–31) aren't mapped. Aphek here is the coastal one later called Antipatris. |
+| 2 Samuel | #29 | Zion and the city of David are shown as Jerusalem. Bahurim, Lo-debar, Helam, Tob, Maacah and the King’s Valley aren't mapped: their sites are unknown or too close to Jerusalem to show apart. The mighty men's home towns (ch. 23) aren't highlighted. |
 
 ## Not yet indexed
 
-2 Samuel through Malachi, and Romans through Revelation.
+1 Kings through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 
@@ -33,6 +34,9 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Timnah:** Samson’s, on Judah’s border; another in the hill country (Gen 38)
 - **Moreh:** the hill by the Jezreel valley (Judg 7); the oak of Moreh is at Shechem (Gen 12:6)
 - **Aphek:** the coastal one (Antipatris) in 1 Sam 4 and 29; others in Asher (Josh 19:30) and east of Galilee (1 Kgs 20)
+- **Geshur:** the Aramean kingdom (2 Sam 3, 13); the Geshurites near Philistia (Josh 13:2; 1 Sam 27:8) are another people
+- **Aroer:** on the Arnon; others near Rabbah (Josh 13:25), in Judah (1 Sam 30:28) and maybe Judg 11:33
+- **Rabbah:** of the Ammonites; another in Judah (Josh 15:60)
 - **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 
