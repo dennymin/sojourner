@@ -43,6 +43,15 @@ const release = (d: Drag, t: number) =>
   settle(d.startHeight + d.startY - d.y, t - d.t > 80 ? 0 : d.velocity, window.innerHeight);
 
 /** Makes the bottom panel draggable by its top edge, or by pulling down its list from the top. */
+/** Whether the list under the finger, or the panel around it, is scrolled down from its top. */
+function scrolledDown(target: EventTarget | null, root: HTMLElement): boolean {
+  for (let n = target instanceof Element ? target : null; n; n = n.parentElement) {
+    if (n.scrollTop > 0) return true;
+    if (n === root) break;
+  }
+  return false;
+}
+
 export function useSheet(sheet: Sheet, setSheet: (s: Sheet) => void, body: RefObject<HTMLElement | null>) {
   const [dragHeight, setDragHeight] = useState<number | null>(null);
   const drag = useRef<{ id: number; active: boolean; d: Drag } | null>(null);
@@ -57,7 +66,7 @@ export function useSheet(sheet: Sheet, setSheet: (s: Sheet) => void, body: RefOb
     let pull: { x: number; d: Drag; active: boolean } | null = null;
     const start = (e: TouchEvent) => {
       pull = null;
-      if (e.touches.length !== 1 || el.scrollTop > 0 || !window.matchMedia(SHEET_QUERY).matches) return;
+      if (e.touches.length !== 1 || scrolledDown(e.target, el) || !window.matchMedia(SHEET_QUERY).matches) return;
       const { clientX, clientY } = e.touches[0];
       pull = { x: clientX, d: begin(clientY, e.timeStamp, el.parentElement!.getBoundingClientRect().height), active: false };
     };

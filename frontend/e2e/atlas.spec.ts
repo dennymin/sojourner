@@ -222,6 +222,23 @@ test("the note about approximate borders stays in view while the list scrolls", 
   }
 });
 
+test("the books and the chapters scroll on their own", async ({ page }) => {
+  await open(page);
+  await page.locator(".books nav").getByRole("button", { name: "Acts", exact: true }).click();
+  const scrolled = (selector: string) => page.locator(selector).evaluate((e) => e.scrollTop);
+  await page.locator(".books nav").hover();
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => scrolled(".books nav")).toBeGreaterThan(100);
+  expect(await scrolled(".books > div")).toBe(0);
+  expect(await scrolled(".panel-body")).toBe(0);
+  await expect(page.locator(".tabs")).toBeInViewport();
+  await page.locator(".books > div").hover();
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => scrolled(".books > div")).toBeGreaterThan(50);
+  await page.locator(".books nav").getByRole("button", { name: "Revelation", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.locator(".books nav").getByRole("button", { name: "Revelation", exact: true })).toBeInViewport();
+});
+
 test("works without WebGL", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
