@@ -123,14 +123,12 @@ details { padding: 4px 0; }
 summary { cursor: pointer; }
 details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
 .books { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: start; }
-/* On the Books tab the books and the chapters scroll on their own, under a fixed intro.
-   Phones drop the intro to give the two columns room; short screens (a phone on its side)
-   keep one scrolling list, as the half-open panel leaves the columns almost no height. */
-@media not (max-height: 500px) {
-  .panel-body[data-tab="books"] { overflow: hidden; }
-  .panel-body[data-tab="books"] > .books { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
-  .books > * { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
-}
+/* On the Books tab the books and the chapters always scroll on their own, under a fixed intro,
+   at any window size: the atlas is often used beside a Bible app in split screen.
+   Phones and short windows drop the intro to give the two columns room. */
+.panel-body[data-tab="books"] { overflow: hidden; }
+.panel-body[data-tab="books"] > .books { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.books > * { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
 .book { display: block; width: 100%; text-align: left; background: none; color: inherit; font: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 6px; padding: 3px 7px; font-size: 13px; }
 .book:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .book:disabled { color: var(--soft); opacity: .6; cursor: default; }
@@ -145,7 +143,7 @@ details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
 /* Where the open details would run under the Selected bubble, start them below it. */
 @media (max-width: 1000px) { .card { top: 58px; } }
 
-@media (max-width: 800px), (max-height: 500px) {
+@media (max-width: 800px), (max-height: 500px) and (pointer: coarse) {
   /* The panel slides over a map that fills the screen, so moving it never moves the map. */
   html, body { overflow: hidden; overscroll-behavior: none; }
   /* Heights match the stops in useSheet.ts. */
@@ -169,4 +167,10 @@ details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
   .card { max-height: calc(100% - var(--sheet) - 68px); overflow-y: auto; }
   .panel-body[data-tab="books"] > .intro { display: none; }
   .btn, .chapters button, .book, .fold { min-height: 34px; }
+  /* A phone on its side leaves the panel little height: keep the lists as much of it as possible. */
+  @media (max-height: 500px) {
+    .app:not([data-sheet="full"]) .panel footer { display: none; }
+    .grip { height: 18px; }
+    .panel-body { padding-top: 6px; padding-bottom: 8px; gap: 8px; }
+  }
 }
