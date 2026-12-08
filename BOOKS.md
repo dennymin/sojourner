@@ -15,10 +15,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | 1 Samuel | #28 | Ramathaim-zophim, Naioth and Ramah are all shown as Ramah. Mizpeh of Moab (22:3), the hill of Hachilah, Horesh and the Ziklag raids' towns (30:27–31) aren't mapped. Aphek here is the coastal one later called Antipatris. |
 | 2 Samuel | #29 | Zion and the city of David are shown as Jerusalem. Bahurim, Lo-debar, Helam, Tob, Maacah and the King’s Valley aren't mapped: their sites are unknown or too close to Jerusalem to show apart. The mighty men's home towns (ch. 23) aren't highlighted. |
 | 1 Kings | #30 | Gihon and En-rogel are shown as Jerusalem. Ophir, Sheba and Tarshish lie off the map. Solomon’s district towns (ch. 4) that have no agreed site, Gibbethon, Tiphsah and Tishbe aren't mapped. Jezreel the town is now apart from the valley; 1 Sam 29 and 2 Sam 4 moved to the town. The Hittite Empire card no longer cites 1 Kings 10:29 or 2 Kings 7:6: those are the Neo-Hittite kingdoms. |
+| 2 Kings | #31 | The Gilgal of 2 Kgs 2:1 and 4:38 is probably a hill-country town near Bethel, not Joshua’s camp, so it isn't highlighted. Halah, Habor, Sepharvaim, Avva, Hena, Ivvah, Rezeph, Telassar, Kir, Sela, Ibleam and Gur have uncertain sites and aren't mapped. Ethiopia (Cush) lies off the map. The mountains of Ararat (Gen 8:4) were missing from Genesis and are now added. |
 
 ## Not yet indexed
 
-2 Kings through Malachi, and Romans through Revelation.
+1 Chronicles through Malachi (apart from Ruth), and Romans through Revelation.
 
 ## Same names, different places
 
@@ -40,6 +41,7 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Rabbah:** of the Ammonites; another in Judah (Josh 15:60)
 - **Jezreel:** the town by the valley (1 Kgs 18, 21); Ahinoam's Jezreel is in Judah (Josh 15:56; 1 Sam 25:43)
 - **Aphek:** see above; the Aphek of 1 Kgs 20 is east of Galilee, its own card
+- **Riblah:** on the Orontes (2 Kgs 23, 25); the Riblah on Canaan’s border (Num 34:11) may be another
 - **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 

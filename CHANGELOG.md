@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **2 Kings:** All 25 chapters, with 8 new places, among them Dothan, Kir-hareseth, Gozan, Riblah and the mountains of Ararat, which also appear in Genesis 8. Three new routes: Jehu's ride, Israel's exile to Assyria and Judah's exile to Babylon. ([#31](https://github.com/dennymin/sojourner/pull/31))
 - **1 Kings:** All 22 chapters, with 8 new places, among them Tirzah, Jezreel, Ezion-geber, the brook Cherith and Abel-meholah. Elijah's journey from Cherith to Horeb is a new route. The town of Jezreel is now separate from its valley. ([#30](https://github.com/dennymin/sojourner/pull/30))
 - **2 Samuel:** All 24 chapters, with 8 new places, among them Rabbah, Geshur, Tekoa and Abel-beth-maacah. Two new routes follow David fleeing Absalom and Joab's census, and the ark's journey now ends in Jerusalem. ([#29](https://github.com/dennymin/sojourner/pull/29))
 - **1 Samuel:** All 31 chapters, with 15 new places, among them Michmash, the valley of Elah, Adullam, En-gedi, Ziklag and Mount Gilboa. Two new routes follow the ark's journey through Philistia and David's flight from Saul. Aphek and Antipatris are now one card, and the Amalekites appear from Exodus onward. ([#28](https://github.com/dennymin/sojourner/pull/28))
