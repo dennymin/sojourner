@@ -134,6 +134,12 @@
     "group": null
    },
    {
+    "key": "j-return",
+    "label": "Return from exile",
+    "note": "Babylon and Susa to Jerusalem",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -1170,6 +1176,29 @@
   ]
  },
  {
+  "title": "Ezra, Nehemiah and Esther",
+  "items": [
+   {
+    "key": "persia",
+    "label": "Persia",
+    "note": "Cyrus sends the exiles home",
+    "group": "Persia"
+   },
+   {
+    "key": "susa",
+    "label": "Susa (Shushan)",
+    "note": "Nehemiah and Esther",
+    "group": "Persia"
+   },
+   {
+    "key": "ecbatana",
+    "label": "Ecbatana",
+    "note": "Cyrus’s decree found",
+    "group": "Persia"
+   }
+  ]
+ },
+ {
   "title": "Gospels",
   "items": [
    {
@@ -1455,7 +1484,7 @@
    },
    {
     "key": "lydda",
-    "label": "Lydda",
+    "label": "Lydda (Lod)",
     "note": "Aeneas healed",
     "group": "Judea and Syria"
    },

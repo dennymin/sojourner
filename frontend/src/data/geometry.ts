@@ -173,6 +173,9 @@ const RIBLAH: LngLat = [36.55, 34.45];
 const GOZAN: LngLat = [40.04, 36.83];
 const NINEVEH: LngLat = [43.153, 36.359];
 
+// Ezra, Nehemiah and Esther
+const SUSA: LngLat = [48.257, 32.19];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -277,6 +280,16 @@ export const SHAPES: Record<string, Shape> = {
       JERUSALEM, [35.3, 32.3], [35.55, 32.8], [35.75, 33.1], DAMASCUS, RIBLAH, [36.75, 35.13], [37.15, 36.2], [38.0, 36.3],
       [39.0, 35.95], [40.15, 34.75], [41.5, 34.4], [43.0, 33.4], BABYLON,
     ]],
+  },
+  "j-return": {
+    color: "green", dash: "dashed", label: "Return from exile",
+    lines: [
+      [SUSA, [47.5, 32.5], [46.5, 32.6], [45.5, 32.6], BABYLON],
+      [
+        BABYLON, [43.0, 33.4], [41.5, 34.4], [40.15, 34.75], [39.0, 35.95], [38.0, 36.3], [37.15, 36.2], [36.75, 35.13],
+        RIBLAH, DAMASCUS, [35.75, 33.1], [35.55, 32.8], [35.3, 32.3], JERUSALEM,
+      ],
+    ],
   },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
@@ -488,6 +501,11 @@ export const SHAPES: Record<string, Shape> = {
   // Chronicles
   tadmor: city(38.268, 34.551, "Tadmor", { minZoom: 5 }),
   mareshah: city(34.898, 31.593, "Mareshah", { minZoom: 9 }),
+
+  // Ezra, Nehemiah and Esther
+  persia: { color: "earth", point: [48.7, 30.4], marker: "none", label: "Persia →", uncertain: "Persia proper (Fars) lies east of the map; the label points toward it." },
+  susa: city(...SUSA, "Susa", { minZoom: 5 }),
+  ecbatana: city(48.515, 34.806, "Ecbatana", { minZoom: 5 }),
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
