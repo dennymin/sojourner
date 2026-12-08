@@ -210,7 +210,7 @@ export default function Atlas() {
           </>
         ) : (
           <>
-            <p className="soft">Choose one or more books to highlight every place they name, then pick chapters to narrow them down. Choosing a book again removes it and its chapters.</p>
+            <p className="soft intro">Choose one or more books to highlight every place they name, then pick chapters to narrow them down. Choosing a book again removes it and its chapters.</p>
             <div className="books">
               <nav aria-label="Books">
                 {BOOKS.map((g) => (

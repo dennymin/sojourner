@@ -50,7 +50,6 @@ Watch for these when indexing. The better-known site keeps the plain name.
 
 ## Open questions
 
-- Split scrolling of books and chapters is desktop-only (wider than 800px and taller than 500px), because it was too cramped on phones.
 
 - The Pentateuch has no Exodus route, and Mount Nebo, Rephidim and the wilderness camps aren't on the map yet.
 - Two browser tests have failed once each and passed on rerun ("every visit starts over…" and "loading is a plain screen", the second with "Unexpected end of JSON input"). Worth a look if they keep coming back.

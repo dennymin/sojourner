@@ -124,8 +124,9 @@ summary { cursor: pointer; }
 details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
 .books { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: start; }
 /* On the Books tab the books and the chapters scroll on their own, under a fixed intro.
-   Phones keep one scrolling list: their panel is too short to split. */
-@media not ((max-width: 800px) or (max-height: 500px)) {
+   Phones drop the intro to give the two columns room; short screens (a phone on its side)
+   keep one scrolling list, as the half-open panel leaves the columns almost no height. */
+@media not (max-height: 500px) {
   .panel-body[data-tab="books"] { overflow: hidden; }
   .panel-body[data-tab="books"] > .books { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
   .books > * { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
@@ -166,5 +167,6 @@ details p { padding: 6px 0; font-size: 13px; color: var(--soft); }
   .collapse { display: block; min-height: 30px; }
   .panel header > div { min-width: 0; }
   .card { max-height: calc(100% - var(--sheet) - 68px); overflow-y: auto; }
+  .panel-body[data-tab="books"] > .intro { display: none; }
   .btn, .chapters button, .book, .fold { min-height: 34px; }
 }
