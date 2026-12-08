@@ -135,7 +135,7 @@ function createMap(container: HTMLElement, p: Props): MapLibre {
     bounds: p.initialFrame?.bounds ?? HOME,
     fitBoundsOptions: { padding: framePadding(p.sheet), maxZoom: p.initialFrame?.maxZoom ?? 9 },
     minZoom: 3, maxZoom: 13,
-    maxBounds: [[10, 10], [62, 50]],
+    maxBounds: [[4, 10], [62, 50]],
     dragRotate: false, pitchWithRotate: false, touchPitch: false,
     attributionControl: { compact: true },
   });

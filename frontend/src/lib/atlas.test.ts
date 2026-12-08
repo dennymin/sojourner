@@ -21,7 +21,7 @@ describe("data", () => {
   it("keeps every coordinate inside the map's area (catches swapped lng/lat)", () => {
     for (const key of ALL_KEYS) {
       const [[w, s], [e, n]] = boundsOf([key])!;
-      expect(w, key).toBeGreaterThan(25); expect(e, key).toBeLessThan(49);
+      expect(w, key).toBeGreaterThan(11); expect(e, key).toBeLessThan(49);
       expect(s, key).toBeGreaterThan(21); expect(n, key).toBeLessThan(43);
     }
   });
@@ -33,7 +33,7 @@ describe("data", () => {
   });
   it("has every chapter of each indexed book", () => {
     const counts = Object.fromEntries(Object.entries(CHAPTERS).map(([b, c]) => [b, Object.keys(c).length]));
-    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Matthew: 28, Mark: 16, Luke: 24, John: 21 });
+    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Matthew: 28, Mark: 16, Luke: 24, John: 21, Acts: 28 });
   });
   it("combines chapters without duplicates", () => {
     const both = keysFor("Genesis", [2, 10]);
@@ -47,6 +47,8 @@ describe("data", () => {
     expect(keysFor("John", [1])).toContain("bethany-beyond");
     expect(keysFor("John", [1])).not.toContain("bethany");
     expect(keysFor("Luke", [24])).toContain("emmaus");
+    expect(keysFor("Acts", [16])).toEqual(expect.arrayContaining(["troas", "philippi", "j-paul2"]));
+    expect(keysFor("Acts", [28])).toEqual(expect.arrayContaining(["malta", "rome", "j-paul-rome"]));
     expect(keysFor(null, [])).toEqual([]);
   });
 });
@@ -138,7 +140,7 @@ describe("walking a journey", () => {
     expect(steps.map((s) => s.west)).toEqual([false, false, false, false, false, true]);
   });
   it("starts and ends every journey where its line does", () => {
-    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob"]);
+    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob", "j-paul1", "j-paul2", "j-paul3", "j-paul-rome"]);
     for (const key of JOURNEYS) {
       const lines = SHAPES[key].lines!;
       const steps = stepsOf(lines);

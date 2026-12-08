@@ -53,7 +53,7 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await page.locator(".chip").first().click();
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(122);
+  await expect(layers(page)).toHaveCount(200);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");
@@ -170,6 +170,16 @@ test("the Gospels are available, and their places can be found", async ({ page }
   await page.getByRole("button", { name: /^John 18,/ }).click();
   await page.locator(".chip", { hasText: "Kidron valley" }).click();
   await expect(page.locator(".card")).toContainText("John 18:1");
+});
+
+test("Acts is available, with Paul's journeys and the voyage to Rome", async ({ page }) => {
+  await open(page);
+  await page.locator(".books nav").getByRole("button", { name: "Acts", exact: true }).click();
+  await page.getByRole("button", { name: /^Acts 28,/ }).click();
+  await page.locator(".chip", { hasText: "Malta" }).click();
+  await expect(page.locator(".card")).toContainText("Acts 28:1–10");
+  // Genesis 12 is still chosen too, so Abraham walks alongside Paul.
+  await expect(page.locator('.walker[data-journey="j-paul-rome"]')).toBeVisible();
 });
 
 test("searching and finding a place opens its card, and the map itself is clickable", async ({ page }) => {

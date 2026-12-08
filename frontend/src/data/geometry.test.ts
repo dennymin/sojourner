@@ -44,6 +44,11 @@ describe("regions", () => {
     "samaria-region": ["sychar", "samaria", "shechem"],
     judea: ["jerusalem", "bethlehem", "bethany", "jericho", "emmaus", "arimathea", "ephraim", "ramah", "golgotha", "gethsemane"],
     perea: ["bethany-beyond"],
+    macedonia: ["philippi", "neapolis", "amphipolis", "apollonia", "thessalonica", "berea"],
+    achaia: ["athens", "corinth", "cenchreae"],
+    asia: ["ephesus", "miletus", "troas", "assos", "thyatira", "adramyttium"],
+    galatia: ["pisidian-antioch", "iconium", "lystra", "derbe"],
+    cilicia: ["tarsus"],
     hittite: ["hattusa", "carchemish"], neohittite: ["carchemish", "hamath"],
   }))("%s contains its places", (region, places) => {
     for (const p of places) expect(inRegion(p, region), p).toBe(true);
