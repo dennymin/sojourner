@@ -534,6 +534,10 @@ export const SHAPES: Record<string, Shape> = {
   on: city(31.307, 30.129, "On", { minZoom: 6 }),
   thebes: city(32.65, 25.7, "Thebes", { minZoom: 5 }),
 
+  // Ezekiel and Daniel
+  chebar: { color: "water", point: [45.25, 32.2], marker: "none", label: "River Chebar", minZoom: 6, uncertain: "The Kabaru canal near Nippur; its exact course isn't known." },
+  syene: city(32.9, 24.09, "Syene", { minZoom: 5 }),
+
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
   capernaum: city(35.575, 32.881, "Capernaum", { minZoom: 6 }),

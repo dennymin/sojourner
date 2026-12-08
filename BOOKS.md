@@ -21,10 +21,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Job, Psalms, Proverbs, Ecclesiastes, Song of Songs | #34 | Few places, so most chapters highlight nothing. Zion and Salem are shown as Jerusalem. “On an instrument of Gath” (Ps 8, 81, 84) is “on the Gittith” in the NASB, so Gath isn't highlighted there. Generic “wilderness” and “south” (as a direction) aren't highlighted. Sheba, Ophir, Tarshish, Meshech and Cush are off the map. Amana and Senir (Song 4:8) are peaks of the Hermon range, shown as Hermon. Bath-rabbim, Baal-hamon and Zalmon have no agreed site. |
 | Isaiah | #36 | In the prophets “Ephraim” usually means the northern kingdom, so it lights up Israel, not the tribe. Tarshish, Cush, Put, Lud, Tubal, Seba and Pathros are off the map. Sepharvaim, Hena, Ivvah, Rezeph, Calno, Migron, Gallim, Madmenah, Gebim, Sela (16:1), Elealeh, Jahaz, Sibmah, Jazer and Nimrim have no agreed site or are too small to show. The Aroer of 17:2 is in the oracle against Damascus and is probably not Moab’s. Mount Nebo now appears in Numbers and Deuteronomy, closing one Pentateuch gap. |
 | Jeremiah, Lamentations | #37 | The Beth-shemesh of Jer 43:13 is On (Heliopolis) in Egypt; the Hazor of 49:28–33 is an Arabian place; the Ai of 49:3 is in Ammon; the Bozrah of 48:24 is in Moab. None of these light up the namesake. Migdol, Pathros, Teman, Minni, Ashkenaz and Moab’s smaller towns (Horonaim, Luhith, Kerioth and others) aren't mapped. Cush, Put and Lud are off the map. |
+| Ezekiel, Daniel | #38 | Ezekiel 48’s tribal portions are a vision of the future, so they don't light up the historical tribal lands. Gog, Magog, Meshech, Tubal, Gomer, Togarmah, Put, Lud, Cush, Tarshish and Sheba are off the map or unlocated. Tyre’s trading partners (Ezek 27) light up where they're on the map. Daniel’s “king of the south” and “king of the north” don't light up Egypt and Syria unless they are named. The plain of Dura and the Ulai aren't mapped (the Ulai is beside Susa). |
 
 ## Not yet indexed
 
-Ezekiel through Malachi, and Romans through Revelation.
+Hosea through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 
