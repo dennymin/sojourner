@@ -182,6 +182,15 @@ const TAHPANHES: LngLat = [32.17, 30.87];
 // The twelve prophets
 const JOPPA: LngLat = [34.752, 32.054];
 
+// Letters and Revelation
+const PATMOS: LngLat = [26.55, 37.32];
+const SMYRNA: LngLat = [27.14, 38.42];
+const PERGAMUM: LngLat = [27.18, 39.13];
+const THYATIRA: LngLat = [27.84, 38.92];
+const SARDIS: LngLat = [28.04, 38.49];
+const PHILADELPHIA: LngLat = [28.52, 38.35];
+const LAODICEA: LngLat = [29.11, 37.835];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -341,6 +350,13 @@ export const SHAPES: Record<string, Shape> = {
     ]],
   },
 
+  "j-churches": {
+    color: "teal", dash: "dotted", label: "The seven churches",
+    lines: [
+      [PATMOS, [26.7, 37.45], [27.0, 37.68], [27.25, 37.85], EPHESUS],
+      [EPHESUS, SMYRNA, PERGAMUM, THYATIRA, SARDIS, PHILADELPHIA, LAODICEA],
+    ],
+  },
   // Promised land and kingdoms
   gen15: region("green", "Land promised to Abram", [37.2, 34.5], [
     ...coast, [35.9, 35.8], [36.2, 36.7], [37.9, 37.1], [38.2, 36.2], [39.0, 35.95], [40.1, 35.3], [40.9, 34.45], [39.2, 33.2], [37.2, 32.0], [36.2, 30.8], [35.1, 29.6], [34.4, 30.4], [33.8, 31.14],
@@ -548,6 +564,18 @@ export const SHAPES: Record<string, Shape> = {
   chebar: { color: "water", point: [45.25, 32.2], marker: "none", label: "River Chebar", minZoom: 6, uncertain: "The Kabaru canal near Nippur; its exact course isn't known." },
   syene: city(32.9, 24.09, "Syene", { minZoom: 5 }),
 
+  // Letters and Revelation
+  colossae: city(29.25, 37.79, "Colossae", { minZoom: 8 }),
+  laodicea: city(...LAODICEA, "Laodicea", { minZoom: 6 }),
+  hierapolis: city(29.125, 37.925, "Hierapolis", { minZoom: 8 }),
+  nicopolis: city(20.73, 39.01, "Nicopolis", { minZoom: 6 }),
+  illyricum: { color: "earth", point: [19.8, 41.9], marker: "none", label: "Illyricum", minZoom: 4, uncertain: "The province stretched north along the Adriatic beyond the map’s edge." },
+  patmos: city(...PATMOS, "Patmos", { minZoom: 6 }),
+  smyrna: city(...SMYRNA, "Smyrna", { minZoom: 6 }),
+  pergamum: city(...PERGAMUM, "Pergamum", { minZoom: 6 }),
+  sardis: city(...SARDIS, "Sardis", { minZoom: 6 }),
+  philadelphia: city(...PHILADELPHIA, "Philadelphia", { minZoom: 6 }),
+
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
   capernaum: city(35.575, 32.881, "Capernaum", { minZoom: 6 }),
@@ -615,7 +643,7 @@ export const SHAPES: Record<string, Shape> = {
   troas: city(...TROAS, "Troas"),
   assos: city(...ASSOS, "Assos", { minZoom: 7 }),
   adramyttium: city(26.94, 39.6, "Adramyttium", { minZoom: 6 }),
-  thyatira: city(27.84, 38.92, "Thyatira", { minZoom: 6 }),
+  thyatira: city(...THYATIRA, "Thyatira", { minZoom: 6 }),
   ephesus: city(...EPHESUS, "Ephesus", { marker: "major" }),
   miletus: city(...MILETUS, "Miletus", { minZoom: 6 }),
   patara: city(...PATARA, "Patara", { minZoom: 6 }),

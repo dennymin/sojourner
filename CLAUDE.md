@@ -32,7 +32,6 @@ There are none yet.
 ## Ideas not started
 
 - Saving views and preferences, as a properly designed feature
-- The rest of the Bible, book by book; progress and per-book notes are in `BOOKS.md`
 - People's names, highlighted by chapter
 - Splitting Abraham's route so each chapter shows only its part
 - Undecided: whether to keep highlighting places a chapter doesn't name, such as the
@@ -79,6 +78,8 @@ In `frontend/src`:
 - A chapter lists a place only if the text names it. Check against the Bible text
   rather than memory, and follow the NASB where translations differ.
 - If a place's location is debated, say so in its `uncertain` field.
+- Every book is indexed. `BOOKS.md` records what each book left out, same-named places, and open
+  questions; update it with any change to a book's chapters.
 - The unit tests check that references and chapter lists agree.
 
 ## Rules

@@ -23,10 +23,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Jeremiah, Lamentations | #37 | The Beth-shemesh of Jer 43:13 is On (Heliopolis) in Egypt; the Hazor of 49:28–33 is an Arabian place; the Ai of 49:3 is in Ammon; the Bozrah of 48:24 is in Moab. None of these light up the namesake. Migdol, Pathros, Teman, Minni, Ashkenaz and Moab’s smaller towns (Horonaim, Luhith, Kerioth and others) aren't mapped. Cush, Put and Lud are off the map. |
 | Ezekiel, Daniel | #38 | Ezekiel 48’s tribal portions are a vision of the future, so they don't light up the historical tribal lands. Gog, Magog, Meshech, Tubal, Gomer, Togarmah, Put, Lud, Cush, Tarshish and Sheba are off the map or unlocated. Tyre’s trading partners (Ezek 27) light up where they're on the map. Daniel’s “king of the south” and “king of the north” don't light up Egypt and Syria unless they are named. The plain of Dura and the Ulai aren't mapped (the Ulai is beside Susa). |
 | Hosea – Malachi | #39 | Jezreel in Hos 1:11 and 2:22 is the child’s name, not the place. The Mizpah of Hos 5:1 could be Benjamin’s or Gilead’s, so it isn't highlighted. Beth-aven and Aven (Hos 4–10) are Bethel; the Aven of Amos 1:5 is a valley in Aram. Joel’s valley of Shittim (3:18) and valley of Jehoshaphat are symbolic. Tarshish, Cush, Put, Sepharad, Kir, Calneh, Hadrach and Moresheth-gath aren't mapped. Jonah’s route leaves the sea at an unnamed shore. |
+| Romans – Revelation | #40 | “Babylon” in 1 Pet 5:13 and Rev 14–18 is almost certainly a name for Rome, so it lights up neither city. The heavenly Jerusalem and Mount Zion (Gal 4:26; Heb 12:22; Rev 3:12; 14:1; 21) and the “Sodom and Egypt” of Rev 11:8 are figurative and don't light up. Spain (Rom 15:24, 28) is off the map. James, 2 Thessalonians, Philemon and 1–3 John name no places. The Antioch of 2 Tim 3:11 is Pisidian Antioch. |
 
 ## Not yet indexed
 
-Romans through Revelation, and Romans through Revelation.
+None: every book of the Bible is indexed. Exodus to Deuteronomy were indexed in #1, before this list began, and still have the gaps under Open questions.
 
 ## Same names, different places
 
@@ -53,6 +54,7 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Dibon:** Moab’s; another in Judah (Neh 11:25)
 - **Bozrah:** Edom’s; another in Moab (Jer 48:24)
 - **Beth-shemesh:** in Judah; in Jer 43:13 it is On (Heliopolis) in Egypt
+- **Phil:** the app matches book names by prefix, so “Phil” would match Philippians and Philemon. Cards spell out Philippians.
 - **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 

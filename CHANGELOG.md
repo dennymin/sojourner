@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **Romans to Revelation:** All 260 chapters of the letters and Revelation, with Colossae, Laodicea, Hierapolis, Nicopolis, Illyricum, Patmos and Revelation's churches. A new route follows the letters to the seven churches. Every book of the Bible is now on the map. ([#40](https://github.com/dennymin/sojourner/pull/40))
 - **Hosea to Malachi:** All 67 chapters of the twelve prophets, with Jonah's flight from Joppa and his journey to Nineveh as a new route. The Old Testament is now fully indexed. ([#39](https://github.com/dennymin/sojourner/pull/39))
 - **Ezekiel and Daniel:** All 60 chapters, with the river Chebar, where Ezekiel's visions begin, and Syene at Egypt's southern frontier. Tyre's trading partners and Daniel's empires light up across the map. ([#38](https://github.com/dennymin/sojourner/pull/38))
 - **Jeremiah and Lamentations:** All 57 chapters, with Tahpanhes, On (Heliopolis, also now in Genesis 41 and 46) and Thebes. A new route follows Jeremiah being taken to Egypt. ([#37](https://github.com/dennymin/sojourner/pull/37))

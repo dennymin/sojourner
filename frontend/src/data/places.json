@@ -812,7 +812,7 @@
  "philippi": {
   "name": "Philippi",
   "description": "Lydia believes, Paul and Silas are jailed and the jailer is baptized.",
-  "refs": "Acts 16:12–40; 20:6; Phil 1:1"
+  "refs": "Acts 16:12–40; 20:6; Philippians 1:1"
  },
  "amphipolis": {
   "name": "Amphipolis",
@@ -1718,5 +1718,60 @@
   "name": "Jonah",
   "description": "Jonah takes ship at Joppa to flee toward Tarshish; after the storm and the great fish he goes to Nineveh after all.",
   "refs": "Jonah 1–3"
+ },
+ "colossae": {
+  "name": "Colossae",
+  "description": "Phrygian town in the Lycus valley. Paul writes to its church, which Epaphras founded; Onesimus comes from here.",
+  "refs": "Col 1:2; 4:9, 12"
+ },
+ "laodicea": {
+  "name": "Laodicea",
+  "description": "Wealthy city of the Lycus valley. Paul sends it a letter; in Revelation its church is lukewarm.",
+  "refs": "Col 2:1; 4:13–16; Rev 1:11; 3:14–22"
+ },
+ "hierapolis": {
+  "name": "Hierapolis",
+  "description": "Lycus valley city of hot springs, whose believers Epaphras works hard for.",
+  "refs": "Col 4:13"
+ },
+ "nicopolis": {
+  "name": "Nicopolis",
+  "description": "City on the coast of Epirus where Paul plans to spend the winter.",
+  "refs": "Titus 3:12"
+ },
+ "illyricum": {
+  "name": "Illyricum (Dalmatia)",
+  "description": "The Roman province on the eastern Adriatic. Paul has preached the gospel as far as Illyricum; Titus later goes to Dalmatia.",
+  "refs": "Rom 15:19; 2 Tim 4:10"
+ },
+ "patmos": {
+  "name": "Patmos",
+  "description": "Small Aegean island where John, exiled for the word of God, sees the Revelation.",
+  "refs": "Rev 1:9"
+ },
+ "smyrna": {
+  "name": "Smyrna",
+  "description": "Port city whose church is poor yet rich, and is told to be faithful to death.",
+  "refs": "Rev 1:11; 2:8–11"
+ },
+ "pergamum": {
+  "name": "Pergamum",
+  "description": "Provincial capital “where Satan’s throne is”; Antipas is killed here.",
+  "refs": "Rev 1:11; 2:12–17"
+ },
+ "sardis": {
+  "name": "Sardis",
+  "description": "Old Lydian capital whose church has a name for being alive but is dead.",
+  "refs": "Rev 1:11; 3:1–6"
+ },
+ "philadelphia": {
+  "name": "Philadelphia",
+  "description": "Small city whose faithful church is given an open door.",
+  "refs": "Rev 1:11; 3:7–13"
+ },
+ "j-churches": {
+  "name": "The seven churches",
+  "description": "John writes from Patmos to the seven churches of Asia, in the order a messenger would travel: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea.",
+  "refs": "Rev 1–3"
  }
 }
