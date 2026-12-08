@@ -1441,12 +1441,62 @@
  },
  "j-ark": {
   "name": "The ark’s journey",
-  "description": "Lost at Ebenezer, the ark is taken to Ashdod, Gath and Ekron, plaguing each city, until the Philistines send it on a cart to Beth-shemesh. It rests at Kiriath-jearim.",
-  "refs": "1 Sam 4–7"
+  "description": "Lost at Ebenezer, the ark is taken to Ashdod, Gath and Ekron, plaguing each city, until the Philistines send it on a cart to Beth-shemesh. It rests at Kiriath-jearim until David brings it up to Jerusalem.",
+  "refs": "1 Sam 4–7; 2 Sam 6"
  },
  "j-david": {
   "name": "David on the run",
   "description": "From Saul’s court to Samuel at Ramah, the priests at Nob, Gath and the cave of Adullam, Moab, Keilah, the wildernesses of Ziph, Maon and En-gedi, and at last to Ziklag.",
   "refs": "1 Sam 19–27"
+ },
+ "rephaim-valley": {
+  "name": "Valley of Rephaim",
+  "description": "South-west of Jerusalem, where David twice defeats the Philistines.",
+  "refs": "Josh 15:8; 18:16; 2 Sam 5:18–25; 23:13"
+ },
+ "zobah": {
+  "name": "Zobah",
+  "description": "Aramean kingdom north of Damascus. Saul fights it, and David defeats its king Hadadezer, who was going to restore his power at the Euphrates.",
+  "refs": "1 Sam 14:47; 2 Sam 8:3–12; 10:6–8"
+ },
+ "rabbah": {
+  "name": "Rabbah",
+  "description": "Capital of the Ammonites, today Amman. Og’s iron bed is kept here. Uriah is sent to die at its walls while David’s army besieges it.",
+  "refs": "Deut 3:11; Josh 13:25; 2 Sam 11:1, 14–17; 12:26–31; 17:27; Jer 49:2–3; Ezek 25:5; Amos 1:14"
+ },
+ "geshur": {
+  "name": "Geshur",
+  "description": "Small Aramean kingdom east of the Sea of Galilee. Absalom’s mother is a daughter of its king, and he flees there after killing Amnon.",
+  "refs": "Deut 3:14; Josh 12:5; 13:11, 13; 2 Sam 3:3; 13:37–38; 14:23, 32; 15:8"
+ },
+ "tekoa": {
+  "name": "Tekoa",
+  "description": "Joab brings a wise woman from Tekoa to win Absalom’s return. Later the prophet Amos’s home.",
+  "refs": "2 Sam 14:2–20; 2 Chr 11:6; Jer 6:1; Amos 1:1"
+ },
+ "forest-ephraim": {
+  "name": "Forest of Ephraim",
+  "description": "Absalom’s army is routed in this forest east of the Jordan, and Absalom is caught by his head in an oak.",
+  "refs": "2 Sam 18:6–17"
+ },
+ "abel-beth-maacah": {
+  "name": "Abel-beth-maacah",
+  "description": "Sheba’s revolt ends here: a wise woman persuades the town to throw his head over the wall to Joab.",
+  "refs": "2 Sam 20:14–22; 1 Kgs 15:20; 2 Kgs 15:29"
+ },
+ "aroer": {
+  "name": "Aroer",
+  "description": "Israel’s southern frontier east of the Jordan, on the rim of the Arnon gorge. Joab’s census starts here.",
+  "refs": "Num 32:34; Deut 2:36; 3:12; 4:48; Josh 12:2; 13:9, 16; Judg 11:26; 2 Sam 24:5"
+ },
+ "j-absalom": {
+  "name": "David flees Absalom",
+  "description": "David leaves Jerusalem barefoot over the Kidron and the Mount of Olives, crosses the Jordan to Mahanaim, and returns by Gilgal after Absalom dies.",
+  "refs": "2 Sam 15–19"
+ },
+ "j-census": {
+  "name": "Joab’s census",
+  "description": "Joab’s officers cross the Jordan to Aroer, go up through Gilead to Dan, round to Sidon and Tyre, and down to Beersheba before returning to Jerusalem.",
+  "refs": "2 Sam 24:4–8"
  }
 }

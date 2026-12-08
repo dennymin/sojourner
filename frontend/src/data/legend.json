@@ -88,13 +88,25 @@
    {
     "key": "j-ark",
     "label": "The ark’s journey",
-    "note": "Ebenezer to Kiriath-jearim",
+    "note": "Ebenezer to Jerusalem",
     "group": null
    },
    {
     "key": "j-david",
     "label": "David on the run",
     "note": "Gibeah to Ziklag",
+    "group": null
+   },
+   {
+    "key": "j-absalom",
+    "label": "David flees Absalom",
+    "note": "Jerusalem to Mahanaim and back",
+    "group": null
+   },
+   {
+    "key": "j-census",
+    "label": "Joab’s census",
+    "note": "Aroer, Dan, Tyre, Beersheba",
     "group": null
    },
    {
@@ -906,6 +918,59 @@
     "label": "Brook Besor",
     "note": "The tired two hundred",
     "group": "David and Saul"
+   }
+  ]
+ },
+ {
+  "title": "2 Samuel",
+  "items": [
+   {
+    "key": "rephaim-valley",
+    "label": "Valley of Rephaim",
+    "note": "Philistines defeated",
+    "group": "David’s wars"
+   },
+   {
+    "key": "zobah",
+    "label": "Zobah",
+    "note": "Hadadezer’s kingdom",
+    "group": "David’s wars"
+   },
+   {
+    "key": "rabbah",
+    "label": "Rabbah",
+    "note": "Uriah dies at its walls",
+    "group": "David’s wars"
+   },
+   {
+    "key": "geshur",
+    "label": "Geshur",
+    "note": "Absalom’s refuge",
+    "group": "Absalom and Sheba"
+   },
+   {
+    "key": "tekoa",
+    "label": "Tekoa",
+    "note": "The wise woman",
+    "group": "Absalom and Sheba"
+   },
+   {
+    "key": "forest-ephraim",
+    "label": "Forest of Ephraim",
+    "note": "Absalom dies",
+    "group": "Absalom and Sheba"
+   },
+   {
+    "key": "abel-beth-maacah",
+    "label": "Abel-beth-maacah",
+    "note": "Sheba’s revolt ends",
+    "group": "Absalom and Sheba"
+   },
+   {
+    "key": "aroer",
+    "label": "Aroer",
+    "note": "Where the census starts",
+    "group": "The census"
    }
   ]
  },
