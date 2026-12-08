@@ -22,10 +22,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Isaiah | #36 | In the prophets “Ephraim” usually means the northern kingdom, so it lights up Israel, not the tribe. Tarshish, Cush, Put, Lud, Tubal, Seba and Pathros are off the map. Sepharvaim, Hena, Ivvah, Rezeph, Calno, Migron, Gallim, Madmenah, Gebim, Sela (16:1), Elealeh, Jahaz, Sibmah, Jazer and Nimrim have no agreed site or are too small to show. The Aroer of 17:2 is in the oracle against Damascus and is probably not Moab’s. Mount Nebo now appears in Numbers and Deuteronomy, closing one Pentateuch gap. |
 | Jeremiah, Lamentations | #37 | The Beth-shemesh of Jer 43:13 is On (Heliopolis) in Egypt; the Hazor of 49:28–33 is an Arabian place; the Ai of 49:3 is in Ammon; the Bozrah of 48:24 is in Moab. None of these light up the namesake. Migdol, Pathros, Teman, Minni, Ashkenaz and Moab’s smaller towns (Horonaim, Luhith, Kerioth and others) aren't mapped. Cush, Put and Lud are off the map. |
 | Ezekiel, Daniel | #38 | Ezekiel 48’s tribal portions are a vision of the future, so they don't light up the historical tribal lands. Gog, Magog, Meshech, Tubal, Gomer, Togarmah, Put, Lud, Cush, Tarshish and Sheba are off the map or unlocated. Tyre’s trading partners (Ezek 27) light up where they're on the map. Daniel’s “king of the south” and “king of the north” don't light up Egypt and Syria unless they are named. The plain of Dura and the Ulai aren't mapped (the Ulai is beside Susa). |
+| Hosea – Malachi | #39 | Jezreel in Hos 1:11 and 2:22 is the child’s name, not the place. The Mizpah of Hos 5:1 could be Benjamin’s or Gilead’s, so it isn't highlighted. Beth-aven and Aven (Hos 4–10) are Bethel; the Aven of Amos 1:5 is a valley in Aram. Joel’s valley of Shittim (3:18) and valley of Jehoshaphat are symbolic. Tarshish, Cush, Put, Sepharad, Kir, Calneh, Hadrach and Moresheth-gath aren't mapped. Jonah’s route leaves the sea at an unnamed shore. |
 
 ## Not yet indexed
 
-Hosea through Malachi, and Romans through Revelation.
+Romans through Revelation, and Romans through Revelation.
 
 ## Same names, different places
 

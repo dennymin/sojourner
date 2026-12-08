@@ -179,6 +179,9 @@ const SUSA: LngLat = [48.257, 32.19];
 // Jeremiah
 const TAHPANHES: LngLat = [32.17, 30.87];
 
+// The twelve prophets
+const JOPPA: LngLat = [34.752, 32.054];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -297,6 +300,13 @@ export const SHAPES: Record<string, Shape> = {
   "j-jeremiah": {
     color: "magenta", dash: "dashed", label: "To Egypt",
     lines: [[[35.213, 31.886], [35.22, 31.78], [35.2, 31.72], [34.9, 31.4], [34.5, 31.2], [33.5, 31.0], [32.6, 31.0], TAHPANHES]],
+  },
+  "j-jonah": {
+    color: "sky", dash: "dashed", label: "Jonah",
+    lines: [
+      [JOPPA, [34.2, 32.3], [33.3, 32.6], [34.3, 32.45], [34.87, 32.3]],
+      [[34.87, 32.3], [35.0, 32.4], [35.3, 32.65], [35.62, 33.0], DAMASCUS, [36.7, 34.73], [37.15, 36.2], [38.0, 36.7], HARAN, GOZAN, [41.5, 36.5], NINEVEH],
+    ],
   },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
@@ -586,7 +596,7 @@ export const SHAPES: Record<string, Shape> = {
 
   // Acts
   caesarea: city(...CAESAREA, "Caesarea", { marker: "major" }),
-  joppa: city(34.752, 32.054, "Joppa", { minZoom: 6 }),
+  joppa: city(...JOPPA, "Joppa", { minZoom: 6 }),
   lydda: city(34.895, 31.951, "Lydda", { minZoom: 7 }),
   azotus: city(34.656, 31.754, "Azotus", { minZoom: 6 }),
   antipatris: city(34.93, 32.105, "Antipatris", { minZoom: 7 }),

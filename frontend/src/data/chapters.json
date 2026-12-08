@@ -915,6 +915,97 @@
   "11": ["egypt","edom","moab","ammon","persia","cyprus","javan"],
   "12": []
  },
+ "Hosea": {
+  "1": ["jezreel","jezreel-valley"],
+  "2": ["egypt","achor"],
+  "3": [],
+  "4": ["bethel","gilgal","israel"],
+  "5": ["bethel","ramah","gibeah","assyria","tabor","israel"],
+  "6": ["gilead","shechem","israel"],
+  "7": ["egypt","samaria","assyria","israel"],
+  "8": ["egypt","samaria","assyria","israel"],
+  "9": ["egypt","tyre","gilgal","gibeah","assyria","israel","memphis"],
+  "10": ["bethel","samaria","gibeah","assyria","israel"],
+  "11": ["egypt","assyria","israel"],
+  "12": ["egypt","gilead","bethel","gilgal","assyria","israel"],
+  "13": ["egypt","samaria","israel"],
+  "14": ["lebanon","assyria","israel"]
+ },
+ "Joel": {
+  "1": [],
+  "2": ["jerusalem","deadsea","med"],
+  "3": ["jerusalem","egypt","tyre","sidon","edom","javan"]
+ },
+ "Amos": {
+  "1": ["jerusalem","gilead","gaza","philistia","tyre","edom","damascus","ammon","carmel","aram","azotus","ekron","ashkelon","rabbah","tekoa","bozrah"],
+  "2": ["jerusalem","egypt","edom","moab"],
+  "3": ["egypt","bethel","samaria","azotus"],
+  "4": ["egypt","bashan","bethel","samaria","gilgal","sodom"],
+  "5": ["beersheba","damascus","bethel","gilgal"],
+  "6": ["jerusalem","gath","philistia","hamath","samaria"],
+  "7": ["bethel"],
+  "8": ["egypt","euphrates","dan","beersheba","samaria"],
+  "9": ["egypt","euphrates","philistia","edom","carmel","aram","crete"]
+ },
+ "Obadiah": {
+  "1": ["jerusalem","gilead","philistia","edom","samaria","zarephath","negev","canaan","israel"]
+ },
+ "Jonah": {
+  "1": ["nineveh","joppa","j-jonah"],
+  "2": ["j-jonah"],
+  "3": ["nineveh","j-jonah"],
+  "4": ["nineveh"]
+ },
+ "Micah": {
+  "1": ["jerusalem","gath","samaria","adullam","lachish","mareshah"],
+  "2": ["bozrah"],
+  "3": ["jerusalem"],
+  "4": ["jerusalem","babylon"],
+  "5": ["bethlehem","assyria"],
+  "6": ["egypt","moab","gilgal","shittim"],
+  "7": ["egypt","bashan","gilead","euphrates","assyria"]
+ },
+ "Nahum": {
+  "1": ["bashan","lebanon","carmel","nineveh"],
+  "2": ["nineveh"],
+  "3": ["egypt","assyria","nineveh","thebes"]
+ },
+ "Habakkuk": {
+  "1": ["babylonia"],
+  "2": ["lebanon"],
+  "3": ["midian","ishmael"]
+ },
+ "Zephaniah": {
+  "1": ["jerusalem","canaan"],
+  "2": ["gaza","philistia","moab","ammon","azotus","ekron","ashkelon","canaan","assyria","nineveh","sodom"],
+  "3": ["jerusalem"]
+ },
+ "Haggai": {
+  "1": [],
+  "2": ["egypt"]
+ },
+ "Zechariah": {
+  "1": ["jerusalem"],
+  "2": ["jerusalem","babylon"],
+  "3": ["jerusalem"],
+  "4": [],
+  "5": ["babylonia"],
+  "6": ["babylon"],
+  "7": ["jerusalem","bethel","negev"],
+  "8": ["jerusalem"],
+  "9": ["jerusalem","euphrates","gaza","philistia","tyre","sidon","hamath","damascus","azotus","ekron","ashkelon","israel","javan"],
+  "10": ["egypt","gilead","lebanon","assyria","nile","israel"],
+  "11": ["bashan","lebanon","jordan"],
+  "12": ["jerusalem","megiddo"],
+  "13": ["jerusalem"],
+  "14": ["jerusalem","egypt","canaan","deadsea","olives","med"]
+ },
+ "Malachi": {
+  "1": ["edom"],
+  "2": ["jerusalem"],
+  "3": ["jerusalem"],
+  "4": ["mt-sinai"]
+ },
  "Matthew": {
   "1": ["babylon"],
   "2": ["jerusalem","bethlehem","nazareth","ramah","galilee-region","judea","egypt"],
