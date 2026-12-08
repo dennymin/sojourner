@@ -29,9 +29,9 @@ https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
 ## Latest changes
 
 <!-- latest-changes:start -->
+- **1 Kings:** All 22 chapters, with 8 new places, among them Tirzah, Jezreel, Ezion-geber, the brook Cherith and Abel-meholah. Elijah's journey from Cherith to Horeb is a new route. The town of Jezreel is now separate from its valley. ([#30](https://github.com/dennymin/sojourner/pull/30))
 - **2 Samuel:** All 24 chapters, with 8 new places, among them Rabbah, Geshur, Tekoa and Abel-beth-maacah. Two new routes follow David fleeing Absalom and Joab's census, and the ark's journey now ends in Jerusalem. ([#29](https://github.com/dennymin/sojourner/pull/29))
 - **1 Samuel:** All 31 chapters, with 15 new places, among them Michmash, the valley of Elah, Adullam, En-gedi, Ziklag and Mount Gilboa. Two new routes follow the ark's journey through Philistia and David's flight from Saul. Aphek and Antipatris are now one card, and the Amalekites appear from Exodus onward. ([#28](https://github.com/dennymin/sojourner/pull/28))
-- **Judges and Ruth:** All 25 chapters, with 15 new places and three walkable routes: Gideon's pursuit of Midian, the Danites' move to Laish, and Naomi and Ruth's journey between Bethlehem and Moab. A new `BOOKS.md` tracks which books are done and what was left out. ([#27](https://github.com/dennymin/sojourner/pull/27))
 <!-- latest-changes:end -->
 
 See [CHANGELOG.md](CHANGELOG.md) for every change. Each pull request adds its own line at the top of it, then runs

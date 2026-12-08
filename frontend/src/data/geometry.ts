@@ -159,6 +159,13 @@ const ZIKLAG: LngLat = [34.68, 31.38];
 const AROER: LngLat = [35.735, 31.471];
 const DAN: LngLat = [35.652, 33.249];
 
+// 1 Kings
+const CHERITH: LngLat = [35.6, 32.33];
+const ZAREPHATH: LngLat = [35.295, 33.457];
+const JEZREEL: LngLat = [35.33, 32.557];
+const ABEL_MEHOLAH: LngLat = [35.52, 32.35];
+const HOREB: LngLat = [33.975, 28.539];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -238,6 +245,13 @@ export const SHAPES: Record<string, Shape> = {
       JERUSALEM, [35.45, 31.83], [35.6, 31.75], AROER, [35.78, 31.95], [35.75, 32.3], [35.65, 32.7], [35.62, 33.0], DAN,
       SIDON, TYRE, [35.15, 32.9], [35.05, 32.6], [34.98, 32.2], [34.95, 31.8], BEERSHEBA, HEBRON, JERUSALEM,
     ]],
+  },
+  "j-elijah": {
+    color: "rust", dash: "dashed", label: "Elijah",
+    lines: [
+      [CHERITH, [35.6, 32.8], [35.55, 33.1], ZAREPHATH, [35.2, 33.1], [35.09, 32.67], JEZREEL, [35.25, 32.2], [35.22, 31.8], BEERSHEBA, [34.6, 30.6], [34.4, 29.9], [34.1, 29.2], HOREB],
+      [HOREB, [34.1, 29.2], [34.4, 29.9], [34.6, 30.6], [35.0, 31.3], [35.25, 31.75], [35.45, 32.0], ABEL_MEHOLAH],
+    ],
   },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
@@ -426,6 +440,16 @@ export const SHAPES: Record<string, Shape> = {
   "abel-beth-maacah": city(35.58, 33.258, "Abel-beth-maacah", { minZoom: 8 }),
   aroer: city(...AROER, "Aroer", { minZoom: 8 }),
 
+  // 1 Kings
+  anathoth: city(35.262, 31.81, "Anathoth", { minZoom: 9 }),
+  gebal: city(35.648, 34.12, "Gebal (Byblos)", { minZoom: 7 }),
+  "ezion-geber": city(34.98, 29.55, "Ezion-geber", { minZoom: 6, uncertain: "Tell el-Kheleifeh, near Aqaba, is the usual proposal; the island of Jezirat Faraun is another." }),
+  tirzah: city(35.337, 32.287, "Tirzah", { minZoom: 8, uncertain: "Usually Tell el-Far'ah (North)." }),
+  cherith: { color: "water", point: CHERITH, marker: "none", label: "Brook Cherith", minZoom: 9, uncertain: "East of the Jordan; often linked with Wadi el-Yabis, but the site is unknown." },
+  jezreel: city(...JEZREEL, "Jezreel", { minZoom: 8 }),
+  "abel-meholah": city(...ABEL_MEHOLAH, "Abel-meholah", { minZoom: 8, uncertain: "In the Jordan valley south of Beth-shean; the exact site is debated." }),
+  "aphek-golan": city(35.69, 32.78, "Aphek", { minZoom: 8, uncertain: "East of the Sea of Galilee, perhaps near Fiq or En Gev." }),
+
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
   capernaum: city(35.575, 32.881, "Capernaum", { minZoom: 6 }),
@@ -440,7 +464,7 @@ export const SHAPES: Record<string, Shape> = {
   "caesarea-philippi": city(35.694, 33.249, "Caesarea Philippi", { minZoom: 6 }),
   tyre: city(...TYRE, "Tyre"),
   sidon: city(...SIDON, "Sidon"),
-  zarephath: city(35.295, 33.457, "Zarephath", { minZoom: 7 }),
+  zarephath: city(...ZAREPHATH, "Zarephath", { minZoom: 7 }),
   sychar: city(35.29, 32.219, "Sychar", { minZoom: 8, uncertain: "Usually identified with Askar, near Jacob's well." }),
   aenon: city(35.545, 32.385, "Aenon", { minZoom: 7, uncertain: "Site debated." }),
   "bethany-beyond": city(35.55, 31.837, "Bethany beyond the Jordan", { minZoom: 7, uncertain: "Shown at al-Maghtas, the traditional site." }),
@@ -585,5 +609,5 @@ export const SHAPES: Record<string, Shape> = {
   hermon: peak(35.857, 33.416, "Mt Hermon"),
   hills: peak(35.27, 32.02, "Hill country", { minZoom: 7 }),
   seir: peak(35.45, 30.3, "Mt Seir", { minZoom: 6 }),
-  "mt-sinai": peak(33.975, 28.539, "Mt Sinai", { uncertain: "The traditional site, Jebel Musa; other locations have been proposed." }),
+  "mt-sinai": peak(...HOREB, "Mt Sinai", { uncertain: "The traditional site, Jebel Musa; other locations have been proposed." }),
 };
