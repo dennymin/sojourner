@@ -140,6 +140,12 @@
     "group": null
    },
    {
+    "key": "j-jeremiah",
+    "label": "Jeremiah taken to Egypt",
+    "note": "Mizpah to Tahpanhes",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -1283,6 +1289,41 @@
     "label": "Javan (Greece)",
     "note": "Distant coasts",
     "group": "The nations"
+   }
+  ]
+ },
+ {
+  "title": "Jeremiah and Lamentations",
+  "items": [
+   {
+    "key": "anathoth",
+    "label": "Anathoth",
+    "note": "Jeremiah’s home; he buys a field",
+    "group": "Jeremiah"
+   },
+   {
+    "key": "mizpah",
+    "label": "Mizpah",
+    "note": "Gedaliah governs, and is murdered",
+    "group": "Jeremiah"
+   },
+   {
+    "key": "tahpanhes",
+    "label": "Tahpanhes",
+    "note": "Jeremiah taken to Egypt",
+    "group": "Jeremiah"
+   },
+   {
+    "key": "on",
+    "label": "On (Heliopolis)",
+    "note": "Joseph’s father-in-law",
+    "group": "Jeremiah"
+   },
+   {
+    "key": "thebes",
+    "label": "Thebes (No-Amon)",
+    "note": "Amon’s city",
+    "group": "Jeremiah"
    }
   ]
  },

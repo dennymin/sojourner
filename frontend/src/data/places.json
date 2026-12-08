@@ -1683,5 +1683,25 @@
   "name": "Javan (Greece)",
   "description": "The Greeks and the Ionian coast. Isaiah sends news of God’s glory there; Daniel’s goat is the king of Greece.",
   "refs": "Isa 66:19; Ezek 27:13, 19; Dan 8:21; 10:20; 11:2; Joel 3:6; Zech 9:13"
+ },
+ "tahpanhes": {
+  "name": "Tahpanhes",
+  "description": "Egyptian frontier fortress in the eastern Delta. The Judeans flee here, taking Jeremiah, and he buries stones at Pharaoh’s palace.",
+  "refs": "Jer 2:16; 43:7–13; 44:1; 46:14; Ezek 30:18"
+ },
+ "on": {
+  "name": "On (Heliopolis)",
+  "description": "City of the sun-god near today’s Cairo. Joseph marries Asenath, daughter of its priest. Jeremiah calls it Beth-shemesh, “house of the sun”.",
+  "refs": "Gen 41:45, 50; 46:20; Jer 43:13; Ezek 30:17"
+ },
+ "thebes": {
+  "name": "Thebes (No-Amon)",
+  "description": "The great city of Upper Egypt, seat of the god Amon. Jeremiah and Ezekiel foretell its punishment; Nahum recalls its fall to Assyria.",
+  "refs": "Jer 46:25; Ezek 30:14–16; Nah 3:8–10"
+ },
+ "j-jeremiah": {
+  "name": "Jeremiah taken to Egypt",
+  "description": "After Gedaliah’s murder at Mizpah the remnant gathers near Bethlehem and, against Jeremiah’s word, takes him to Tahpanhes in Egypt.",
+  "refs": "Jer 41:16–43:7"
  }
 }

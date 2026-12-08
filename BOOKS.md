@@ -20,10 +20,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Ezra, Nehemiah, Esther | #33 | Persia proper lies east of the map, so its label sits at the edge with an arrow. India and Cush (Esth 1:1) are off the map. Ahava, Ono, Tel-melah, Casiphia and most of Nehemiah's small Judean towns have no agreed site or aren't otherwise significant, and aren't mapped. The Hazor of Neh 11:33 is in Benjamin, not the northern city. Family names that match places (“the children of Elam”) aren't highlighted. |
 | Job, Psalms, Proverbs, Ecclesiastes, Song of Songs | #34 | Few places, so most chapters highlight nothing. Zion and Salem are shown as Jerusalem. “On an instrument of Gath” (Ps 8, 81, 84) is “on the Gittith” in the NASB, so Gath isn't highlighted there. Generic “wilderness” and “south” (as a direction) aren't highlighted. Sheba, Ophir, Tarshish, Meshech and Cush are off the map. Amana and Senir (Song 4:8) are peaks of the Hermon range, shown as Hermon. Bath-rabbim, Baal-hamon and Zalmon have no agreed site. |
 | Isaiah | #36 | In the prophets “Ephraim” usually means the northern kingdom, so it lights up Israel, not the tribe. Tarshish, Cush, Put, Lud, Tubal, Seba and Pathros are off the map. Sepharvaim, Hena, Ivvah, Rezeph, Calno, Migron, Gallim, Madmenah, Gebim, Sela (16:1), Elealeh, Jahaz, Sibmah, Jazer and Nimrim have no agreed site or are too small to show. The Aroer of 17:2 is in the oracle against Damascus and is probably not Moab’s. Mount Nebo now appears in Numbers and Deuteronomy, closing one Pentateuch gap. |
+| Jeremiah, Lamentations | #37 | The Beth-shemesh of Jer 43:13 is On (Heliopolis) in Egypt; the Hazor of 49:28–33 is an Arabian place; the Ai of 49:3 is in Ammon; the Bozrah of 48:24 is in Moab. None of these light up the namesake. Migdol, Pathros, Teman, Minni, Ashkenaz and Moab’s smaller towns (Horonaim, Luhith, Kerioth and others) aren't mapped. Cush, Put and Lud are off the map. |
 
 ## Not yet indexed
 
-Jeremiah through Malachi, and Romans through Revelation.
+Ezekiel through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 
@@ -49,6 +50,7 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Nebo:** the mountain and Moabite town (Num 32; Deut 34; Isa 15); a Judean town in Ezra 2:29 and Neh 7:33; the Babylonian god in Isa 46:1
 - **Dibon:** Moab’s; another in Judah (Neh 11:25)
 - **Bozrah:** Edom’s; another in Moab (Jer 48:24)
+- **Beth-shemesh:** in Judah; in Jer 43:13 it is On (Heliopolis) in Egypt
 - **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 

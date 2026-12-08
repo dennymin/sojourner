@@ -29,9 +29,9 @@ https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
 ## Latest changes
 
 <!-- latest-changes:start -->
+- **Jeremiah and Lamentations:** All 57 chapters, with Tahpanhes, On (Heliopolis, also now in Genesis 41 and 46) and Thebes. A new route follows Jeremiah being taken to Egypt. ([#37](https://github.com/dennymin/sojourner/pull/37))
 - **Isaiah:** All 66 chapters, with 9 new places across Moab, Edom, Arabia, Egypt and Greece, including Mount Nebo, which now also appears where Moses dies in Deuteronomy 34. ([#36](https://github.com/dennymin/sojourner/pull/36))
 - **Phones:** The books and chapters now scroll separately on phones too. The intro above them is hidden on phones to make room. A phone on its side keeps one scrolling list. ([#35](https://github.com/dennymin/sojourner/pull/35))
-- **Job, Psalms, Proverbs, Ecclesiastes and the Song of Songs:** All 243 chapters. Two new places: Job's land of Uz and the tents of Kedar. Zion lights up Jerusalem throughout the Psalms. ([#34](https://github.com/dennymin/sojourner/pull/34))
 <!-- latest-changes:end -->
 
 See [CHANGELOG.md](CHANGELOG.md) for every change. Each pull request adds its own line at the top of it, then runs
