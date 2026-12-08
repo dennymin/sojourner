@@ -42,7 +42,7 @@ There are none yet.
 
 - `frontend/`: the whole app. Next.js static export, React, TypeScript, MapLibre GL
 - `backend/`: empty for now
-- `CHANGELOG.md`: one line per pull request, newest first
+- `CHANGELOG.md`: one line per pull request, newest first; `README.md` repeats the newest three
 
 ## Commands
 
@@ -52,6 +52,7 @@ Run these in `frontend/`:
 npm run dev       # http://localhost:4310 (3000 is left free for other projects)
 npm run check     # types, lint, unit tests, build, browser tests; run before every PR
 npm test          # unit tests only
+npm run readme    # copy the newest three changelog lines into README.md
 npm run test:e2e  # browser tests only; needs Google Chrome and a fresh build
 ```
 
@@ -85,7 +86,8 @@ In `frontend/src`:
 - **Never commit secrets.** The app needs no API keys, and the repo is public.
 - **No accounts, no server.** Only the light/dark choice is saved, in local storage.
   Every visit opens on Genesis 12.
-- **One feature per pull request**, with a line in `CHANGELOG.md`. Never push to
+- **One feature per pull request**, with a line in `CHANGELOG.md`, then
+  `npm run readme` (a test fails until the README matches). Never push to
   `main`: it is protected, and merging publishes the live site.
 - **Phone and desktop both matter.** Check changes at both sizes and in light and dark.
 - **Moving the phone panel must never move the map.**

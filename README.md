@@ -26,9 +26,16 @@ local storage); every visit opens on Genesis 12.
 Merging to `main` runs the checks and publishes to
 https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
 
-## Changes
+## Latest changes
 
-See [CHANGELOG.md](CHANGELOG.md). Each pull request adds its own line at the top.
+<!-- latest-changes:start -->
+- **README:** Shows the three latest changes, with a link to this changelog for the rest. `npm run readme` keeps them in step, and a test fails if they drift. ([#24](https://github.com/dennymin/sojourner/pull/24))
+- **Header:** A line now separates the title and theme switch from the list, matching the footer. The "Where the patriarchs settled" subtitle is gone now that the atlas reaches past Genesis, and the lowered panel on phones is a little slimmer. ([#23](https://github.com/dennymin/sojourner/pull/23))
+- **Footer:** The note that borders and routes are approximate stays at the bottom of the panel while the list scrolls. On phones it hides when the panel is lowered. ([#22](https://github.com/dennymin/sojourner/pull/22))
+<!-- latest-changes:end -->
+
+See [CHANGELOG.md](CHANGELOG.md) for every change. Each pull request adds its own line at the top of it, then runs
+`npm run readme` in `frontend/` to copy the newest three here.
 
 ## Where the content lives
 
