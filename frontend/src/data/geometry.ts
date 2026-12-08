@@ -133,6 +133,12 @@ const aegeanToLevant: LngLat[] = [[27.1, 37.5], [27.45, 36.9], [28.45, 36.3], [2
 // Macedonia's road and back down to Athens by sea, east of Euboea.
 const toAthens: LngLat[] = [BEREA, [22.6, 40.35], [22.95, 39.95], [23.75, 39.3], [24.3, 38.95], [24.75, 38.35], [24.45, 37.85], [24.05, 37.55], [23.6, 37.85], ATHENS];
 
+// Judges and Ruth
+const HAROD: LngLat = [35.363, 32.55];
+const ZORAH: LngLat = [34.987, 31.764];
+const KIRIATH_JEARIM: LngLat = [35.1, 31.805];
+const BETHLEHEM: LngLat = [35.202, 31.705];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -175,6 +181,18 @@ export const SHAPES: Record<string, Shape> = {
       SHITTIM, [35.56, 31.85], GILGAL, OLD_JERICHO, GILGAL, AI, [35.25, 32.05], EBAL, [35.42, 32.0], GILGAL, GIBEON, BETH_HORON, AZEKAH, MAKKEDAH, LIBNAH, LACHISH, EGLON,
       HEBRON, DEBIR, [35.3, 31.6], GILGAL, [35.55, 32.3], [35.56, 32.7], [35.5, 32.88], MEROM, HAZOR,
     ]],
+  },
+  "j-gideon": {
+    color: "green", dash: "dashed", label: "Gideon",
+    lines: [[HAROD, [35.5, 32.45], [35.56, 32.3], SUCCOTH, PENIEL, [35.87, 32.0], [36.05, 31.95]]],
+  },
+  "j-danites": {
+    color: "pink", dash: "dashed", label: "The Danites",
+    lines: [[ZORAH, KIRIATH_JEARIM, [35.2, 31.95], [35.25, 32.12], [35.3, 32.4], [35.42, 32.68], [35.57, 32.95], [35.65, 33.2], [35.652, 33.249]]],
+  },
+  "j-naomi": {
+    color: "coral", dash: "dotted", label: "Naomi and Ruth",
+    lines: [[BETHLEHEM, [35.4, 31.8], [35.55, 31.83], [35.75, 31.72], [35.85, 31.45]], [[35.85, 31.45], [35.75, 31.72], [35.55, 31.83], [35.4, 31.8], BETHLEHEM]],
   },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
@@ -317,6 +335,23 @@ export const SHAPES: Record<string, Shape> = {
   "t-zebulun": region("red", "Zebulun", [35.28, 32.74], [[35.15, 32.75], [35.3, 32.95], [35.35, 32.85], [35.42, 32.72], [35.35, 32.65], [35.2, 32.65]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
   "t-asher": region("purple", "Asher", [35.2, 33.05], [[34.97, 32.8], [35.06, 32.93], [35.2, 33.27], [35.37, 33.56], [35.55, 33.5], [35.4, 33.15], [35.3, 32.95], [35.15, 32.75], [35.0, 32.72]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
   "t-naphtali": region("magenta", "Naphtali", [35.5, 32.95], [[35.4, 33.15], [35.55, 33.5], [35.68, 33.35], [35.65, 33.05], [35.62, 32.85], [35.55, 32.72], [35.42, 32.72], [35.35, 32.85], [35.3, 32.95]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+
+  // Judges and Ruth
+  bezek: city(35.4, 32.37, "Bezek", { minZoom: 8, uncertain: "Usually placed at Khirbet Ibziq." }),
+  harosheth: city(35.1, 32.72, "Harosheth-hagoyim", { minZoom: 8, uncertain: "Site unknown; somewhere at the western end of the Jezreel valley." }),
+  kishon: { color: "blue", dash: "solid", label: "Kishon", minZoom: 7, lines: [[[35.32, 32.56], [35.22, 32.62], [35.13, 32.68], [35.08, 32.74], [35.04, 32.79]]] },
+  taanach: city(35.218, 32.52, "Taanach", { minZoom: 8 }),
+  ophrah: city(35.29, 32.61, "Ophrah", { minZoom: 8, uncertain: "Gideon’s Ophrah is unidentified; Afula is one proposal." }),
+  harod: waterLabel(...HAROD, "Spring of Harod", 8),
+  moreh: peak(35.344, 32.62, "Hill of Moreh", { minZoom: 8 }),
+  "mizpah-gilead": city(35.75, 32.13, "Mizpah of Gilead", { minZoom: 7, uncertain: "Site unknown; somewhere in Gilead." }),
+  thebez: city(35.37, 32.32, "Thebez", { minZoom: 8, uncertain: "Usually identified with Tubas." }),
+  zorah: city(...ZORAH, "Zorah", { minZoom: 8 }),
+  timnah: city(34.912, 31.785, "Timnah", { minZoom: 8, uncertain: "Usually identified with Tel Batash." }),
+  sorek: { color: "earth", point: [34.93, 31.76], marker: "none", label: "Valley of Sorek", minZoom: 9 },
+  gibeah: city(35.231, 31.822, "Gibeah", { minZoom: 8, uncertain: "Usually Tell el-Ful, north of Jerusalem." }),
+  mizpah: city(35.213, 31.886, "Mizpah", { minZoom: 8, uncertain: "Usually identified with Tell en-Nasbeh." }),
+  "jabesh-gilead": city(35.665, 32.4, "Jabesh-gilead", { minZoom: 7, uncertain: "Often placed at Tell el-Maqlub." }),
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),

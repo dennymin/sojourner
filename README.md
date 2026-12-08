@@ -29,9 +29,9 @@ https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
 ## Latest changes
 
 <!-- latest-changes:start -->
+- **Judges and Ruth:** All 25 chapters, with 15 new places and three walkable routes: Gideon's pursuit of Midian, the Danites' move to Laish, and Naomi and Ruth's journey between Bethlehem and Moab. A new `BOOKS.md` tracks which books are done and what was left out. ([#27](https://github.com/dennymin/sojourner/pull/27))
 - **Joshua:** All 24 chapters, with 55 new places: the twelve tribes' lands, the crossing and conquest as a walkable route, the cities of refuge, Shiloh, the Philistine cities and the sites later books return to. Earlier books now highlight them too, such as Ai in Genesis 12 and the Arnon and Bashan in Numbers and Deuteronomy. Mount Hermon and Lebanon are now separate. ([#26](https://github.com/dennymin/sojourner/pull/26))
 - **Books tab:** On larger screens the list of books and the chapters scroll on their own, under the tabs and intro, so scrolling to Revelation leaves the chosen chapters where they are. Phones keep one scrolling list. ([#25](https://github.com/dennymin/sojourner/pull/25))
-- **README:** Shows the three latest changes, with a link to this changelog for the rest. `npm run readme` keeps them in step, and a test fails if they drift. ([#24](https://github.com/dennymin/sojourner/pull/24))
 <!-- latest-changes:end -->
 
 See [CHANGELOG.md](CHANGELOG.md) for every change. Each pull request adds its own line at the top of it, then runs

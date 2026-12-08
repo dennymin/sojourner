@@ -1268,5 +1268,95 @@
   "name": "Joshua’s campaigns",
   "description": "Across the Jordan to Gilgal and Jericho, up to Ai and the altar on Mount Ebal, then south with Gibeon’s rescue through the Shephelah to Hebron and Debir, and north to Merom and Hazor.",
   "refs": "Josh 3–11"
+ },
+ "bezek": {
+  "name": "Bezek",
+  "description": "Judah and Simeon defeat Adoni-bezek, who had cut off the thumbs and big toes of seventy kings.",
+  "refs": "Judg 1:4–7; 1 Sam 11:8"
+ },
+ "harosheth": {
+  "name": "Harosheth-hagoyim",
+  "description": "Sisera’s base, from which his nine hundred iron chariots set out.",
+  "refs": "Judg 4:2, 13, 16"
+ },
+ "kishon": {
+  "name": "Kishon",
+  "description": "The torrent that sweeps away Sisera’s army. Elijah later kills the prophets of Baal beside it.",
+  "refs": "Judg 4:7, 13; 5:21; 1 Kgs 18:40; Ps 83:9"
+ },
+ "taanach": {
+  "name": "Taanach",
+  "description": "“The kings came and fought at Taanach by the waters of Megiddo.”",
+  "refs": "Josh 12:21; 17:11; 21:25; Judg 1:27; 5:19"
+ },
+ "ophrah": {
+  "name": "Ophrah",
+  "description": "Gideon’s home, where the angel finds him threshing wheat in a winepress. He later makes a gold ephod here.",
+  "refs": "Judg 6:11–24; 8:27, 32; 9:5"
+ },
+ "harod": {
+  "name": "Spring of Harod",
+  "description": "Gideon camps here, and the army is cut to three hundred by how they drink.",
+  "refs": "Judg 7:1–8"
+ },
+ "moreh": {
+  "name": "Hill of Moreh",
+  "description": "Midian camps in the valley below it before Gideon’s night attack.",
+  "refs": "Judg 7:1"
+ },
+ "mizpah-gilead": {
+  "name": "Mizpah of Gilead",
+  "description": "Jacob and Laban’s heap of witness. Later Jephthah’s home, where his daughter comes out to meet him.",
+  "refs": "Gen 31:49; Judg 10:17; 11:11, 29, 34"
+ },
+ "thebez": {
+  "name": "Thebez",
+  "description": "Abimelech is killed when a woman drops a millstone on his head from its tower.",
+  "refs": "Judg 9:50–55; 2 Sam 11:21"
+ },
+ "zorah": {
+  "name": "Zorah",
+  "description": "Samson’s home town, where the angel announces his birth; he is buried nearby. The Danites set out from here.",
+  "refs": "Josh 15:33; 19:41; Judg 13:2, 25; 16:31; 18:2–11"
+ },
+ "timnah": {
+  "name": "Timnah",
+  "description": "Samson goes down to marry a Philistine woman here, killing a lion on the way.",
+  "refs": "Josh 15:10; 19:43; Judg 14:1–20; 15:6"
+ },
+ "sorek": {
+  "name": "Valley of Sorek",
+  "description": "Home of Delilah.",
+  "refs": "Judg 16:4"
+ },
+ "gibeah": {
+  "name": "Gibeah",
+  "description": "The outrage against the Levite’s concubine starts a war against Benjamin. Later Saul’s home and capital.",
+  "refs": "Josh 18:28; Judg 19:12–30; 20:4–43; 1 Sam 10:26; 11:4; Hos 9:9"
+ },
+ "mizpah": {
+  "name": "Mizpah",
+  "description": "Israel gathers here against Benjamin. Later Samuel judges here and Saul is chosen by lot.",
+  "refs": "Josh 18:26; Judg 20:1–3; 21:1–8; 1 Sam 7:5–16; 10:17; Jer 40:6–41:16"
+ },
+ "jabesh-gilead": {
+  "name": "Jabesh-gilead",
+  "description": "Destroyed for not joining the war, its young women are given to Benjamin. Saul later rescues it, and its men bury him.",
+  "refs": "Judg 21:8–14; 1 Sam 11:1–11; 31:11–13"
+ },
+ "j-gideon": {
+  "name": "Gideon’s pursuit",
+  "description": "From the spring of Harod down to the Jordan and across, past Succoth and Penuel, chasing the kings of Midian toward Karkor.",
+  "refs": "Judg 7–8"
+ },
+ "j-danites": {
+  "name": "The Danites’ move",
+  "description": "Six hundred Danites leave Zorah, camp at Kiriath-jearim, take Micah’s idol in the hill country of Ephraim, and seize Laish.",
+  "refs": "Judg 18"
+ },
+ "j-naomi": {
+  "name": "Naomi and Ruth",
+  "description": "Elimelech’s family leaves Bethlehem for Moab in a famine; Naomi comes back with Ruth.",
+  "refs": "Ruth 1"
  }
 }

@@ -32,7 +32,7 @@ There are none yet.
 ## Ideas not started
 
 - Saving views and preferences, as a properly designed feature
-- The other books of the Bible, shown as "Coming soon"
+- The rest of the Bible, book by book; progress and per-book notes are in `BOOKS.md`
 - People's names, highlighted by chapter
 - Splitting Abraham's route so each chapter shows only its part
 - Undecided: whether to keep highlighting places a chapter doesn't name, such as the

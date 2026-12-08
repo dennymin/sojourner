@@ -68,6 +68,24 @@
     "group": null
    },
    {
+    "key": "j-gideon",
+    "label": "Gideon’s pursuit",
+    "note": "Harod to beyond the Jordan",
+    "group": null
+   },
+   {
+    "key": "j-danites",
+    "label": "The Danites’ move",
+    "note": "Zorah to Laish",
+    "group": null
+   },
+   {
+    "key": "j-naomi",
+    "label": "Naomi and Ruth",
+    "note": "Bethlehem to Moab and back",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -674,6 +692,101 @@
     "label": "Naphtali",
     "note": "West of the Sea of Galilee",
     "group": "Tribal lands"
+   }
+  ]
+ },
+ {
+  "title": "Judges and Ruth",
+  "items": [
+   {
+    "key": "bezek",
+    "label": "Bezek",
+    "note": "Adoni-bezek defeated",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "harosheth",
+    "label": "Harosheth-hagoyim",
+    "note": "Sisera’s base",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "kishon",
+    "label": "Kishon",
+    "note": "Sweeps away Sisera’s army",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "taanach",
+    "label": "Taanach",
+    "note": "Kings fought by Megiddo’s waters",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "ophrah",
+    "label": "Ophrah",
+    "note": "Gideon’s home",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "harod",
+    "label": "Spring of Harod",
+    "note": "Gideon’s three hundred",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "moreh",
+    "label": "Hill of Moreh",
+    "note": "Midian’s camp",
+    "group": "Deborah and Gideon"
+   },
+   {
+    "key": "mizpah-gilead",
+    "label": "Mizpah of Gilead",
+    "note": "Jephthah’s home",
+    "group": "Jephthah and Abimelech"
+   },
+   {
+    "key": "thebez",
+    "label": "Thebez",
+    "note": "The millstone",
+    "group": "Jephthah and Abimelech"
+   },
+   {
+    "key": "zorah",
+    "label": "Zorah",
+    "note": "Samson’s home",
+    "group": "Samson"
+   },
+   {
+    "key": "timnah",
+    "label": "Timnah",
+    "note": "Samson’s wife; the lion",
+    "group": "Samson"
+   },
+   {
+    "key": "sorek",
+    "label": "Valley of Sorek",
+    "note": "Delilah’s home",
+    "group": "Samson"
+   },
+   {
+    "key": "gibeah",
+    "label": "Gibeah",
+    "note": "The Levite’s concubine",
+    "group": "Benjamin’s war"
+   },
+   {
+    "key": "mizpah",
+    "label": "Mizpah",
+    "note": "Israel gathers",
+    "group": "Benjamin’s war"
+   },
+   {
+    "key": "jabesh-gilead",
+    "label": "Jabesh-gilead",
+    "note": "Wives for Benjamin",
+    "group": "Benjamin’s war"
    }
   ]
  },

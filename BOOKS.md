@@ -1,0 +1,39 @@
+# Books on the map
+
+Which books of the Bible are indexed, what each adds, and anything left out or
+uncertain. Chapter lists come from the World English Bible text, checked by hand.
+
+## Indexed
+
+| Book | Added in | Notes |
+| --- | --- | --- |
+| Genesis–Deuteronomy | #1 | Mount Nebo and the Exodus route aren't on the map yet (see Open questions). |
+| Matthew, Mark, Luke, John | #4 | |
+| Acts | #21 | Parthia and Ethiopia (Acts 2, 8) lie off the map and are left out. |
+| Joshua | #26 | Only towns with events or lasting importance; the long boundary lists in chapters 13–19 aren't mapped town by town. Tribal borders are approximate. |
+| Judges, Ruth | #27 | Bochim, Lehi, the rock of Etam, Karkor and the rock of Rimmon have no agreed site and are left out. Ibzan’s Bethlehem (Judg 12:8–10) may be the one in Zebulun, so it isn't highlighted. |
+
+## Not yet indexed
+
+1 Samuel through Malachi (apart from Ruth), and Romans through Revelation.
+
+## Same names, different places
+
+Watch for these when indexing. The better-known site keeps the plain name.
+
+- **Mizpah:** Benjamin (Judg 20; 1 Sam 7), Gilead (Gen 31; Judg 10–11), and others in Josh 11:3 and 15:38
+- **Gath:** the Philistine city; Gath-hepher (Jonah’s home) and Gath-rimmon are different
+- **Bethlehem:** of Judah; another in Zebulun (Josh 19:15)
+- **Hazor, Kedesh, Carmel:** the northern sites; namesakes in Judah (Josh 15; 1 Sam 25)
+- **Seir:** Edom’s mountains; a hill on Judah’s border (Josh 15:10) and Seirah (Judg 3:26)
+- **Beth-shemesh:** in Judah; others in Issachar and Naphtali
+- **Aijalon:** in Dan; another in Zebulun (Judg 12:12)
+- **Ophrah:** Gideon’s, in Manasseh; another in Benjamin (Josh 18:23)
+- **Timnah:** Samson’s, on Judah’s border; another in the hill country (Gen 38)
+- **Moreh:** the hill by the Jezreel valley (Judg 7); the oak of Moreh is at Shechem (Gen 12:6)
+- **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
+- **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
+
+## Open questions
+
+- The Pentateuch has no Exodus route, and Mount Nebo, Rephidim and the wilderness camps aren't on the map yet.
