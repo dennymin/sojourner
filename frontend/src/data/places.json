@@ -1638,5 +1638,50 @@
   "name": "Kedar",
   "description": "Tent-dwelling Arabian tribe of the Syrian desert, descended from Ishmael, famed for flocks and archers.",
   "refs": "Ps 120:5; Song 1:5; Isa 21:16–17; 42:11; 60:7; Jer 2:10; 49:28–29; Ezek 27:21"
+ },
+ "nebo": {
+  "name": "Mount Nebo",
+  "description": "From its top Moses sees the whole promised land, and there he dies. The Moabite town of Nebo lies nearby.",
+  "refs": "Num 33:47; Deut 32:49–50; 34:1–6; Isa 15:2; Jer 48:1, 22"
+ },
+ "dibon": {
+  "name": "Dibon",
+  "description": "Moabite town north of the Arnon, taken by Israel and rebuilt by Gad, later Moab’s again; the Mesha stone was found here.",
+  "refs": "Num 21:30; 32:3, 34; 33:45–46; Josh 13:9, 17; Isa 15:2, 9; Jer 48:18, 22"
+ },
+ "medeba": {
+  "name": "Medeba",
+  "description": "Town on the plateau north of the Arnon. Ammon’s Aramean allies camp here against David.",
+  "refs": "Num 21:30; Josh 13:9, 16; 1 Chr 19:7; Isa 15:2"
+ },
+ "bozrah": {
+  "name": "Bozrah",
+  "description": "Chief city of Edom, home of one of its early kings; the prophets name it for Edom’s judgment.",
+  "refs": "Gen 36:33; 1 Chr 1:44; Isa 34:6; 63:1; Jer 49:13, 22; Amos 1:12; Mic 2:12"
+ },
+ "dedan": {
+  "name": "Dedan",
+  "description": "Arabian caravan city at the oasis of al-Ula, trading with Tyre.",
+  "refs": "Isa 21:13; Jer 25:23; 49:8; Ezek 25:13; 27:20; 38:13"
+ },
+ "tema": {
+  "name": "Tema",
+  "description": "Oasis of northern Arabia on the caravan road; its people bring water to the thirsty.",
+  "refs": "Job 6:19; Isa 21:14; Jer 25:23"
+ },
+ "memphis": {
+  "name": "Memphis (Noph)",
+  "description": "Ancient capital of Lower Egypt, near the pyramids. Its princes are deceived, and Judah’s refugees settle there.",
+  "refs": "Isa 19:13; Jer 2:16; 44:1; 46:14, 19; Ezek 30:13, 16; Hos 9:6"
+ },
+ "zoan": {
+  "name": "Zoan (Tanis)",
+  "description": "Delta city built seven years after Hebron, where God’s wonders were done in Egypt; its princes become fools.",
+  "refs": "Num 13:22; Ps 78:12, 43; Isa 19:11, 13; 30:4; Ezek 30:14"
+ },
+ "javan": {
+  "name": "Javan (Greece)",
+  "description": "The Greeks and the Ionian coast. Isaiah sends news of God’s glory there; Daniel’s goat is the king of Greece.",
+  "refs": "Isa 66:19; Ezek 27:13, 19; Dan 8:21; 10:20; 11:2; Joel 3:6; Zech 9:13"
  }
 }

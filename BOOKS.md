@@ -19,10 +19,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | 1–2 Chronicles | #32 | Mostly retells Samuel and Kings with places already mapped. In the genealogies (1 Chr 1–9) many town names are people (“Mareshah the father of Hebron”) or only give a person’s home town (“the Anathothite”); those aren't highlighted. The tribes are highlighted where they act as tribes (1 Chr 12, 27; 2 Chr 30, 34). Tadmor is cited only from 2 Chr 8:4, because 1 Kgs 9:18 reads Tamar in the NASB. Sheba, Ophir and the Arabians lie off the map. |
 | Ezra, Nehemiah, Esther | #33 | Persia proper lies east of the map, so its label sits at the edge with an arrow. India and Cush (Esth 1:1) are off the map. Ahava, Ono, Tel-melah, Casiphia and most of Nehemiah's small Judean towns have no agreed site or aren't otherwise significant, and aren't mapped. The Hazor of Neh 11:33 is in Benjamin, not the northern city. Family names that match places (“the children of Elam”) aren't highlighted. |
 | Job, Psalms, Proverbs, Ecclesiastes, Song of Songs | #34 | Few places, so most chapters highlight nothing. Zion and Salem are shown as Jerusalem. “On an instrument of Gath” (Ps 8, 81, 84) is “on the Gittith” in the NASB, so Gath isn't highlighted there. Generic “wilderness” and “south” (as a direction) aren't highlighted. Sheba, Ophir, Tarshish, Meshech and Cush are off the map. Amana and Senir (Song 4:8) are peaks of the Hermon range, shown as Hermon. Bath-rabbim, Baal-hamon and Zalmon have no agreed site. |
+| Isaiah | #36 | In the prophets “Ephraim” usually means the northern kingdom, so it lights up Israel, not the tribe. Tarshish, Cush, Put, Lud, Tubal, Seba and Pathros are off the map. Sepharvaim, Hena, Ivvah, Rezeph, Calno, Migron, Gallim, Madmenah, Gebim, Sela (16:1), Elealeh, Jahaz, Sibmah, Jazer and Nimrim have no agreed site or are too small to show. The Aroer of 17:2 is in the oracle against Damascus and is probably not Moab’s. Mount Nebo now appears in Numbers and Deuteronomy, closing one Pentateuch gap. |
 
 ## Not yet indexed
 
-Isaiah through Malachi, and Romans through Revelation.
+Jeremiah through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 
@@ -45,11 +46,14 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Jezreel:** the town by the valley (1 Kgs 18, 21); Ahinoam's Jezreel is in Judah (Josh 15:56; 1 Sam 25:43)
 - **Aphek:** see above; the Aphek of 1 Kgs 20 is east of Galilee, its own card
 - **Riblah:** on the Orontes (2 Kgs 23, 25); the Riblah on Canaan’s border (Num 34:11) may be another
+- **Nebo:** the mountain and Moabite town (Num 32; Deut 34; Isa 15); a Judean town in Ezra 2:29 and Neh 7:33; the Babylonian god in Isa 46:1
+- **Dibon:** Moab’s; another in Judah (Neh 11:25)
+- **Bozrah:** Edom’s; another in Moab (Jer 48:24)
 - **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 
 ## Open questions
 
 
-- The Pentateuch has no Exodus route, and Mount Nebo, Rephidim and the wilderness camps aren't on the map yet.
+- The Pentateuch has no Exodus route, and Rephidim and the wilderness camps aren't on the map yet. (Mount Nebo was added with Isaiah.)
 - Two browser tests have failed once each and passed on rerun ("every visit starts over…" and "loading is a plain screen", the second with "Unexpected end of JSON input"). Worth a look if they keep coming back.

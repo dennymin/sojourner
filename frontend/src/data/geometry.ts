@@ -511,6 +511,17 @@ export const SHAPES: Record<string, Shape> = {
   uz: { color: "earth", point: [36.4, 30.4], marker: "none", label: "Uz", minZoom: 5, uncertain: "Somewhere east of Canaan, perhaps near Edom (Lam 4:21) or in northern Arabia; the site is unknown." },
   kedar: { color: "earth", point: [38.6, 31.2], marker: "none", label: "Kedar", minZoom: 5, uncertain: "A roving tribe of the Syrian and north Arabian desert, not a fixed territory." },
 
+  // Isaiah
+  nebo: peak(35.725, 31.768, "Mount Nebo", { minZoom: 7 }),
+  dibon: city(35.776, 31.5, "Dibon", { minZoom: 8 }),
+  medeba: city(35.795, 31.717, "Medeba", { minZoom: 8 }),
+  bozrah: city(35.61, 30.73, "Bozrah", { minZoom: 7 }),
+  dedan: city(37.92, 26.62, "Dedan", { minZoom: 5 }),
+  tema: city(38.55, 27.63, "Tema", { minZoom: 5 }),
+  memphis: city(31.255, 29.845, "Memphis", { minZoom: 6 }),
+  zoan: city(31.88, 30.976, "Zoan", { minZoom: 6 }),
+  javan: { color: "earth", point: [21.8, 39.3], marker: "none", label: "Javan (Greece)", minZoom: 4 },
+
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),
   capernaum: city(35.575, 32.881, "Capernaum", { minZoom: 6 }),
