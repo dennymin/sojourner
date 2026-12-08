@@ -1199,6 +1199,23 @@
   ]
  },
  {
+  "title": "Poetry",
+  "items": [
+   {
+    "key": "uz",
+    "label": "Land of Uz",
+    "note": "Job’s homeland",
+    "group": "Poetry"
+   },
+   {
+    "key": "kedar",
+    "label": "Kedar",
+    "note": "Tents of Kedar",
+    "group": "Poetry"
+   }
+  ]
+ },
+ {
   "title": "Gospels",
   "items": [
    {

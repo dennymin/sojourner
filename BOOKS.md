@@ -18,10 +18,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | 2 Kings | #31 | The Gilgal of 2 Kgs 2:1 and 4:38 is probably a hill-country town near Bethel, not Joshua’s camp, so it isn't highlighted. Halah, Habor, Sepharvaim, Avva, Hena, Ivvah, Rezeph, Telassar, Kir, Sela, Ibleam and Gur have uncertain sites and aren't mapped. Ethiopia (Cush) lies off the map. The mountains of Ararat (Gen 8:4) were missing from Genesis and are now added. |
 | 1–2 Chronicles | #32 | Mostly retells Samuel and Kings with places already mapped. In the genealogies (1 Chr 1–9) many town names are people (“Mareshah the father of Hebron”) or only give a person’s home town (“the Anathothite”); those aren't highlighted. The tribes are highlighted where they act as tribes (1 Chr 12, 27; 2 Chr 30, 34). Tadmor is cited only from 2 Chr 8:4, because 1 Kgs 9:18 reads Tamar in the NASB. Sheba, Ophir and the Arabians lie off the map. |
 | Ezra, Nehemiah, Esther | #33 | Persia proper lies east of the map, so its label sits at the edge with an arrow. India and Cush (Esth 1:1) are off the map. Ahava, Ono, Tel-melah, Casiphia and most of Nehemiah's small Judean towns have no agreed site or aren't otherwise significant, and aren't mapped. The Hazor of Neh 11:33 is in Benjamin, not the northern city. Family names that match places (“the children of Elam”) aren't highlighted. |
+| Job, Psalms, Proverbs, Ecclesiastes, Song of Songs | #34 | Few places, so most chapters highlight nothing. Zion and Salem are shown as Jerusalem. “On an instrument of Gath” (Ps 8, 81, 84) is “on the Gittith” in the NASB, so Gath isn't highlighted there. Generic “wilderness” and “south” (as a direction) aren't highlighted. Sheba, Ophir, Tarshish, Meshech and Cush are off the map. Amana and Senir (Song 4:8) are peaks of the Hermon range, shown as Hermon. Bath-rabbim, Baal-hamon and Zalmon have no agreed site. |
 
 ## Not yet indexed
 
-Job through Malachi, and Romans through Revelation.
+Isaiah through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 
@@ -48,6 +49,8 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 
 ## Open questions
+
+- Split scrolling of books and chapters is desktop-only (wider than 800px and taller than 500px), because it was too cramped on phones.
 
 - The Pentateuch has no Exodus route, and Mount Nebo, Rephidim and the wilderness camps aren't on the map yet.
 - Two browser tests have failed once each and passed on rerun ("every visit starts over…" and "loading is a plain screen", the second with "Unexpected end of JSON input"). Worth a look if they keep coming back.

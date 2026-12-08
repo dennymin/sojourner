@@ -33,7 +33,7 @@ describe("data", () => {
   });
   it("has every chapter of each indexed book", () => {
     const counts = Object.fromEntries(Object.entries(CHAPTERS).map(([b, c]) => [b, Object.keys(c).length]));
-    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Joshua: 24, Judges: 21, Ruth: 4, "1 Samuel": 31, "2 Samuel": 24, "1 Kings": 22, "2 Kings": 25, "1 Chronicles": 29, "2 Chronicles": 36, Ezra: 10, Nehemiah: 13, Esther: 10, Matthew: 28, Mark: 16, Luke: 24, John: 21, Acts: 28 });
+    expect(counts).toEqual({ Genesis: 50, Exodus: 40, Leviticus: 27, Numbers: 36, Deuteronomy: 34, Joshua: 24, Judges: 21, Ruth: 4, "1 Samuel": 31, "2 Samuel": 24, "1 Kings": 22, "2 Kings": 25, "1 Chronicles": 29, "2 Chronicles": 36, Ezra: 10, Nehemiah: 13, Esther: 10, Job: 42, Psalms: 150, Proverbs: 31, Ecclesiastes: 12, "Song of Solomon": 8, Matthew: 28, Mark: 16, Luke: 24, John: 21, Acts: 28 });
   });
   it("combines chapters without duplicates", () => {
     const both = keysFor("Genesis", [2, 10]);
@@ -76,7 +76,8 @@ describe("search", () => {
     expect(search("Gen 11:31-12:20")).toEqual(search("Gen 11-12"));
     expect(search("GEN12")).toEqual(search("gen. 12"));
     expect(search("Song of Solomon 1")!.has("en-gedi")).toBe(true);
-    expect(search("Song of Solomon 3")!.size).toBe(0);
+    expect(search("Song of Solomon 3")!.has("lebanon")).toBe(true);
+    expect(search("Proverbs 1")!.size).toBe(0);
   });
   it("treats single-chapter book references as verses", () => {
     expect(parseRefs("Obad 1–21")).toEqual([{ book: "obad", from: 1, to: 1 }]);
