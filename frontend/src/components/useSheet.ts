@@ -9,8 +9,9 @@ const PEEK = 72;
 const DRAG_START = 6;
 /** A flick faster than this (px per ms) moves on a stop regardless of distance. */
 const FLICK = 0.5;
-/** When the panel sits at the bottom; matches the media query in globals.css. */
-export const SHEET_QUERY = "(max-width: 800px), (max-height: 500px)";
+/** When the panel sits at the bottom: narrow windows, and phones on their side. A short desktop
+    window (split screen) keeps the side panel. Matches the media query in globals.css. */
+export const SHEET_QUERY = "(max-width: 800px), (max-height: 500px) and (pointer: coarse)";
 
 /** Stop heights in px; keep in step with the .panel heights in globals.css. */
 const heights = (viewport: number): Record<Sheet, number> => ({ peek: PEEK, half: viewport * 0.48, full: viewport - 96 });

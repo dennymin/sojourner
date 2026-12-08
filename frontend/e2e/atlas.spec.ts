@@ -297,6 +297,26 @@ test("fits a phone without sideways scrolling or covering the scale", async ({ b
   await context.close();
 });
 
+/** The books and chapters scroll as two lists, and the panel around them doesn't scroll. */
+async function expectSplitLists(page: Page) {
+  await tab(page, "Books of the Bible").click();
+  const lists = page.locator(".books > *");
+  await expect(lists).toHaveCount(2);
+  for (const list of await lists.all()) {
+    expect(await list.evaluate((e) => getComputedStyle(e).overflowY)).toBe("auto");
+    expect(await list.evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThan(40);
+  }
+  expect(await page.locator(".books nav").evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+  expect(await page.locator(".panel-body").evaluate((e) => e.scrollHeight <= e.clientHeight + 1)).toBe(true);
+}
+
+test("a short window, as in split screen, keeps the side panel and its two lists", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 450 });
+  await open(page);
+  expect(await page.locator(".panel").evaluate((e) => getComputedStyle(e).position)).not.toBe("absolute");
+  await expectSplitLists(page);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -406,6 +426,12 @@ test.describe("on a phone", () => {
     expect(await top(".books > div")).toBe(0);
     await swipe(page, nav.x + 40, nav.y + 30, 40);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "half");
+  });
+
+  test("keeps the books and chapters as two lists in landscape", async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await open(page);
+    await expectSplitLists(page);
   });
 
   test("collapses in landscape too", async ({ page }) => {
