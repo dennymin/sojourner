@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **Header:** A line now separates the title and theme switch from the list, matching the footer. The "Where the patriarchs settled" subtitle is gone now that the atlas reaches past Genesis, and the lowered panel on phones is a little slimmer. ([#23](https://github.com/dennymin/sojourner/pull/23))
 - **Footer:** The note that borders and routes are approximate stays at the bottom of the panel while the list scrolls. On phones it hides when the panel is lowered. ([#22](https://github.com/dennymin/sojourner/pull/22))
 - **Acts:** All 28 chapters, with 74 new places in a new Acts section of the legend, and Paul's three journeys and his voyage to Rome as walkable routes (198 entries in total). The map now reaches west to Rome. Elam also highlights in Genesis 10, and Cyrene in the crucifixion chapters. ([#21](https://github.com/dennymin/sojourner/pull/21))
 - **Legend keeps the chapters:** Switching between Books and Legend no longer resets the map. The legend opens with the chosen chapters' places ticked; tick more to add them, or untick one to hide it while its chapter stays chosen. The Selected box stays on both tabs. ([#20](https://github.com/dennymin/sojourner/pull/20))

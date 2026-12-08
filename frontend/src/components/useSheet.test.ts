@@ -9,5 +9,5 @@ it("settles on the nearest stop, or the next one along after a flick", () => {
   expect(settle(400, 1, 800)).toBe("full");
   expect(settle(370, -1, 800)).toBe("peek");
   expect(settle(704, 1, 800)).toBe("full");
-  expect(settle(84, -1, 800)).toBe("peek");
+  expect(settle(72, -1, 800)).toBe("peek");
 });

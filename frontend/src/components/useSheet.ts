@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, typ
 export type Sheet = "peek" | "half" | "full";
 
 const ORDER: Sheet[] = ["peek", "half", "full"];
-const PEEK = 84;
+// Grip, title row and the line under it.
+const PEEK = 72;
 const DRAG_START = 6;
 /** A flick faster than this (px per ms) moves on a stop regardless of distance. */
 const FLICK = 0.5;

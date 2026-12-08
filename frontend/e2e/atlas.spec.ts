@@ -271,7 +271,7 @@ test.describe("on a phone", () => {
     expect(await height(page, ".panel")).toBe(405);
     await drag(page, 340);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "peek");
-    await expect.poll(() => height(page, ".panel")).toBe(84);
+    await expect.poll(() => height(page, ".panel")).toBe(72);
     await expect(page.locator(".panel-body")).toBeHidden();
     await drag(page, -700);
     await expect(page.locator(".panel")).toHaveAttribute("data-sheet", "full");
@@ -364,7 +364,7 @@ test.describe("on a phone", () => {
     await page.setViewportSize({ width: 844, height: 390 });
     await open(page);
     await page.getByRole("button", { name: "Collapse panel", exact: true }).tap();
-    await expect.poll(() => height(page, ".panel")).toBe(84);
+    await expect.poll(() => height(page, ".panel")).toBe(72);
   });
 
   test("the theme switch still works inside the drag area", async ({ page }) => {
