@@ -86,6 +86,18 @@
     "group": null
    },
    {
+    "key": "j-ark",
+    "label": "The ark’s journey",
+    "note": "Ebenezer to Kiriath-jearim",
+    "group": null
+   },
+   {
+    "key": "j-david",
+    "label": "David on the run",
+    "note": "Gibeah to Ziklag",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -791,6 +803,113 @@
   ]
  },
  {
+  "title": "1 Samuel",
+  "items": [
+   {
+    "key": "ebenezer",
+    "label": "Ebenezer",
+    "note": "The ark lost",
+    "group": "Samuel and the ark"
+   },
+   {
+    "key": "antipatris",
+    "label": "Aphek",
+    "note": "The Philistine camp",
+    "group": "Samuel and the ark"
+   },
+   {
+    "key": "amalek",
+    "label": "Amalekites",
+    "note": "Desert raiders",
+    "group": "Samuel and the ark"
+   },
+   {
+    "key": "michmash",
+    "label": "Michmash",
+    "note": "Jonathan’s climb",
+    "group": "Saul"
+   },
+   {
+    "key": "endor",
+    "label": "Endor",
+    "note": "The medium",
+    "group": "Saul"
+   },
+   {
+    "key": "shunem",
+    "label": "Shunem",
+    "note": "Philistine camp",
+    "group": "Saul"
+   },
+   {
+    "key": "gilboa",
+    "label": "Mount Gilboa",
+    "note": "Saul and Jonathan fall",
+    "group": "Saul"
+   },
+   {
+    "key": "elah",
+    "label": "Valley of Elah",
+    "note": "David and Goliath",
+    "group": "David and Saul"
+   },
+   {
+    "key": "nob",
+    "label": "Nob",
+    "note": "The holy bread",
+    "group": "David and Saul"
+   },
+   {
+    "key": "adullam",
+    "label": "Adullam",
+    "note": "David’s cave",
+    "group": "David and Saul"
+   },
+   {
+    "key": "keilah",
+    "label": "Keilah",
+    "note": "David saves it",
+    "group": "David and Saul"
+   },
+   {
+    "key": "ziph",
+    "label": "Ziph",
+    "note": "Betrayed by the Ziphites",
+    "group": "David and Saul"
+   },
+   {
+    "key": "maon",
+    "label": "Maon",
+    "note": "Saul nearly catches David",
+    "group": "David and Saul"
+   },
+   {
+    "key": "carmel-judah",
+    "label": "Carmel (Judah)",
+    "note": "Nabal and Abigail",
+    "group": "David and Saul"
+   },
+   {
+    "key": "en-gedi",
+    "label": "En-gedi",
+    "note": "David spares Saul",
+    "group": "David and Saul"
+   },
+   {
+    "key": "ziklag",
+    "label": "Ziklag",
+    "note": "David’s town; burned",
+    "group": "David and Saul"
+   },
+   {
+    "key": "besor",
+    "label": "Brook Besor",
+    "note": "The tired two hundred",
+    "group": "David and Saul"
+   }
+  ]
+ },
+ {
   "title": "Gospels",
   "items": [
    {
@@ -1094,7 +1213,7 @@
    },
    {
     "key": "antipatris",
-    "label": "Antipatris",
+    "label": "Aphek (Antipatris)",
     "note": "Paul under guard",
     "group": "Judea and Syria"
    },

@@ -4,6 +4,7 @@ What has changed in Sojourner, newest first.
 
 ## 2026-12-07
 
+- **1 Samuel:** All 31 chapters, with 15 new places, among them Michmash, the valley of Elah, Adullam, En-gedi, Ziklag and Mount Gilboa. Two new routes follow the ark's journey through Philistia and David's flight from Saul. Aphek and Antipatris are now one card, and the Amalekites appear from Exodus onward. ([#28](https://github.com/dennymin/sojourner/pull/28))
 - **Judges and Ruth:** All 25 chapters, with 15 new places and three walkable routes: Gideon's pursuit of Midian, the Danites' move to Laish, and Naomi and Ruth's journey between Bethlehem and Moab. A new `BOOKS.md` tracks which books are done and what was left out. ([#27](https://github.com/dennymin/sojourner/pull/27))
 - **Joshua:** All 24 chapters, with 55 new places: the twelve tribes' lands, the crossing and conquest as a walkable route, the cities of refuge, Shiloh, the Philistine cities and the sites later books return to. Earlier books now highlight them too, such as Ai in Genesis 12 and the Arnon and Bashan in Numbers and Deuteronomy. Mount Hermon and Lebanon are now separate. ([#26](https://github.com/dennymin/sojourner/pull/26))
 - **Books tab:** On larger screens the list of books and the chapters scroll on their own, under the tabs and intro, so scrolling to Revelation leaves the chosen chapters where they are. Phones keep one scrolling list. ([#25](https://github.com/dennymin/sojourner/pull/25))

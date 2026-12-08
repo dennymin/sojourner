@@ -139,6 +139,22 @@ const ZORAH: LngLat = [34.987, 31.764];
 const KIRIATH_JEARIM: LngLat = [35.1, 31.805];
 const BETHLEHEM: LngLat = [35.202, 31.705];
 
+// 1 Samuel
+const EBENEZER: LngLat = [34.97, 32.105];
+const ASHDOD: LngLat = [34.656, 31.754];
+const GATH: LngLat = [34.846, 31.7];
+const EKRON: LngLat = [34.851, 31.78];
+const BETH_SHEMESH: LngLat = [34.975, 31.751];
+const GIBEAH: LngLat = [35.231, 31.822];
+const NOB: LngLat = [35.24, 31.795];
+const ADULLAM: LngLat = [34.96, 31.65];
+const KEILAH: LngLat = [34.99, 31.61];
+const ZIPH: LngLat = [35.12, 31.48];
+const MAON: LngLat = [35.13, 31.41];
+const CARMEL_JUDAH: LngLat = [35.13, 31.425];
+const EN_GEDI: LngLat = [35.39, 31.46];
+const ZIKLAG: LngLat = [34.68, 31.38];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -193,6 +209,17 @@ export const SHAPES: Record<string, Shape> = {
   "j-naomi": {
     color: "coral", dash: "dotted", label: "Naomi and Ruth",
     lines: [[BETHLEHEM, [35.4, 31.8], [35.55, 31.83], [35.75, 31.72], [35.85, 31.45]], [[35.85, 31.45], [35.75, 31.72], [35.55, 31.83], [35.4, 31.8], BETHLEHEM]],
+  },
+  "j-ark": {
+    color: "amber", dash: "dotted", label: "The ark",
+    lines: [[EBENEZER, ASHDOD, GATH, EKRON, BETH_SHEMESH, KIRIATH_JEARIM]],
+  },
+  "j-david": {
+    color: "purple", dash: "dashed", label: "David",
+    lines: [[
+      GIBEAH, [35.233, 31.853], NOB, GATH, ADULLAM, [35.25, 31.72], [35.5, 31.82], [35.75, 31.6], [35.75, 31.4],
+      [35.75, 31.6], [35.5, 31.82], [35.25, 31.72], KEILAH, ZIPH, MAON, EN_GEDI, CARMEL_JUDAH, ZIPH, GATH, ZIKLAG,
+    ]],
   },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
@@ -352,6 +379,24 @@ export const SHAPES: Record<string, Shape> = {
   gibeah: city(35.231, 31.822, "Gibeah", { minZoom: 8, uncertain: "Usually Tell el-Ful, north of Jerusalem." }),
   mizpah: city(35.213, 31.886, "Mizpah", { minZoom: 8, uncertain: "Usually identified with Tell en-Nasbeh." }),
   "jabesh-gilead": city(35.665, 32.4, "Jabesh-gilead", { minZoom: 7, uncertain: "Often placed at Tell el-Maqlub." }),
+
+  // 1 Samuel
+  ebenezer: city(...EBENEZER, "Ebenezer", { minZoom: 8, uncertain: "Often placed at Izbet Sartah, near Aphek; the stone of 1 Samuel 7 may mark a different spot." }),
+  amalek: { color: "earth", point: [34.5, 30.6], marker: "none", label: "Amalekites", minZoom: 6, uncertain: "A roving people of the Negev and Sinai, not a fixed territory." },
+  michmash: city(35.28, 31.873, "Michmash", { minZoom: 8 }),
+  endor: city(35.38, 32.64, "Endor", { minZoom: 8 }),
+  shunem: city(35.33, 32.608, "Shunem", { minZoom: 8 }),
+  gilboa: peak(35.42, 32.47, "Mount Gilboa", { minZoom: 7 }),
+  elah: { color: "earth", point: [34.96, 31.69], marker: "none", label: "Valley of Elah", minZoom: 8 },
+  nob: city(...NOB, "Nob", { minZoom: 9, uncertain: "Near Jerusalem, perhaps on Mount Scopus; the site is unknown." }),
+  adullam: city(...ADULLAM, "Adullam", { minZoom: 8 }),
+  keilah: city(...KEILAH, "Keilah", { minZoom: 8 }),
+  ziph: city(...ZIPH, "Ziph", { minZoom: 8 }),
+  maon: city(...MAON, "Maon", { minZoom: 8 }),
+  "carmel-judah": city(...CARMEL_JUDAH, "Carmel", { minZoom: 9 }),
+  "en-gedi": city(...EN_GEDI, "En-gedi", { minZoom: 7 }),
+  ziklag: city(...ZIKLAG, "Ziklag", { minZoom: 7, uncertain: "Site debated; Tel Sera and Khirbet a-Ra'i are proposed." }),
+  besor: { color: "blue", dash: "dashed", label: "Brook Besor", minZoom: 8, lines: [[[34.85, 31.15], [34.62, 31.27], [34.42, 31.37], [34.33, 31.45]]] },
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),

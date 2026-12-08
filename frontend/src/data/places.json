@@ -491,8 +491,8 @@
  },
  "ramah": {
   "name": "Ramah",
-  "description": "“A voice was heard in Ramah”: Matthew quotes Jeremiah of Rachel weeping for her children.",
-  "refs": "Josh 18:25; Jer 31:15; Matt 2:18"
+  "description": "Samuel’s home (Ramathaim), where he judges Israel, the elders ask for a king, and he is buried. Matthew quotes Jeremiah of Rachel weeping in Ramah.",
+  "refs": "Josh 18:25; 1 Sam 1:19; 7:17; 8:4; 15:34; 16:13; 19:18–24; 25:1; 28:3; Jer 31:15; Matt 2:18"
  },
  "sodom": {
   "name": "Sodom and Gomorrah",
@@ -625,9 +625,9 @@
   "refs": "Josh 11:22; 13:3; 15:46–47; 1 Sam 5:1–7; Acts 8:40"
  },
  "antipatris": {
-  "name": "Antipatris",
-  "description": "Night stop for the soldiers taking Paul from Jerusalem to Caesarea.",
-  "refs": "Acts 23:31"
+  "name": "Aphek (Antipatris)",
+  "description": "Aphek, where the Philistines camp before taking the ark. Rebuilt by Herod as Antipatris, it is the soldiers’ night stop when they take Paul to Caesarea.",
+  "refs": "Josh 12:18; 1 Sam 4:1; Acts 23:31"
  },
  "ptolemais": {
   "name": "Ptolemais",
@@ -1358,5 +1358,95 @@
   "name": "Naomi and Ruth",
   "description": "Elimelech’s family leaves Bethlehem for Moab in a famine; Naomi comes back with Ruth.",
   "refs": "Ruth 1"
+ },
+ "ebenezer": {
+  "name": "Ebenezer",
+  "description": "Israel camps here and loses the ark to the Philistines. Samuel later sets up a stone he names Ebenezer, “stone of help”.",
+  "refs": "1 Sam 4:1; 5:1; 7:12"
+ },
+ "amalek": {
+  "name": "Amalekites",
+  "description": "Desert raiders of the Negev and Sinai, Israel’s old enemy from Rephidim to Saul and David.",
+  "refs": "Gen 14:7; Ex 17:8–16; Num 13:29; 14:25, 43–45; 24:20; Deut 25:17–19; Judg 3:13; 5:14; 6:3, 33; 7:12; 10:12; 12:15; 1 Sam 14:48; 15:2–33; 27:8; 28:18; 30:1–20"
+ },
+ "michmash": {
+  "name": "Michmash",
+  "description": "Jonathan and his armour-bearer climb the cliff and rout the Philistine garrison.",
+  "refs": "1 Sam 13:2–23; 14:5, 31; Isa 10:28; Neh 11:31"
+ },
+ "endor": {
+  "name": "Endor",
+  "description": "Saul consults a medium the night before his last battle.",
+  "refs": "Josh 17:11; 1 Sam 28:7–25; Ps 83:10"
+ },
+ "shunem": {
+  "name": "Shunem",
+  "description": "The Philistines camp here before the battle of Gilboa. Later Elisha raises the Shunammite’s son.",
+  "refs": "Josh 19:18; 1 Sam 28:4; 2 Kgs 4:8–37"
+ },
+ "gilboa": {
+  "name": "Mount Gilboa",
+  "description": "Saul and Jonathan fall in battle on its slopes.",
+  "refs": "1 Sam 28:4; 31:1–8; 2 Sam 1:6, 21"
+ },
+ "elah": {
+  "name": "Valley of Elah",
+  "description": "David kills Goliath here.",
+  "refs": "1 Sam 17:2, 19; 21:9"
+ },
+ "nob": {
+  "name": "Nob",
+  "description": "The priests give David the holy bread and Goliath’s sword; Saul has them killed.",
+  "refs": "1 Sam 21:1–9; 22:9–19; Isa 10:32; Neh 11:32"
+ },
+ "adullam": {
+  "name": "Adullam",
+  "description": "David hides in its cave and gathers four hundred men.",
+  "refs": "Gen 38:1, 12, 20; Josh 12:15; 15:35; 1 Sam 22:1–2; 2 Sam 23:13"
+ },
+ "keilah": {
+  "name": "Keilah",
+  "description": "David saves it from the Philistines, then must flee before its people hand him over.",
+  "refs": "Josh 15:44; 1 Sam 23:1–13"
+ },
+ "ziph": {
+  "name": "Ziph",
+  "description": "The Ziphites twice betray David’s hiding place to Saul.",
+  "refs": "Josh 15:55; 1 Sam 23:14–24; 26:1–2; Ps 54"
+ },
+ "maon": {
+  "name": "Maon",
+  "description": "Saul nearly corners David in its wilderness; Nabal lives nearby.",
+  "refs": "Josh 15:55; 1 Sam 23:24–28; 25:2"
+ },
+ "carmel-judah": {
+  "name": "Carmel (Judah)",
+  "description": "Nabal’s town, where Abigail meets David with gifts. Not Mount Carmel.",
+  "refs": "Josh 15:55; 1 Sam 15:12; 25:2–40"
+ },
+ "en-gedi": {
+  "name": "En-gedi",
+  "description": "Oasis by the Dead Sea where David spares Saul in a cave.",
+  "refs": "Josh 15:62; 1 Sam 23:29; 24:1–22; Song 1:14; Ezek 47:10"
+ },
+ "ziklag": {
+  "name": "Ziklag",
+  "description": "Given to David by Achish of Gath. Amalekites burn it, and David pursues them.",
+  "refs": "Josh 15:31; 19:5; 1 Sam 27:6; 30:1–26; 2 Sam 1:1"
+ },
+ "besor": {
+  "name": "Brook Besor",
+  "description": "Two hundred of David’s men, too worn out to go on, stay by the brook.",
+  "refs": "1 Sam 30:9–10, 21"
+ },
+ "j-ark": {
+  "name": "The ark’s journey",
+  "description": "Lost at Ebenezer, the ark is taken to Ashdod, Gath and Ekron, plaguing each city, until the Philistines send it on a cart to Beth-shemesh. It rests at Kiriath-jearim.",
+  "refs": "1 Sam 4–7"
+ },
+ "j-david": {
+  "name": "David on the run",
+  "description": "From Saul’s court to Samuel at Ramah, the priests at Nob, Gath and the cave of Adullam, Moab, Keilah, the wildernesses of Ziph, Maon and En-gedi, and at last to Ziklag.",
+  "refs": "1 Sam 19–27"
  }
 }
