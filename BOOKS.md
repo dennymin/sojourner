@@ -14,10 +14,11 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Judges, Ruth | #27 | Bochim, Lehi, the rock of Etam, Karkor and the rock of Rimmon have no agreed site and are left out. Ibzan’s Bethlehem (Judg 12:8–10) may be the one in Zebulun, so it isn't highlighted. |
 | 1 Samuel | #28 | Ramathaim-zophim, Naioth and Ramah are all shown as Ramah. Mizpeh of Moab (22:3), the hill of Hachilah, Horesh and the Ziklag raids' towns (30:27–31) aren't mapped. Aphek here is the coastal one later called Antipatris. |
 | 2 Samuel | #29 | Zion and the city of David are shown as Jerusalem. Bahurim, Lo-debar, Helam, Tob, Maacah and the King’s Valley aren't mapped: their sites are unknown or too close to Jerusalem to show apart. The mighty men's home towns (ch. 23) aren't highlighted. |
+| 1 Kings | #30 | Gihon and En-rogel are shown as Jerusalem. Ophir, Sheba and Tarshish lie off the map. Solomon’s district towns (ch. 4) that have no agreed site, Gibbethon, Tiphsah and Tishbe aren't mapped. Jezreel the town is now apart from the valley; 1 Sam 29 and 2 Sam 4 moved to the town. The Hittite Empire card no longer cites 1 Kings 10:29 or 2 Kings 7:6: those are the Neo-Hittite kingdoms. |
 
 ## Not yet indexed
 
-1 Kings through Malachi, and Romans through Revelation.
+2 Kings through Malachi, and Romans through Revelation.
 
 ## Same names, different places
 
@@ -37,9 +38,12 @@ Watch for these when indexing. The better-known site keeps the plain name.
 - **Geshur:** the Aramean kingdom (2 Sam 3, 13); the Geshurites near Philistia (Josh 13:2; 1 Sam 27:8) are another people
 - **Aroer:** on the Arnon; others near Rabbah (Josh 13:25), in Judah (1 Sam 30:28) and maybe Judg 11:33
 - **Rabbah:** of the Ammonites; another in Judah (Josh 15:60)
+- **Jezreel:** the town by the valley (1 Kgs 18, 21); Ahinoam's Jezreel is in Judah (Josh 15:56; 1 Sam 25:43)
+- **Aphek:** see above; the Aphek of 1 Kgs 20 is east of Galilee, its own card
 - **Debir:** Kiriath-sepher; other Debirs in Josh 13:26 and 15:7
 - **Gilgal:** by Jericho; others in Josh 12:23 and possibly Deut 11:30
 
 ## Open questions
 
 - The Pentateuch has no Exodus route, and Mount Nebo, Rephidim and the wilderness camps aren't on the map yet.
+- Two browser tests have failed once each and passed on rerun ("every visit starts over…" and "loading is a plain screen", the second with "Unexpected end of JSON input"). Worth a look if they keep coming back.

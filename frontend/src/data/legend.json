@@ -110,6 +110,12 @@
     "group": null
    },
    {
+    "key": "j-elijah",
+    "label": "Elijah",
+    "note": "Cherith, Zarephath, Carmel, Horeb",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -971,6 +977,89 @@
     "label": "Aroer",
     "note": "Where the census starts",
     "group": "The census"
+   }
+  ]
+ },
+ {
+  "title": "1 Kings",
+  "items": [
+   {
+    "key": "anathoth",
+    "label": "Anathoth",
+    "note": "Abiathar banished",
+    "group": "Solomon"
+   },
+   {
+    "key": "gebal",
+    "label": "Gebal (Byblos)",
+    "note": "Temple builders",
+    "group": "Solomon"
+   },
+   {
+    "key": "ezion-geber",
+    "label": "Ezion-geber",
+    "note": "Solomon’s fleet",
+    "group": "Solomon"
+   },
+   {
+    "key": "tirzah",
+    "label": "Tirzah",
+    "note": "Israel’s first capital",
+    "group": "The divided kingdom"
+   },
+   {
+    "key": "samaria",
+    "label": "Samaria",
+    "note": "Omri’s new capital",
+    "group": "The divided kingdom"
+   },
+   {
+    "key": "cherith",
+    "label": "Brook Cherith",
+    "note": "Fed by ravens",
+    "group": "Elijah"
+   },
+   {
+    "key": "zarephath",
+    "label": "Zarephath",
+    "note": "The widow’s flour and oil",
+    "group": "Elijah"
+   },
+   {
+    "key": "carmel",
+    "label": "Mount Carmel",
+    "note": "Fire from heaven",
+    "group": "Elijah"
+   },
+   {
+    "key": "jezreel",
+    "label": "Jezreel",
+    "note": "Naboth’s vineyard",
+    "group": "Elijah"
+   },
+   {
+    "key": "mt-sinai",
+    "label": "Horeb",
+    "note": "The still small voice",
+    "group": "Elijah"
+   },
+   {
+    "key": "abel-meholah",
+    "label": "Abel-meholah",
+    "note": "Elisha called",
+    "group": "Elijah"
+   },
+   {
+    "key": "aphek-golan",
+    "label": "Aphek (east of Galilee)",
+    "note": "Ben-hadad defeated",
+    "group": "Ahab and Aram"
+   },
+   {
+    "key": "ramoth-gilead",
+    "label": "Ramoth-gilead",
+    "note": "Ahab dies in battle",
+    "group": "Ahab and Aram"
    }
   ]
  },

@@ -92,7 +92,7 @@
  "hittite": {
   "name": "Hittite Empire",
   "description": "The great Anatolian empire; Joshua 1:4 calls the land toward the Euphrates “all the land of the Hittites.”",
-  "refs": "Josh 1:4; 1 Kings 10:29; 2 Kings 7:6"
+  "refs": "Josh 1:4"
  },
  "neohittite": {
   "name": "Neo-Hittite kingdoms",
@@ -1498,5 +1498,50 @@
   "name": "Joab’s census",
   "description": "Joab’s officers cross the Jordan to Aroer, go up through Gilead to Dan, round to Sidon and Tyre, and down to Beersheba before returning to Jerusalem.",
   "refs": "2 Sam 24:4–8"
+ },
+ "anathoth": {
+  "name": "Anathoth",
+  "description": "Levite town north of Jerusalem. Solomon banishes the priest Abiathar here; later Jeremiah’s home.",
+  "refs": "Josh 21:18; 1 Kgs 2:26; Jer 1:1; 11:21–23; 32:7–9"
+ },
+ "gebal": {
+  "name": "Gebal (Byblos)",
+  "description": "Phoenician port north of Sidon whose craftsmen help prepare stone and timber for Solomon’s temple.",
+  "refs": "Josh 13:5; 1 Kgs 5:18; Ezek 27:9"
+ },
+ "ezion-geber": {
+  "name": "Ezion-geber",
+  "description": "Port at the head of the Gulf of Aqaba, near Elath. Israel camps here in the wilderness; Solomon builds a fleet here for Ophir, and Jehoshaphat’s ships are wrecked.",
+  "refs": "Num 33:35–36; Deut 2:8; 1 Kgs 9:26–28; 22:48"
+ },
+ "tirzah": {
+  "name": "Tirzah",
+  "description": "Capital of the northern kingdom under Jeroboam, Baasha and their successors, until Omri moves it to Samaria.",
+  "refs": "Josh 12:24; 1 Kgs 14:17; 15:21, 33; 16:6–23; Song 6:4"
+ },
+ "cherith": {
+  "name": "Brook Cherith",
+  "description": "East of the Jordan, where ravens feed Elijah during the drought.",
+  "refs": "1 Kgs 17:3–7"
+ },
+ "jezreel": {
+  "name": "Jezreel",
+  "description": "Ahab’s second royal city. Elijah runs before his chariot here, and Naboth is killed for his vineyard. Jehu later kills Jezebel and Joram here.",
+  "refs": "Josh 19:18; 1 Sam 29:1, 11; 2 Sam 4:4; 1 Kgs 18:45–46; 21:1–23; 2 Kgs 9:15–37; 10:1–11; Hos 1:4"
+ },
+ "abel-meholah": {
+  "name": "Abel-meholah",
+  "description": "Elisha’s home, where Elijah finds him ploughing and throws his cloak over him.",
+  "refs": "Judg 7:22; 1 Kgs 4:12; 19:16–21"
+ },
+ "aphek-golan": {
+  "name": "Aphek (east of Galilee)",
+  "description": "Ben-hadad of Aram is defeated here, and the city wall falls on his army. Not the coastal Aphek.",
+  "refs": "1 Kgs 20:26–30; 2 Kgs 13:17"
+ },
+ "j-elijah": {
+  "name": "Elijah",
+  "description": "From the brook Cherith to the widow at Zarephath, the contest on Mount Carmel and the run to Jezreel, then south past Beersheba to Horeb, and back to call Elisha at Abel-meholah.",
+  "refs": "1 Kgs 17–19"
  }
 }
