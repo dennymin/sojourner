@@ -67,6 +67,23 @@ const MAHANAIM: LngLat = [35.687, 32.185];
 const SUCCOTH: LngLat = [35.621, 32.196];
 const GOSHEN: LngLat = [31.85, 30.65];
 
+// Joshua
+const SHITTIM: LngLat = [35.673, 31.84];
+const GILGAL: LngLat = [35.48, 31.87];
+const OLD_JERICHO: LngLat = [35.444, 31.871];
+const AI: LngLat = [35.262, 31.917];
+const EBAL: LngLat = [35.273, 32.233];
+const GIBEON: LngLat = [35.185, 31.847];
+const BETH_HORON: LngLat = [35.125, 31.886];
+const AZEKAH: LngLat = [34.936, 31.7];
+const MAKKEDAH: LngLat = [34.95, 31.62];
+const LIBNAH: LngLat = [34.87, 31.62];
+const LACHISH: LngLat = [34.849, 31.565];
+const EGLON: LngLat = [34.928, 31.468];
+const DEBIR: LngLat = [35.01, 31.46];
+const MEROM: LngLat = [35.42, 32.99];
+const HAZOR: LngLat = [35.568, 33.017];
+
 // Acts
 const JERUSALEM: LngLat = [35.235, 31.778];
 const CAESAREA: LngLat = [34.891, 32.5];
@@ -152,6 +169,13 @@ export const SHAPES: Record<string, Shape> = {
       [HARAN, [38.4, 36.2], [37.4, 35.0], [36.6, 33.3], [35.95, 32.5], MAHANAIM, PENIEL, SUCCOTH, SHECHEM, BETHEL, HEBRON, BEERSHEBA, [34.0, 30.9], GOSHEN],
     ],
   },
+  "j-joshua": {
+    color: "rust", dash: "dashed", label: "Joshua",
+    lines: [[
+      SHITTIM, [35.56, 31.85], GILGAL, OLD_JERICHO, GILGAL, AI, [35.25, 32.05], EBAL, [35.42, 32.0], GILGAL, GIBEON, BETH_HORON, AZEKAH, MAKKEDAH, LIBNAH, LACHISH, EGLON,
+      HEBRON, DEBIR, [35.3, 31.6], GILGAL, [35.55, 32.3], [35.56, 32.7], [35.5, 32.88], MEROM, HAZOR,
+    ]],
+  },
   "j-paul1": {
     color: "rust", dash: "solid", label: "Paul, first journey",
     lines: [[
@@ -236,6 +260,63 @@ export const SHAPES: Record<string, Shape> = {
   ashur: city(43.263, 35.457, "Ashur"),
   babylon: city(...BABYLON, "Babylon"),
   ur: city(...UR, "Ur", { uncertain: "Usually Tell el-Muqayyar; some argue for a northern Ur." }),
+
+  // Joshua
+  shittim: city(...SHITTIM, "Shittim", { minZoom: 7, uncertain: "Usually placed at Tell el-Hammam." }),
+  adam: city(35.553, 32.104, "Adam", { minZoom: 7, uncertain: "Usually identified with Tell ed-Damiyeh." }),
+  gilgal: city(...GILGAL, "Gilgal", { minZoom: 7, uncertain: "Somewhere east of Jericho; the site is not known." }),
+  ai: city(...AI, "Ai", { minZoom: 7, uncertain: "Usually et-Tell; Khirbet el-Maqatir is also proposed." }),
+  achor: { color: "earth", point: [35.42, 31.73], marker: "none", label: "Valley of Achor", minZoom: 8, uncertain: "Often placed at el-Buqeia, south-west of Jericho." },
+  "mt-ebal": peak(...EBAL, "Mount Ebal", { minZoom: 7 }),
+  "mt-gerizim": peak(35.272, 32.2, "Mount Gerizim", { minZoom: 7 }),
+  gibeon: city(...GIBEON, "Gibeon", { minZoom: 7 }),
+  "beth-horon": city(...BETH_HORON, "Beth-horon", { minZoom: 8 }),
+  aijalon: city(35.02, 31.84, "Aijalon", { minZoom: 8 }),
+  makkedah: city(...MAKKEDAH, "Makkedah", { minZoom: 8, uncertain: "Site uncertain; several tells in the Shephelah are proposed." }),
+  azekah: city(...AZEKAH, "Azekah", { minZoom: 8 }),
+  libnah: city(...LIBNAH, "Libnah", { minZoom: 8, uncertain: "Often placed at Tel Burna; site debated." }),
+  lachish: city(...LACHISH, "Lachish", { marker: "major", minZoom: 6 }),
+  eglon: city(...EGLON, "Eglon", { minZoom: 8, uncertain: "Usually Tel Eton; Tell el-Hesi is also proposed." }),
+  jarmuth: city(34.98, 31.71, "Jarmuth", { minZoom: 8 }),
+  debir: city(...DEBIR, "Debir", { minZoom: 7, uncertain: "Usually placed at Khirbet Rabud." }),
+  gezer: city(34.92, 31.859, "Gezer", { minZoom: 7 }),
+  merom: waterLabel(...MEROM, "Waters of Merom", 7),
+  hazor: city(...HAZOR, "Hazor", { marker: "major", minZoom: 6 }),
+  shiloh: city(35.29, 32.055, "Shiloh", { marker: "major", minZoom: 6 }),
+  "timnath-serah": city(35.11, 32.01, "Timnath-serah", { minZoom: 8, uncertain: "Usually placed at Khirbet Tibnah." }),
+  "kiriath-jearim": city(35.1, 31.805, "Kiriath-jearim", { minZoom: 8 }),
+  "beth-shemesh": city(34.975, 31.751, "Beth-shemesh", { minZoom: 8 }),
+  gath: city(34.846, 31.7, "Gath", { minZoom: 7, uncertain: "Usually identified with Tell es-Safi." }),
+  ekron: city(34.851, 31.78, "Ekron", { minZoom: 7 }),
+  ashkelon: city(34.55, 31.665, "Ashkelon", { minZoom: 7 }),
+  dor: city(34.918, 32.617, "Dor", { minZoom: 7 }),
+  megiddo: city(35.184, 32.585, "Megiddo", { marker: "major", minZoom: 6 }),
+  "beth-shean": city(35.502, 32.504, "Beth-shean", { minZoom: 7 }),
+  kedesh: city(35.53, 33.109, "Kedesh", { minZoom: 7 }),
+  bezer: city(35.87, 31.73, "Bezer", { minZoom: 7, uncertain: "Site unknown; Umm el-Amad is one proposal." }),
+  "ramoth-gilead": city(35.98, 32.45, "Ramoth-gilead", { minZoom: 7, uncertain: "Often placed at Tell er-Rumeith." }),
+  golan: city(35.95, 32.8, "Golan", { minZoom: 7, uncertain: "Often placed at Sahm el-Jolan." }),
+  heshbon: city(35.81, 31.8, "Heshbon", { minZoom: 7 }),
+  bashan: { color: "earth", point: [36.3, 32.85], marker: "none", label: "Bashan", minZoom: 6 },
+  arnon: { color: "blue", dash: "solid", label: "Arnon", minZoom: 6, lines: [[[35.57, 31.45], [35.7, 31.46], [35.82, 31.46], [35.93, 31.45], [36.05, 31.42], [36.18, 31.37]]] },
+  jabbok: { color: "blue", dash: "solid", label: "Jabbok", minZoom: 6, lines: [[[35.56, 32.12], [35.68, 32.19], [35.8, 32.2], [35.92, 32.18], [36.05, 32.12], [36.09, 32.03], [35.98, 31.96]]] },
+  lebanon: peak(35.98, 34.1, "Lebanon"),
+  carmel: peak(35.04, 32.73, "Mount Carmel", { minZoom: 7 }),
+  tabor: peak(35.39, 32.687, "Mount Tabor", { minZoom: 7 }),
+  "jezreel-valley": { color: "earth", point: [35.25, 32.6], marker: "none", label: "Valley of Jezreel", minZoom: 8 },
+  "t-reuben": region("sky", "Reuben", [35.8, 31.62], [[35.55, 31.85], [35.85, 31.85], [36.05, 31.7], [36.0, 31.45], [35.58, 31.45], [35.55, 31.6]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-gad": region("lime", "Gad", [35.85, 32.15], [[35.55, 31.85], [35.85, 31.85], [36.05, 32.0], [36.15, 32.5], [35.8, 32.5], [35.62, 32.7], [35.57, 32.5], [35.56, 32.15]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-manasseh-east": region("teal", "Manasseh (east)", [36.2, 32.75], [[35.62, 32.7], [35.8, 32.5], [36.15, 32.5], [36.6, 32.6], [36.7, 33.0], [36.3, 33.3], [35.85, 33.2], [35.65, 32.95]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-judah": region("purpleDeep", "Judah", [34.95, 31.25], [[34.68, 31.88], [34.98, 31.74], [35.1, 31.8], [35.23, 31.765], [35.3, 31.76], [35.55, 31.77], [35.45, 31.6], [35.38, 31.3], [35.35, 30.95], [35.1, 30.6], [34.5, 30.6], [34.25, 31.25], [34.46, 31.56], [34.63, 31.83]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-simeon": region("coral", "Simeon", [34.8, 31.15], [[34.55, 31.35], [34.95, 31.35], [35.05, 31.1], [34.85, 30.95], [34.5, 31.05]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-benjamin": region("amber", "Benjamin", [35.37, 31.85], [[35.12, 31.89], [35.24, 31.94], [35.53, 31.93], [35.55, 31.77], [35.3, 31.76], [35.23, 31.765], [35.1, 31.8], [35.05, 31.86]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-dan": region("pink", "Dan", [34.86, 31.86], [[34.73, 31.95], [34.92, 31.86], [35.05, 31.86], [35.1, 31.8], [34.98, 31.74], [34.68, 31.88]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-ephraim": region("green", "Ephraim", [35.2, 32.08], [[34.73, 31.95], [34.82, 32.2], [35.15, 32.24], [35.35, 32.26], [35.57, 32.15], [35.53, 31.93], [35.24, 31.94], [35.12, 31.89], [34.92, 31.86]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-manasseh-west": region("teal", "Manasseh (west)", [35.2, 32.38], [[34.82, 32.2], [34.88, 32.5], [34.96, 32.8], [35.15, 32.75], [35.2, 32.55], [35.3, 32.48], [35.5, 32.4], [35.58, 32.45], [35.57, 32.15], [35.35, 32.26], [35.15, 32.24]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-issachar": region("rust", "Issachar", [35.43, 32.58], [[35.2, 32.65], [35.35, 32.65], [35.42, 32.72], [35.55, 32.72], [35.58, 32.45], [35.5, 32.4], [35.3, 32.48], [35.2, 32.55]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-zebulun": region("red", "Zebulun", [35.28, 32.74], [[35.15, 32.75], [35.3, 32.95], [35.35, 32.85], [35.42, 32.72], [35.35, 32.65], [35.2, 32.65]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-asher": region("purple", "Asher", [35.2, 33.05], [[34.97, 32.8], [35.06, 32.93], [35.2, 33.27], [35.37, 33.56], [35.55, 33.5], [35.4, 33.15], [35.3, 32.95], [35.15, 32.75], [35.0, 32.72]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
+  "t-naphtali": region("magenta", "Naphtali", [35.5, 32.95], [[35.4, 33.15], [35.55, 33.5], [35.68, 33.35], [35.65, 33.05], [35.62, 32.85], [35.55, 32.72], [35.42, 32.72], [35.35, 32.85], [35.3, 32.95]], { fill: 0.12, minZoom: 6, uncertain: "Tribal borders are approximate; Joshua 13–19 lists towns, not surveyed lines." }),
 
   // Gospels
   nazareth: city(35.303, 32.7, "Nazareth"),

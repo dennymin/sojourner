@@ -29,12 +29,12 @@ test.afterEach(() => expect(errors).toEqual([]));
 test("a first visit opens on Genesis 12 with its places ticked in the legend and a visible map", async ({ page }) => {
   await open(page);
   await expect(pressedChapters(page)).toHaveText(["12"]);
-  await expect(page.getByText("Places in Genesis 12 (9)")).toBeVisible();
+  await expect(page.getByText("Places in Genesis 12 (10)")).toBeVisible();
   const box = await page.locator(".map canvas").boundingBox();
   expect(box!.width).toBeGreaterThan(600);
   expect(box!.height).toBeGreaterThan(600);
   await tab(page, "Legend").click();
-  await expect(layers(page)).toHaveCount(9);
+  await expect(layers(page)).toHaveCount(11);
 });
 
 test("the map worker file is served", async ({ page }) => {
@@ -47,18 +47,18 @@ test("every visit starts over at Genesis 12, whatever was chosen or saved before
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript(() => localStorage.setItem("sojourner:v3", '{"selection":{"John":[4]},"tab":"legend","theme":"dark","sheet":"peek"}'));
   await open(page);
-  await expect(page.getByText("Places in Genesis 12 (9)")).toBeVisible();
+  await expect(page.getByText("Places in Genesis 12 (10)")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await chapter(page, 14).click();
   await page.locator(".chip").first().click();
   await tab(page, "Legend").click();
   await page.getByRole("button", { name: "Show all", exact: true }).click();
-  await expect(layers(page)).toHaveCount(200);
+  await expect(layers(page)).toHaveCount(259);
   await page.reload();
   await expect(pressedChapters(page)).toHaveText(["12"]);
   await expect(page.locator(".card")).toContainText("Choose a place");
   await tab(page, "Legend").click();
-  await expect(layers(page)).toHaveCount(9);
+  await expect(layers(page)).toHaveCount(11);
 });
 
 test("the chosen chapters carry into the legend, where places can be added or hidden", async ({ page }) => {
@@ -170,6 +170,15 @@ test("the Gospels are available, and their places can be found", async ({ page }
   await page.getByRole("button", { name: /^John 18,/ }).click();
   await page.locator(".chip", { hasText: "Kidron valley" }).click();
   await expect(page.locator(".card")).toContainText("John 18:1");
+});
+
+test("Joshua is available, with the tribes and the conquest", async ({ page }) => {
+  await open(page);
+  await page.locator(".books nav").getByRole("button", { name: "Joshua", exact: true }).click();
+  await page.getByRole("button", { name: /^Joshua 10,/ }).click();
+  await page.locator(".chip", { hasText: "Beth-horon" }).click();
+  await expect(page.locator(".card")).toContainText("hailstones");
+  await expect(page.locator('.walker[data-journey="j-joshua"]')).toBeVisible();
 });
 
 test("Acts is available, with Paul's journeys and the voyage to Rome", async ({ page }) => {

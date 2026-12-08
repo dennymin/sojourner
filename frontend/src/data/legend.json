@@ -62,6 +62,12 @@
     "group": null
    },
    {
+    "key": "j-joshua",
+    "label": "Joshua’s campaigns",
+    "note": "Jericho, the south, then the north",
+    "group": null
+   },
+   {
     "key": "j-paul1",
     "label": "Paul, first journey",
     "note": "Cyprus and Galatia",
@@ -315,6 +321,359 @@
     "label": "Ur",
     "note": "Gen 11:31; off the map, southeast",
     "group": "Mesopotamia"
+   }
+  ]
+ },
+ {
+  "title": "Joshua",
+  "items": [
+   {
+    "key": "shittim",
+    "label": "Shittim (Abel-shittim)",
+    "note": "Spies sent to Jericho",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "adam",
+    "label": "Adam",
+    "note": "The waters stand in a heap",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "gilgal",
+    "label": "Gilgal",
+    "note": "First camp; twelve stones",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "ai",
+    "label": "Ai",
+    "note": "Defeat, then ambush",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "achor",
+    "label": "Valley of Achor",
+    "note": "Achan stoned",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "mt-ebal",
+    "label": "Mount Ebal",
+    "note": "Altar and the law on stones",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "mt-gerizim",
+    "label": "Mount Gerizim",
+    "note": "The blessings read",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "gibeon",
+    "label": "Gibeon",
+    "note": "The Gibeonites’ treaty",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "beth-horon",
+    "label": "Beth-horon",
+    "note": "Hailstones on the fleeing kings",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "aijalon",
+    "label": "Aijalon",
+    "note": "Moon stands still over the valley",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "makkedah",
+    "label": "Makkedah",
+    "note": "The five kings’ cave",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "azekah",
+    "label": "Azekah",
+    "note": "Rout of the five kings",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "libnah",
+    "label": "Libnah",
+    "note": "Southern campaign",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "lachish",
+    "label": "Lachish",
+    "note": "Taken on the second day",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "eglon",
+    "label": "Eglon",
+    "note": "Southern campaign",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "jarmuth",
+    "label": "Jarmuth",
+    "note": "One of the five kings",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "debir",
+    "label": "Debir (Kiriath-sepher)",
+    "note": "Othniel wins Achsah",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "gezer",
+    "label": "Gezer",
+    "note": "Its king falls helping Lachish",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "merom",
+    "label": "Waters of Merom",
+    "note": "Northern kings routed",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "hazor",
+    "label": "Hazor",
+    "note": "Burned by Joshua",
+    "group": "Crossing and conquest"
+   },
+   {
+    "key": "shiloh",
+    "label": "Shiloh",
+    "note": "Tabernacle; land divided by lot",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "timnath-serah",
+    "label": "Timnath-serah",
+    "note": "Joshua’s town and grave",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "kiriath-jearim",
+    "label": "Kiriath-jearim",
+    "note": "Gibeonite town",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "beth-shemesh",
+    "label": "Beth-shemesh",
+    "note": "Judah’s border",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "gath",
+    "label": "Gath",
+    "note": "Philistine city",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "ekron",
+    "label": "Ekron",
+    "note": "Philistine city",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "ashkelon",
+    "label": "Ashkelon",
+    "note": "Philistine city",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "azotus",
+    "label": "Ashdod",
+    "note": "Philistine city",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "dor",
+    "label": "Dor",
+    "note": "Coastal city",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "megiddo",
+    "label": "Megiddo",
+    "note": "Guardian of the pass",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "beth-shean",
+    "label": "Beth-shean",
+    "note": "Iron chariots",
+    "group": "Shiloh and the cities"
+   },
+   {
+    "key": "kedesh",
+    "label": "Kedesh",
+    "note": "In Naphtali",
+    "group": "Cities of refuge"
+   },
+   {
+    "key": "shechem",
+    "label": "Shechem",
+    "note": "In Ephraim",
+    "group": "Cities of refuge"
+   },
+   {
+    "key": "hebron",
+    "label": "Hebron",
+    "note": "In Judah",
+    "group": "Cities of refuge"
+   },
+   {
+    "key": "bezer",
+    "label": "Bezer",
+    "note": "In Reuben",
+    "group": "Cities of refuge"
+   },
+   {
+    "key": "ramoth-gilead",
+    "label": "Ramoth-gilead",
+    "note": "In Gad",
+    "group": "Cities of refuge"
+   },
+   {
+    "key": "golan",
+    "label": "Golan",
+    "note": "In Manasseh",
+    "group": "Cities of refuge"
+   },
+   {
+    "key": "heshbon",
+    "label": "Heshbon",
+    "note": "Sihon’s capital",
+    "group": "Land east of the Jordan"
+   },
+   {
+    "key": "bashan",
+    "label": "Bashan",
+    "note": "Og’s kingdom",
+    "group": "Land east of the Jordan"
+   },
+   {
+    "key": "arnon",
+    "label": "Arnon",
+    "note": "Moab’s northern border",
+    "group": "Land east of the Jordan"
+   },
+   {
+    "key": "jabbok",
+    "label": "Jabbok",
+    "note": "Jacob wrestles at its ford",
+    "group": "Land east of the Jordan"
+   },
+   {
+    "key": "lebanon",
+    "label": "Lebanon",
+    "note": "Northern mountains",
+    "group": "Hills and valleys"
+   },
+   {
+    "key": "carmel",
+    "label": "Mount Carmel",
+    "note": "Asher’s border",
+    "group": "Hills and valleys"
+   },
+   {
+    "key": "tabor",
+    "label": "Mount Tabor",
+    "note": "Where three tribes met",
+    "group": "Hills and valleys"
+   },
+   {
+    "key": "jezreel-valley",
+    "label": "Valley of Jezreel",
+    "note": "Iron chariots",
+    "group": "Hills and valleys"
+   },
+   {
+    "key": "t-reuben",
+    "label": "Reuben",
+    "note": "East of the Dead Sea",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-gad",
+    "label": "Gad",
+    "note": "Gilead",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-manasseh-east",
+    "label": "Manasseh (east)",
+    "note": "Bashan and northern Gilead",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-judah",
+    "label": "Judah",
+    "note": "The south, around Hebron",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-simeon",
+    "label": "Simeon",
+    "note": "Inside Judah, around Beersheba",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-benjamin",
+    "label": "Benjamin",
+    "note": "Jericho to Jerusalem",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-dan",
+    "label": "Dan",
+    "note": "First allotment, toward Joppa",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-ephraim",
+    "label": "Ephraim",
+    "note": "Shiloh and Shechem",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-manasseh-west",
+    "label": "Manasseh (west)",
+    "note": "North of Ephraim",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-issachar",
+    "label": "Issachar",
+    "note": "Jezreel valley",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-zebulun",
+    "label": "Zebulun",
+    "note": "Around Nazareth",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-asher",
+    "label": "Asher",
+    "note": "The coast to Sidon",
+    "group": "Tribal lands"
+   },
+   {
+    "key": "t-naphtali",
+    "label": "Naphtali",
+    "note": "West of the Sea of Galilee",
+    "group": "Tribal lands"
    }
   ]
  },
@@ -616,7 +975,7 @@
    },
    {
     "key": "azotus",
-    "label": "Azotus",
+    "label": "Ashdod (Azotus)",
     "note": "Philip after the Ethiopian",
     "group": "Judea and Syria"
    },
@@ -1225,7 +1584,7 @@
    },
    {
     "key": "hermon",
-    "label": "Hermon and Lebanon",
+    "label": "Mount Hermon",
     "note": "",
     "group": null
    },
