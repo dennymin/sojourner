@@ -1640,9 +1640,9 @@
   "refs": "Ps 120:5; Song 1:5; Isa 21:16–17; 42:11; 60:7; Jer 2:10; 49:28–29; Ezek 27:21"
  },
  "nebo": {
-  "name": "Mount Nebo",
-  "description": "From its top Moses sees the whole promised land, and there he dies. The Moabite town of Nebo lies nearby.",
-  "refs": "Num 33:47; Deut 32:49–50; 34:1–6; Isa 15:2; Jer 48:1, 22"
+  "name": "Mount Nebo (Pisgah)",
+  "description": "From its top, Pisgah, Moses sees the whole promised land, and there he dies. Balaam blesses Israel from Pisgah. The Moabite town of Nebo lies nearby.",
+  "refs": "Num 21:20; 23:14; 33:47; Deut 3:17, 27; 4:49; 32:49–50; 34:1–6; Josh 12:3; 13:20; Isa 15:2; Jer 48:1, 22"
  },
  "dibon": {
   "name": "Dibon",
@@ -1773,5 +1773,80 @@
   "name": "The seven churches",
   "description": "John writes from Patmos to the seven churches of Asia, in the order a messenger would travel: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea.",
   "refs": "Rev 1–3"
+ },
+ "goshen": {
+  "name": "Goshen",
+  "description": "The pasture land in Egypt’s eastern delta where Jacob’s family settles. The plagues spare it.",
+  "refs": "Gen 45:10; 46:28–34; 47:1–6, 27; 50:8; Ex 8:22; 9:26"
+ },
+ "rameses": {
+  "name": "Rameses",
+  "description": "Store city the Israelites build for Pharaoh, and the starting point of the Exodus.",
+  "refs": "Gen 47:11; Ex 1:11; 12:37; Num 33:3, 5"
+ },
+ "pithom": {
+  "name": "Pithom",
+  "description": "The other store city built with Israelite forced labour.",
+  "refs": "Ex 1:11"
+ },
+ "succoth-egypt": {
+  "name": "Succoth (in Egypt)",
+  "description": "The first camp after Rameses, on the way out of Egypt. Not the Succoth east of the Jordan.",
+  "refs": "Ex 12:37; 13:20; Num 33:5–6"
+ },
+ "marah": {
+  "name": "Marah",
+  "description": "Three days into the wilderness of Shur the water is bitter, until Moses throws a tree into it.",
+  "refs": "Ex 15:22–26; Num 33:8–9"
+ },
+ "elim": {
+  "name": "Elim",
+  "description": "Oasis of twelve springs and seventy palm trees, where Israel camps by the water.",
+  "refs": "Ex 15:27; 16:1; Num 33:9–10"
+ },
+ "sin-wilderness": {
+  "name": "Wilderness of Sin",
+  "description": "Between Elim and Sinai. The people grumble, and God sends quail and the first manna.",
+  "refs": "Ex 16:1; 17:1; Num 33:11–12"
+ },
+ "rephidim": {
+  "name": "Rephidim (Massah and Meribah)",
+  "description": "Last camp before Sinai. Water comes from the rock, the place is named Massah and Meribah, and Israel defeats Amalek.",
+  "refs": "Ex 17:1–16; 19:2; Num 33:14–15; Deut 6:16; 9:22; 33:8; Ps 95:8"
+ },
+ "hazeroth": {
+  "name": "Hazeroth",
+  "description": "Camp after Kibroth-hattaavah. Miriam and Aaron speak against Moses here.",
+  "refs": "Num 11:35; 12:1–16; 33:17–18; Deut 1:1"
+ },
+ "zin": {
+  "name": "Wilderness of Zin",
+  "description": "The wilderness around Kadesh, on Canaan’s southern edge. The spies start from it, Miriam dies there, and Moses strikes the rock.",
+  "refs": "Num 13:21; 20:1–13; 27:14; 33:36; 34:3; Deut 32:51; Josh 15:1"
+ },
+ "mt-hor": {
+  "name": "Mount Hor",
+  "description": "Mountain on the border of Edom where Aaron dies and Eleazar takes his place.",
+  "refs": "Num 20:22–29; 21:4; 33:37–41; Deut 32:50"
+ },
+ "punon": {
+  "name": "Punon",
+  "description": "Copper-mining camp in the Arabah, on the route of Numbers 33.",
+  "refs": "Num 33:42–43"
+ },
+ "zered": {
+  "name": "Brook Zered",
+  "description": "The valley between Edom and Moab. Crossing it marks the end of the thirty-eight years of wandering.",
+  "refs": "Num 21:12; Deut 2:13–14"
+ },
+ "j-exodus": {
+  "name": "The Exodus",
+  "description": "From Rameses by Succoth and Etham to the sea, then through the wilderness of Shur to Marah, Elim, the wilderness of Sin and Rephidim, and on to Mount Sinai.",
+  "refs": "Ex 12:37–19:2; Num 33:3–15"
+ },
+ "j-wilderness": {
+  "name": "The wilderness years",
+  "description": "From Sinai by Hazeroth to Kadesh, where the spies’ report turns Israel back. Years later, refused passage by Edom, the people go by Mount Hor and the way of the Red Sea around Edom, cross the Zered and the Arnon, and reach the plains of Moab.",
+  "refs": "Num 10:11–14:45; 20:1–22:1; 33:16–49; Deut 1:1–2:37"
  }
 }

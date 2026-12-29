@@ -142,7 +142,7 @@ describe("walking a journey", () => {
     expect(steps.map((s) => s.west)).toEqual([false, false, false, false, false, true]);
   });
   it("starts and ends every journey where its line does", () => {
-    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob", "j-joshua", "j-gideon", "j-danites", "j-naomi", "j-ark", "j-david", "j-absalom", "j-census", "j-elijah", "j-jehu", "j-exile-israel", "j-exile-judah", "j-return", "j-jeremiah", "j-jonah", "j-paul1", "j-paul2", "j-paul3", "j-paul-rome", "j-churches"]);
+    expect(JOURNEYS).toEqual(["j-abraham", "j-isaac", "j-jacob", "j-exodus", "j-wilderness", "j-joshua", "j-gideon", "j-danites", "j-naomi", "j-ark", "j-david", "j-absalom", "j-census", "j-elijah", "j-jehu", "j-exile-israel", "j-exile-judah", "j-return", "j-jeremiah", "j-jonah", "j-paul1", "j-paul2", "j-paul3", "j-paul-rome", "j-churches"]);
     for (const key of JOURNEYS) {
       const lines = SHAPES[key].lines!;
       const steps = stepsOf(lines);
