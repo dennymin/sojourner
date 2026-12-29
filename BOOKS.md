@@ -24,15 +24,19 @@ uncertain. Chapter lists come from the World English Bible text, checked by hand
 | Ezekiel, Daniel | #38 | Ezekiel 48’s tribal portions are a vision of the future, so they don't light up the historical tribal lands. Gog, Magog, Meshech, Tubal, Gomer, Togarmah, Put, Lud, Cush, Tarshish and Sheba are off the map or unlocated. Tyre’s trading partners (Ezek 27) light up where they're on the map. Daniel’s “king of the south” and “king of the north” don't light up Egypt and Syria unless they are named. The plain of Dura and the Ulai aren't mapped (the Ulai is beside Susa). |
 | Hosea – Malachi | #39 | Jezreel in Hos 1:11 and 2:22 is the child’s name, not the place. The Mizpah of Hos 5:1 could be Benjamin’s or Gilead’s, so it isn't highlighted. Beth-aven and Aven (Hos 4–10) are Bethel; the Aven of Amos 1:5 is a valley in Aram. Joel’s valley of Shittim (3:18) and valley of Jehoshaphat are symbolic. Tarshish, Cush, Put, Sepharad, Kir, Calneh, Hadrach and Moresheth-gath aren't mapped. Jonah’s route leaves the sea at an unnamed shore. |
 | Romans – Revelation | #40 | “Babylon” in 1 Pet 5:13 and Rev 14–18 is almost certainly a name for Rome, so it lights up neither city. The heavenly Jerusalem and Mount Zion (Gal 4:26; Heb 12:22; Rev 3:12; 14:1; 21) and the “Sodom and Egypt” of Rev 11:8 are figurative and don't light up. Spain (Rom 15:24, 28) is off the map. James, 2 Thessalonians, Philemon and 1–3 John name no places. The Antioch of 2 Tim 3:11 is Pisidian Antioch. |
+| Exodus – Deuteronomy (routes) | #42 | Adds the Exodus route (Rameses to Sinai) and the wilderness route (Sinai, Kadesh, around Edom to the plains of Moab), with Goshen, Rameses, Pithom, Succoth, Marah, Elim, the wilderness of Sin, Rephidim, Hazeroth, the wilderness of Zin, Mount Hor, Punon and the Zered. Both routes follow the traditional identifications and say so: the sea crossing and the Sinai route are debated, and Mount Hor may be nearer Kadesh. The wilderness route follows Deut 2:8 around Edom; Num 33:41–49 names Punon instead. Etham, Pi-hahiroth, Taberah, Kibroth-hattaavah and most of the Num 33 camps can’t be placed, so they get no markers. Pisgah lights up Mount Nebo. |
 
 ## Not yet indexed
 
-None: every book of the Bible is indexed. Exodus to Deuteronomy were indexed in #1, before this list began, and still have the gaps under Open questions.
+None: every book of the Bible is indexed. Exodus to Deuteronomy were indexed in #1, before this list began; their routes and camps came in #42.
 
 ## Same names, different places
 
 Watch for these when indexing. The better-known site keeps the plain name.
 
+- **Succoth:** east of the Jordan (Gen 33; Judg 8); the first Exodus camp in Egypt is Succoth (in Egypt)
+- **Goshen:** in Egypt; a town and district in Judah (Josh 10:41; 11:16; 15:51)
+- **Mount Hor:** where Aaron dies, by Edom; another on the northern border (Num 34:7–8)
 - **Mizpah:** Benjamin (Judg 20; 1 Sam 7), Gilead (Gen 31; Judg 10–11), and others in Josh 11:3 and 15:38
 - **Gath:** the Philistine city; Gath-hepher (Jonah’s home) and Gath-rimmon are different
 - **Bethlehem:** of Judah; another in Zebulun (Josh 19:15)
@@ -61,5 +65,4 @@ Watch for these when indexing. The better-known site keeps the plain name.
 ## Open questions
 
 
-- The Pentateuch has no Exodus route, and Rephidim and the wilderness camps aren't on the map yet. (Mount Nebo was added with Isaiah.)
 - Two browser tests have failed once each and passed on rerun ("every visit starts over…" and "loading is a plain screen", the second with "Unexpected end of JSON input"). Worth a look if they keep coming back.

@@ -2,6 +2,10 @@
 
 What has changed in Sojourner, newest first.
 
+## 2026-12-29
+
+- **The Exodus:** Two walkable routes: the Exodus from Rameses to Mount Sinai, and the wilderness years from Sinai by Kadesh and around Edom to the plains of Moab. Adds Goshen, Rameses, Pithom, Marah, Elim, Rephidim, Hazeroth, Mount Hor, the wilderness camps and the Brook Zered. ([#42](https://github.com/dennymin/sojourner/pull/42))
+
 ## 2026-12-07
 
 - **Split screen:** The books and chapters now scroll as two lists at every window size. A short desktop window, such as one split top and bottom, keeps the side panel instead of switching to the phone layout. On a phone turned sideways the panel is more compact, leaving more room for the lists. ([#41](https://github.com/dennymin/sojourner/pull/41))

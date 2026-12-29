@@ -62,6 +62,18 @@
     "group": null
    },
    {
+    "key": "j-exodus",
+    "label": "The Exodus",
+    "note": "Rameses to Mount Sinai",
+    "group": null
+   },
+   {
+    "key": "j-wilderness",
+    "label": "The wilderness years",
+    "note": "Sinai, Kadesh, around Edom to Moab",
+    "group": null
+   },
+   {
     "key": "j-joshua",
     "label": "Joshua’s campaigns",
     "note": "Jericho, the south, then the north",
@@ -411,6 +423,113 @@
     "label": "Ur",
     "note": "Gen 11:31; off the map, southeast",
     "group": "Mesopotamia"
+   }
+  ]
+ },
+ {
+  "title": "The Exodus and the wilderness",
+  "items": [
+   {
+    "key": "goshen",
+    "label": "Goshen",
+    "note": "Jacob’s family settles",
+    "group": "Egypt"
+   },
+   {
+    "key": "rameses",
+    "label": "Rameses",
+    "note": "Built by Israel; the Exodus begins",
+    "group": "Egypt"
+   },
+   {
+    "key": "pithom",
+    "label": "Pithom",
+    "note": "The other store city",
+    "group": "Egypt"
+   },
+   {
+    "key": "succoth-egypt",
+    "label": "Succoth (in Egypt)",
+    "note": "The first camp",
+    "group": "Egypt"
+   },
+   {
+    "key": "marah",
+    "label": "Marah",
+    "note": "Bitter water made sweet",
+    "group": "To Sinai"
+   },
+   {
+    "key": "elim",
+    "label": "Elim",
+    "note": "Twelve springs, seventy palms",
+    "group": "To Sinai"
+   },
+   {
+    "key": "sin-wilderness",
+    "label": "Wilderness of Sin",
+    "note": "Quail and manna",
+    "group": "To Sinai"
+   },
+   {
+    "key": "rephidim",
+    "label": "Rephidim",
+    "note": "Water from the rock; Amalek",
+    "group": "To Sinai"
+   },
+   {
+    "key": "mt-sinai",
+    "label": "Mount Sinai",
+    "note": "The law given",
+    "group": "To Sinai"
+   },
+   {
+    "key": "hazeroth",
+    "label": "Hazeroth",
+    "note": "Miriam and Aaron speak out",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "kadesh",
+    "label": "Kadesh",
+    "note": "The spies return",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "zin",
+    "label": "Wilderness of Zin",
+    "note": "Moses strikes the rock",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "mt-hor",
+    "label": "Mount Hor",
+    "note": "Aaron dies",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "punon",
+    "label": "Punon",
+    "note": "On the route of Numbers 33",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "zered",
+    "label": "Brook Zered",
+    "note": "The wandering ends",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "nebo",
+    "label": "Mount Nebo (Pisgah)",
+    "note": "Moses sees the land",
+    "group": "To the plains of Moab"
+   },
+   {
+    "key": "shittim",
+    "label": "Shittim",
+    "note": "The last camp",
+    "group": "To the plains of Moab"
    }
   ]
  },

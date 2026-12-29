@@ -191,6 +191,18 @@ const SARDIS: LngLat = [28.04, 38.49];
 const PHILADELPHIA: LngLat = [28.52, 38.35];
 const LAODICEA: LngLat = [29.11, 37.835];
 
+// The Exodus and the wilderness
+const KADESH: LngLat = [34.422, 30.648];
+const RAMESES: LngLat = [31.83, 30.8];
+const SUCCOTH_EGYPT: LngLat = [32.1, 30.55];
+const MARAH: LngLat = [32.85, 29.42];
+const ELIM: LngLat = [32.97, 29.25];
+const REPHIDIM: LngLat = [33.63, 28.7];
+const HAZEROTH: LngLat = [34.42, 28.89];
+const MT_HOR: LngLat = [35.4, 30.32];
+const DIBON: LngLat = [35.776, 31.5];
+const NEBO: LngLat = [35.725, 31.768];
+
 export const SHAPES: Record<string, Shape> = {
   // Abraham's family
   hebron: city(...HEBRON, "Hebron (Machpelah)", { color: "pink", marker: "major" }),
@@ -225,6 +237,19 @@ export const SHAPES: Record<string, Shape> = {
     lines: [
       [BEERSHEBA, [35.05, 31.45], BETHEL, [35.35, 32.4], [35.75, 32.8], [36.4, 33.6], [36.85, 35.0], [37.3, 36.2], [38.2, 36.65], HARAN],
       [HARAN, [38.4, 36.2], [37.4, 35.0], [36.6, 33.3], [35.95, 32.5], MAHANAIM, PENIEL, SUCCOTH, SHECHEM, BETHEL, HEBRON, BEERSHEBA, [34.0, 30.9], GOSHEN],
+    ],
+  },
+  "j-exodus": {
+    color: "teal", dash: "solid", label: "The Exodus",
+    uncertain: "The sea crossing and the route through Sinai are debated. The line follows the traditional route, across the lakes north of the Gulf of Suez to Jebel Musa.",
+    lines: [[RAMESES, [31.95, 30.62], SUCCOTH_EGYPT, [32.3, 30.48], [32.38, 30.3], [32.55, 30.2], [32.68, 29.92], MARAH, ELIM, [33.1, 29.02], [33.2, 28.9], [33.42, 28.76], REPHIDIM, [33.85, 28.6], HOREB]],
+  },
+  "j-wilderness": {
+    color: "coral", dash: "dashed", label: "The wilderness years",
+    uncertain: "The camps of Numbers 33 are mostly unknown. The line follows Deuteronomy 2:8, around Edom by Elath; Numbers 33 instead names Punon in the Arabah.",
+    lines: [
+      [HOREB, [34.2, 28.75], HAZEROTH, [34.55, 29.4], [34.45, 30.1], KADESH],
+      [KADESH, [34.9, 30.5], [35.2, 30.4], MT_HOR, [35.2, 30.0], [35.05, 29.7], [34.98, 29.55], [35.2, 29.75], [35.6, 29.9], [36.0, 30.3], [36.15, 30.85], [36.15, 31.2], [36.05, 31.45], DIBON, [35.78, 31.65], NEBO, SHITTIM],
     ],
   },
   "j-joshua": {
@@ -389,7 +414,7 @@ export const SHAPES: Record<string, Shape> = {
   jerusalem: city(...JERUSALEM, "Jerusalem", { marker: "major" }),
   beersheba: city(...BEERSHEBA, "Beersheba"),
   gerar: city(...GERAR, "Gerar", { minZoom: 6, uncertain: "Usually identified with Tel Haror." }),
-  kadesh: city(34.422, 30.648, "Kadesh", { uncertain: "Usually identified with Ein el-Qudeirat." }),
+  kadesh: city(...KADESH, "Kadesh", { uncertain: "Usually identified with Ein el-Qudeirat." }),
   gaza: city(34.466, 31.504, "Gaza"),
   bethel: city(...BETHEL, "Bethel (Luz)", { minZoom: 6 }),
   shechem: city(...SHECHEM, "Shechem", { minZoom: 6 }),
@@ -408,6 +433,21 @@ export const SHAPES: Record<string, Shape> = {
   ashur: city(43.263, 35.457, "Ashur"),
   babylon: city(...BABYLON, "Babylon"),
   ur: city(...UR, "Ur", { uncertain: "Usually Tell el-Muqayyar; some argue for a northern Ur." }),
+
+  // The Exodus and the wilderness
+  goshen: region("green", "Goshen", [31.85, 30.62], [[31.45, 30.95], [31.95, 30.95], [32.25, 30.6], [32.2, 30.45], [31.75, 30.45], [31.4, 30.6]], { minZoom: 6, uncertain: "The eastern Nile delta, around the Wadi Tumilat; its limits aren’t known." }),
+  rameses: city(...RAMESES, "Rameses", { minZoom: 6, uncertain: "Usually identified with Pi-Ramesses, at Qantir." }),
+  pithom: city(31.96, 30.55, "Pithom", { minZoom: 8, uncertain: "Tell er-Retaba or Tell el-Maskhuta, in the Wadi Tumilat." }),
+  "succoth-egypt": city(...SUCCOTH_EGYPT, "Succoth", { minZoom: 7, uncertain: "Usually placed at Tell el-Maskhuta." }),
+  marah: city(...MARAH, "Marah", { minZoom: 7, uncertain: "Traditionally Ain Hawarah, near the Gulf of Suez; the route itself is debated." }),
+  elim: city(...ELIM, "Elim", { minZoom: 7, uncertain: "Traditionally Wadi Gharandal; the route itself is debated." }),
+  "sin-wilderness": { color: "earth", point: [33.2, 28.9], marker: "none", label: "Wilderness of Sin", minZoom: 7, uncertain: "Traditionally the coastal plain of el-Markha; the route itself is debated." },
+  rephidim: city(...REPHIDIM, "Rephidim", { minZoom: 7, uncertain: "Traditionally the Feiran oasis, on the way to Jebel Musa." }),
+  hazeroth: city(...HAZEROTH, "Hazeroth", { minZoom: 7, uncertain: "Often identified with Ain Hudra." }),
+  zin: { color: "earth", point: [34.75, 30.72], marker: "none", label: "Wilderness of Zin", minZoom: 7, uncertain: "The wilderness around Kadesh; its limits aren’t known." },
+  "mt-hor": peak(...MT_HOR, "Mount Hor", { minZoom: 7, uncertain: "Tradition places it at Jebel Harun, near Petra. Many prefer a hill nearer Kadesh, such as Jebel Madurah, since Numbers puts it on Edom’s border." }),
+  punon: city(35.49, 30.63, "Punon", { minZoom: 8, uncertain: "Usually identified with Feinan, in the Arabah." }),
+  zered: { color: "blue", dash: "solid", label: "Zered", minZoom: 7, lines: [[[36.1, 30.85], [35.9, 30.95], [35.7, 31.02], [35.5, 31.05]]], uncertain: "Usually identified with the Wadi al-Hasa." },
 
   // Joshua
   shittim: city(...SHITTIM, "Shittim", { minZoom: 7, uncertain: "Usually placed at Tell el-Hammam." }),
@@ -545,8 +585,8 @@ export const SHAPES: Record<string, Shape> = {
   kedar: { color: "earth", point: [38.6, 31.2], marker: "none", label: "Kedar", minZoom: 5, uncertain: "A roving tribe of the Syrian and north Arabian desert, not a fixed territory." },
 
   // Isaiah
-  nebo: peak(35.725, 31.768, "Mount Nebo", { minZoom: 7 }),
-  dibon: city(35.776, 31.5, "Dibon", { minZoom: 8 }),
+  nebo: peak(...NEBO, "Mount Nebo", { minZoom: 7 }),
+  dibon: city(...DIBON, "Dibon", { minZoom: 8 }),
   medeba: city(35.795, 31.717, "Medeba", { minZoom: 8 }),
   bozrah: city(35.61, 30.73, "Bozrah", { minZoom: 7 }),
   dedan: city(37.92, 26.62, "Dedan", { minZoom: 5 }),

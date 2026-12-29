@@ -29,9 +29,9 @@ https://dennymin.github.io/sojourner/ (see `.github/workflows/deploy.yml`).
 ## Latest changes
 
 <!-- latest-changes:start -->
+- **The Exodus:** Two walkable routes: the Exodus from Rameses to Mount Sinai, and the wilderness years from Sinai by Kadesh and around Edom to the plains of Moab. Adds Goshen, Rameses, Pithom, Marah, Elim, Rephidim, Hazeroth, Mount Hor, the wilderness camps and the Brook Zered. ([#42](https://github.com/dennymin/sojourner/pull/42))
 - **Split screen:** The books and chapters now scroll as two lists at every window size. A short desktop window, such as one split top and bottom, keeps the side panel instead of switching to the phone layout. On a phone turned sideways the panel is more compact, leaving more room for the lists. ([#41](https://github.com/dennymin/sojourner/pull/41))
 - **Romans to Revelation:** All 260 chapters of the letters and Revelation, with Colossae, Laodicea, Hierapolis, Nicopolis, Illyricum, Patmos and Revelation's churches. A new route follows the letters to the seven churches. Every book of the Bible is now on the map. ([#40](https://github.com/dennymin/sojourner/pull/40))
-- **Hosea to Malachi:** All 67 chapters of the twelve prophets, with Jonah's flight from Joppa and his journey to Nineveh as a new route. The Old Testament is now fully indexed. ([#39](https://github.com/dennymin/sojourner/pull/39))
 <!-- latest-changes:end -->
 
 See [CHANGELOG.md](CHANGELOG.md) for every change. Each pull request adds its own line at the top of it, then runs
